@@ -350,10 +350,16 @@ export default function StudentStudyPlanner({
 
   return (
     <section className="edc-study-planner">
-      <header className="edc-sp-heading">
-        <div className="edc-sp-heading-title"><span><CalendarDays size={25} /></span><div><h2>Study Planner</h2><p>Plan your study, manage tasks, and stay on track with your learning goals.</p></div></div>
-      </header>
-
+      <div className="edc-page-header-card">
+        <div className="edc-page-header-content">
+          <h2>Study Planner</h2>
+          <p>Organize your schedule, set daily goals, and track your learning progress.</p>
+        </div>
+        <div className="edc-page-header-icon">
+          <CalendarDays size={40} strokeWidth={1.5} />
+        </div>
+      </div>
+      
       <section className="edc-sp-stats" aria-label="Study summary">
         <button type="button" className="tone-purple" onClick={() => openSummaryView("goals", "edc-sp-weekly-goal")} aria-label={`Weekly Goal: ${plannerData.weeklyGoalHours ? `${plannerData.weeklyGoalHours} hours` : "not set"}. Open goal settings`}>
           <span><Target size={23} /></span><div><small>Weekly Goal</small><strong>{plannerData.weeklyGoalHours ? `${plannerData.weeklyGoalHours} hrs` : "Not set"}</strong></div>

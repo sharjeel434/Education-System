@@ -4,7 +4,6 @@ import { courseDiscussionKey, readDiscussions, saveDiscussions, subscribeDiscuss
 import { addCourseDiscussionReply, createCourseQuestion, discussionAnswered, discussionEmail, discussionName, discussionProfile, discussionReplies, discussionReplyCount, editOwnCourseQuestion, filterCourseDiscussions, notifyDiscussionReply, removeOwnCourseQuestion, toggleDiscussionFollow, toggleDiscussionVotes, visibleCourseDiscussions } from "../../utils/discussionHelpers";
 import { addDemoNotification } from "../../utils/demoNotifications";
 import ReportAction from "../moderation/ReportAction";
-import questionArtwork from "../../assets/student-qa.svg";
 import "./StudentCourseDiscussions.css";
 
 const readSaved = key => { try { const values = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(values) ? values : []; } catch { return []; } };
@@ -165,7 +164,15 @@ export default function StudentCourseDiscussions({ email = "", studentName = "",
   }
 
   return <section className="edc-course-qa">
-    <header className="edc-dq-heading"><h2>Course Q&amp;A</h2><p>Ask questions, get answers, and discuss with instructors and other learners.</p><img src={questionArtwork} alt=""/></header>
+        <div className="edc-page-header-card">
+      <div className="edc-page-header-content">
+        <h2>Course Q&amp;A</h2>
+        <p>Ask questions, get answers, and discuss with instructors and other learners.</p>
+      </div>
+      <div className="edc-page-header-icon">
+        <MessageCircle size={40} strokeWidth={1.5} />
+      </div>
+    </div>
     <div className="edc-dq-stats">{[{ id: "all", label: "Total Questions", value: eligible.length, icon: MessageCircle, color: "purple" }, { id: "answered", label: "Answered", value: answered, icon: CheckCircle2, color: "green" }, { id: "pending", label: "Pending", value: eligible.length - answered, icon: Hourglass, color: "amber" }, { id: "courses", label: "Course Discussions", value: courseGroups.length, icon: Users, color: "blue" }].map(stat => <button type="button" className={`edc-dq-stat edc-dq-stat-${stat.color}`} key={stat.id} aria-pressed={summarySelected(stat.id)} aria-expanded={stat.id === "courses" ? showCourseGroups : undefined} aria-controls={stat.id === "courses" ? "edc-dq-course-groups" : undefined} onClick={() => selectSummary(stat.id)}><span><stat.icon size={27} strokeWidth={1.8}/></span><span className="edc-dq-stat-copy"><small>{stat.label}</small><strong>{stat.value}</strong></span></button>)}</div>
     <form className="edc-dq-toolbar" role="search" aria-label="Search course questions" onSubmit={event => event.preventDefault()}><label className="edc-dq-search"><Search size={17}/><input ref={searchInput} type="search" aria-label="Search questions" placeholder="Search questions..." value={search} onChange={event => setSearch(event.target.value)}/>{search && <button type="button" aria-label="Clear question search" onClick={() => { setSearch(""); searchInput.current?.focus(); }}><X size={14}/></button>}</label><select aria-label="Filter questions by course" value={courseFilter} onChange={event => setCourseFilter(event.target.value)}><option value="all">All Courses</option>{owned.map(course => <option key={course.key} value={course.key}>{course.title}</option>)}</select><select aria-label="Filter questions by status" value={status} onChange={event => setStatus(event.target.value)}><option value="all">All Status</option><option value="answered">Answered</option><option value="pending">Pending</option><option value="resolved">Resolved</option></select><button type="button" className="edc-dq-primary" disabled={!owned.length} onClick={() => openQuestion()}><Plus size={16}/> Ask a Question</button></form>
     {showCourseGroups && <section className="edc-dq-course-groups" id="edc-dq-course-groups" aria-label="Courses with discussions"><header><h3>Course Discussions</h3><button type="button" aria-label="Close course discussions list" onClick={() => setShowCourseGroups(false)}><X size={17}/></button></header><div>{courseGroups.map(({ course, total, answered: courseAnswered }) => <button type="button" key={course.key} onClick={() => { setCourseFilter(course.key); setShowCourseGroups(false); }}><GraduationCap size={20}/><span><strong>{course.title}</strong><small>{total} {total === 1 ? "question" : "questions"} · {courseAnswered} answered</small></span><ArrowRight size={16}/></button>)}</div>{!courseGroups.length && <p>No course discussions yet. Ask a question to start one.</p>}</section>}

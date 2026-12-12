@@ -1,3 +1,4 @@
+/* global process */
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
@@ -22,6 +23,7 @@ import recommendationRoutes from "./routes/recommendationRoutes.js";
 import researchRoutes from "./routes/researchRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
+import moderationRoutes from "./routes/moderationRoutes.js";
 import { clientOrigins as configuredClientOrigins, trustedProxies } from "./config/security.js";
 import { rateLimitStore } from "./middleware/rateLimitStore.js";
 const app = express();
@@ -74,6 +76,7 @@ app.use("/api/recommendations", recommendationRoutes);
 app.use("/api/research", researchRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/moderation", moderationRoutes);
 app.use("/api/teacher/verification", teacherVerificationRoutes);
 app.use("/api/student/verification", studentVerificationRoutes);
 app.use(notFound);

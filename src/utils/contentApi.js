@@ -20,7 +20,7 @@ export const contentFileUrl = (id, image = false) => `${apiBase}/content/${image
 const fileRef = (value) => String(value || "").replace(/^remote:/, "").split("/").at(-1);
 const isFileId = (value) => /^[a-f0-9]{24}$/i.test(fileRef(value));
 
-function normalize(item) {
+export function normalizeContentItem(item) {
   return { ...item,
     ...(item.thumbnail ? { thumbnail: contentFileUrl(item.thumbnail, true) } : {}),
     ...Object.fromEntries(["pdfFileId", "previewFileId", "coverFileId"].filter((key) => item[key]).map((key) => [key, `remote:${item[key]}`])),
@@ -76,7 +76,7 @@ export async function refreshContent(force = false) {
     }
     if (currentGeneration !== generation) return;
     const next = { ...empty, ...data };
-    for (const key of ["courses", "books", "managedCourses", "managedBooks"]) next[key] = (next[key] || []).map(normalize);
+    for (const key of ["courses", "books", "managedCourses", "managedBooks"]) next[key] = (next[key] || []).map(normalizeContentItem);
     if (JSON.stringify(next) !== JSON.stringify(state)) { state = next; notify(); }
     return state;
   })().finally(() => { pendingRefresh = undefined; });
@@ -97,7 +97,7 @@ export async function uploadContentFile(kind, file) {
 }
 async function acceptManagedRecord(kind, item) {
   generation += 1;
-  const normalized = normalize(item);
+  const normalized = normalizeContentItem(item);
   const key = kind === "courses" ? "managedCourses" : "managedBooks";
   state = { ...state, [key]: [normalized, ...state[key].filter((record) => record.id !== normalized.id)] };
   notify();

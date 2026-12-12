@@ -27,7 +27,17 @@ import {
   ADMIN_DATA_CHANGED_EVENT,
   getAdminNotifications,
 } from "./adminNotificationData";
-import { appendAdminActivityRecord } from "./adminData";
+import { appendAdminActivityRecord, getAdminKnowledgeStorageState } from "./adminData";
+import {
+  ADMIN_TEACHER_APPLICATIONS_CHANGED_EVENT,
+  getAdminTeacherApplications,
+} from "./adminTeacherApi";
+import {
+  getAdminContentQueue,
+  getAdminOperationalQueue,
+  getAdminSupportQueue,
+  normalizeAdminSupportTicket,
+} from "./adminQueueApi";
 import { ADMIN_SECTIONS } from "./adminNavigation";
 import {
   ADMIN_PREFERENCES_CHANGED_EVENT,
@@ -48,7 +58,14 @@ function AdminLayout({ email, onLogout }) {
   const [preferences, setPreferences] = useState(getAdminPreferences);
   const [platformSettings, setPlatformSettings] = useState(getAdminPlatformSettings);
   const [systemPrefersDark, setSystemPrefersDark] = useState(() => window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false);
-  const [notificationData, setNotificationData] = useState(getAdminNotifications);
+  const [notificationData, setNotificationData] = useState(() =>
+    getAdminNotifications({
+      teacherApplications: [],
+      courses: [],
+      supportRequests: [],
+      knowledgeProposals: [],
+    }),
+  );
   const section =
     ADMIN_SECTIONS.find((item) => item.path === location.pathname) ??
     ADMIN_SECTIONS[0];
@@ -120,16 +137,83 @@ function AdminLayout({ email, onLogout }) {
   }, [platformSettings.general.websiteName, platformSettings.general.faviconUrl]);
 
   useEffect(() => {
-    function refreshNotifications() {
-      setNotificationData(getAdminNotifications());
+    let active = true;
+    let refreshId = 0;
+
+    async function refreshNotifications() {
+      const requestId = ++refreshId;
+      const results = await Promise.allSettled([
+        getAdminTeacherApplications({
+          pendingOnly: true,
+        }),
+        getAdminContentQueue("courses"),
+        getAdminSupportQueue(),
+        getAdminOperationalQueue(
+          "knowledge",
+          getAdminKnowledgeStorageState().proposals,
+          (proposal) => proposal.proposalId,
+        ),
+      ]);
+      if (!active || requestId !== refreshId) return;
+
+      const [teacherResult, courseResult, supportResult, knowledgeResult] = results;
+      const sources = {};
+      const loadErrors = [];
+
+      if (teacherResult.status === "fulfilled") {
+        sources.teacherApplications = teacherResult.value;
+      } else if (!teacherResult.reason?.backendUnavailable) {
+        sources.teacherApplications = [];
+        loadErrors.push(teacherResult.reason?.message || "Teacher applications could not be loaded.");
+      }
+
+      if (courseResult.status === "fulfilled") {
+        sources.courses = courseResult.value.records;
+        if (courseResult.value.error) loadErrors.push(courseResult.value.error.message);
+      } else {
+        sources.courses = [];
+        loadErrors.push(courseResult.reason?.message || "Course review queue could not be loaded.");
+      }
+
+      if (supportResult.status === "fulfilled") {
+        sources.supportRequests = supportResult.value.records.map(normalizeAdminSupportTicket);
+      } else if (!supportResult.reason?.backendUnavailable) {
+        sources.supportRequests = [];
+        loadErrors.push(supportResult.reason?.message || "Support queue could not be loaded.");
+      }
+
+      if (knowledgeResult.status === "fulfilled") {
+        sources.knowledgeProposals = knowledgeResult.value.records;
+      } else if (!knowledgeResult.reason?.backendUnavailable) {
+        sources.knowledgeProposals = [];
+        loadErrors.push(knowledgeResult.reason?.message || "Knowledge proposal queue could not be loaded.");
+      }
+
+      const nextData = getAdminNotifications(sources);
+      setNotificationData({
+        ...nextData,
+        errors: [...nextData.errors, ...loadErrors],
+      });
     }
 
+    void refreshNotifications();
     window.addEventListener("storage", refreshNotifications);
+    window.addEventListener("focus", refreshNotifications);
     window.addEventListener(ADMIN_DATA_CHANGED_EVENT, refreshNotifications);
+    window.addEventListener(
+      ADMIN_TEACHER_APPLICATIONS_CHANGED_EVENT,
+      refreshNotifications,
+    );
 
     return () => {
+      active = false;
       window.removeEventListener("storage", refreshNotifications);
+      window.removeEventListener("focus", refreshNotifications);
       window.removeEventListener(ADMIN_DATA_CHANGED_EVENT, refreshNotifications);
+      window.removeEventListener(
+        ADMIN_TEACHER_APPLICATIONS_CHANGED_EVENT,
+        refreshNotifications,
+      );
     };
   }, []);
 

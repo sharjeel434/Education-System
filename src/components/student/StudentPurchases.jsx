@@ -157,16 +157,18 @@ export default function StudentPurchases({
     </article>;
   }
 
-  return <div className="edc-tab-content edc-purchases-page">
-    <header className="edc-purchases-hero">
-      <div>
-        <span className="edc-purchases-eyebrow">YOUR ACCOUNT RECORDS</span>
-        <h1><ShoppingBag size={27} /> My Purchases</h1>
+    return <div className="edc-tab-content edc-purchases-page">
+    
+    {/* YAHAN NAYA STANDARD CARD LAGAYA HAI */}
+    <div className="edc-page-header-card">
+      <div className="edc-page-header-content">
+        <h2>My Purchases</h2>
         <p>View your checkout records, purchased eBooks, and course completion records.</p>
-        <small>Orders are recorded in MongoDB. Paid orders are fulfilled only after server-verified payment.</small>
       </div>
-      <div className="edc-purchases-hero-art" aria-hidden="true"><ShoppingBag size={60} /><BookOpen size={44} /></div>
-    </header>
+      <div className="edc-page-header-icon">
+        <ShoppingBag size={40} strokeWidth={1.5} /> 
+      </div>
+    </div>
 
     <section className="edc-purchases-stats" aria-label="Purchase summary">
       {[
@@ -181,7 +183,6 @@ export default function StudentPurchases({
         </button>;
       })}
     </section>
-
     {orderNotice && <p className="edc-purchases-notice" role="status">{orderNotice}</p>}
 
     <section className="edc-purchases-records">

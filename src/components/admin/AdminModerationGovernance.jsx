@@ -1,13 +1,19 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, Eye, FileText, Flag, Gavel, History, Search, Settings, ShieldAlert, ShieldCheck, UsersRound } from "lucide-react";
 import { ADMIN_DATA_CHANGED_EVENT, ADMIN_USERS_KEY, readAdminArray, readAdminSupportRequestsState } from "./adminData";
-import { applyModerationAction, getModerationPolicies, getModerationReportsState, linkModerationAppeal, MODERATION_REASONS, MODERATION_REPORTS_EVENT, MODERATION_STATUSES, saveModerationPolicies, setModerationPriority } from "../../utils/moderationReports";
+import { applyModerationAction, getModerationPolicies, getModerationReportsState, linkModerationAppeal, MODERATION_REASONS, MODERATION_REPORTS_EVENT, MODERATION_REPORTS_KEY, MODERATION_STATUSES, saveModerationPolicies, setModerationPriority } from "../../utils/moderationReports";
 import { getBookReviews, getBookRecords } from "../../utils/books";
 import { getReviews } from "../../utils/courseReviews";
 import { readDiscussions } from "../../utils/courseDiscussions";
 import { getModerationVisibilityMap } from "../../utils/moderationVisibility";
 import { createCsvContent, downloadCsv } from "./adminCsvUtils";
+import {
+  getAdminOperationalQueue,
+  getAdminSupportQueue,
+  normalizeAdminSupportTicket,
+  saveAdminOperationalRecord,
+} from "./adminQueueApi";
 
 const TABS = [
   ["all", "All Reports"],
@@ -121,25 +127,77 @@ function AdminModerationGovernance({ email }) {
   const [appealId, setAppealId] = useState("");
   const [feedback, setFeedback] = useState(null);
   const [policies, setPolicies] = useState(getModerationPolicies);
+  const [reportSource, setReportSource] = useState("loading");
+  const [policySource, setPolicySource] = useState("loading");
   const [editingPolicy, setEditingPolicy] = useState("");
   const [policyMessage, setPolicyMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const refresh = () => {
-    setReportState(getModerationReportsState());
-    setSupportState(readAdminSupportRequestsState());
-    setPolicies(getModerationPolicies());
-  };
+  const refresh = useCallback(async () => {
+    const localReports = getModerationReportsState();
+    const localPolicies = getModerationPolicies();
+    const [reportsResult, policiesResult, supportResult] = await Promise.allSettled([
+      getAdminOperationalQueue(
+        "moderation-reports",
+        localReports.records,
+        (report) => report.id,
+      ),
+      getAdminOperationalQueue(
+        "moderation-policies",
+        localPolicies,
+        (policy) => policy.id,
+      ),
+      getAdminSupportQueue(),
+    ]);
+
+    if (reportsResult.status === "fulfilled") {
+      const queue = reportsResult.value;
+      setReportState({ records: queue.records, error: queue.source === "fallback" ? localReports.error : "" });
+      setReportSource(queue.source);
+      if (queue.source === "backend") {
+        window.localStorage.setItem(MODERATION_REPORTS_KEY, JSON.stringify(queue.records));
+      }
+    } else {
+      setReportState({ records: [], error: reportsResult.reason?.message || "Moderation reports could not be loaded." });
+      setReportSource("backend");
+    }
+
+    if (policiesResult.status === "fulfilled") {
+      const queue = policiesResult.value;
+      setPolicies(queue.records);
+      setPolicySource(queue.source);
+      if (queue.source === "backend") {
+        window.localStorage.setItem("educonnect.moderationPolicies.v1", JSON.stringify(queue.records));
+      }
+    } else {
+      setPolicies([]);
+      setPolicySource("backend");
+      setPolicyMessage(policiesResult.reason?.message || "Moderation policies could not be loaded.");
+    }
+
+    if (supportResult.status === "fulfilled") {
+      setSupportState({
+        records: supportResult.value.records.map(normalizeAdminSupportTicket),
+        error: "",
+      });
+    } else if (supportResult.reason?.backendUnavailable) {
+      setSupportState(readAdminSupportRequestsState());
+    } else {
+      setSupportState({ records: [], error: supportResult.reason?.message || "Appeals could not be loaded." });
+    }
+  }, []);
   useEffect(() => {
+    const initialRefresh = window.setTimeout(refresh, 0);
     window.addEventListener(MODERATION_REPORTS_EVENT, refresh);
     window.addEventListener(ADMIN_DATA_CHANGED_EVENT, refresh);
     window.addEventListener("storage", refresh);
     return () => {
+      window.clearTimeout(initialRefresh);
       window.removeEventListener(MODERATION_REPORTS_EVENT, refresh);
       window.removeEventListener(ADMIN_DATA_CHANGED_EVENT, refresh);
       window.removeEventListener("storage", refresh);
     };
-  }, []);
+  }, [refresh]);
 
   const reports = reportState.records;
   const counts = {
@@ -223,26 +281,59 @@ function AdminModerationGovernance({ email }) {
       setFeedback({ type: "error", text: exportError instanceof Error ? exportError.message : "The moderation report could not be exported." });
     }
   }
-  function takeAction(event) {
+  async function takeAction(event) {
     event.preventDefault();
     if (!report || busy) return;
     if (["Hide Content", "Remove Content", "Restore Content", "Reverse Moderation Decision"].includes(action) && !window.confirm(`${action} for “${report.targetTitle}”? This change will affect the previous moderation decision.`)) return;
     setBusy(true);
     try {
       const next = applyModerationAction(report.id, { action, reason, actor: email || "Admin", severity, violationCategory, resolutionNotes });
+      if (reportSource !== "fallback") {
+        await saveAdminOperationalRecord("moderation-reports", next.id, next);
+      }
       setSelected(next);
       setFeedback({ type: "success", text: `${action} recorded.` });
       setReason("");
     } catch (error) { setFeedback({ type: "error", text: error instanceof Error ? error.message : "Action could not be saved." }); }
     finally { setBusy(false); }
   }
-  function changePriority(nextPriority) {
-    try { setModerationPriority(report.id, nextPriority, email || "Admin"); setFeedback({ type: "success", text: "Priority updated." }); }
+  async function changePriority(nextPriority) {
+    try {
+      setModerationPriority(report.id, nextPriority, email || "Admin");
+      const updated = getModerationReportsState().records.find((item) => item.id === report.id);
+      if (reportSource !== "fallback" && updated) {
+        await saveAdminOperationalRecord("moderation-reports", updated.id, updated);
+      }
+      setFeedback({ type: "success", text: "Priority updated." });
+    }
     catch (error) { setFeedback({ type: "error", text: error.message }); }
   }
-  function savePolicies() {
-    try { setPolicies(saveModerationPolicies(policies, email || "Admin")); setEditingPolicy(""); setPolicyMessage("Policy changes saved and added to the Admin Audit Log."); }
+  async function savePolicies() {
+    try {
+      const next = saveModerationPolicies(policies, email || "Admin");
+      if (policySource !== "fallback") {
+        await Promise.all(next.map((policy) =>
+          saveAdminOperationalRecord("moderation-policies", policy.id, policy),
+        ));
+      }
+      setPolicies(next);
+      setEditingPolicy("");
+      setPolicyMessage("Policy changes saved and added to the Admin Audit Log.");
+    }
     catch (error) { setPolicyMessage(error instanceof Error ? error.message : "Policy changes could not be saved."); }
+  }
+
+  async function saveAppealLink() {
+    try {
+      linkModerationAppeal(report.id, appealId, email || "Admin");
+      const updated = getModerationReportsState().records.find((item) => item.id === report.id);
+      if (reportSource !== "fallback" && updated) {
+        await saveAdminOperationalRecord("moderation-reports", updated.id, updated);
+      }
+      setFeedback({ type: "success", text: "Appeal linked." });
+    } catch (error) {
+      setFeedback({ type: "error", text: error.message });
+    }
   }
 
   return <section className="edc-moderation edc-moderation-reference">
@@ -392,7 +483,7 @@ function AdminModerationGovernance({ email }) {
       <article className="edc-moderation-evidence"><strong>Description</strong><p>{report.description}</p>{report.evidence && <p><strong>Evidence:</strong> {report.evidence}</p>}<strong>Reported content snapshot</strong><pre>{JSON.stringify(safeSnapshot(listForTarget(report) || { id: report.targetId, title: report.targetTitle }), null, 2)}</pre></article>
       {report.reportType === "user" && <p className="edc-moderation-notice"><UsersRound size={16} /> Account status and restrictions remain managed in User Management. <Link to="/admin/users">Open User Management</Link></p>}
       <form className="edc-moderation-action-form" onSubmit={takeAction}><h4>Review decision</h4><div className="edc-admin-settings-fields"><label className="edc-admin-settings-field">Action<select value={action} onChange={(event) => setAction(event.target.value)}>{(report.reportType === "user" ? ["Mark Under Review", "Issue Warning", "Dismiss Report", "Escalate Case", "Resolve Case", ...(canReverseDecision ? ["Reverse Moderation Decision"] : [])] : ["Mark Under Review", "Dismiss Report", "Hide Content", "Remove Content", ...(getModerationVisibilityMap()[`${report.targetType}:${report.targetId}`] ? ["Restore Content"] : []), "Confirm Violation", "Escalate Case", "Resolve Case", ...(canReverseDecision ? ["Reverse Moderation Decision"] : [])]).map((item) => <option key={item}>{item}</option>)}</select></label>{action === "Confirm Violation" && <><label className="edc-admin-settings-field">Violation category<select value={violationCategory} onChange={(event) => setViolationCategory(event.target.value)}>{VIOLATION_CATEGORIES.map((item) => <option key={item}>{item}</option>)}</select></label><label className="edc-admin-settings-field">Confirmed severity<select value={severity} onChange={(event) => setSeverity(event.target.value)}>{SEVERITIES.map((item) => <option key={item}>{item}</option>)}</select></label></>}</div><label className="edc-admin-settings-field">Action reason<textarea required minLength={3} maxLength={500} rows={3} value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Record the evidence-based decision reason" /></label><label className="edc-admin-settings-field">Resolution notes (optional)<textarea maxLength={1000} rows={2} value={resolutionNotes} onChange={(event) => setResolutionNotes(event.target.value)} /></label><button className="edc-admin-button-primary" type="submit" disabled={busy}>{busy ? "Saving…" : "Record Decision"}</button></form>
-      {supportAppeals.length > 0 && <div className="edc-moderation-appeal-link"><label className="edc-admin-settings-field">Related Support & Appeals ID<select value={appealId} onChange={(event) => setAppealId(event.target.value)}><option value="">No linked appeal</option>{supportAppeals.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.subject}</option>)}</select></label><button className="edc-admin-action-button" type="button" onClick={() => { try { linkModerationAppeal(report.id, appealId, email || "Admin"); setFeedback({ type: "success", text: "Appeal linked." }); } catch (error) { setFeedback({ type: "error", text: error.message }); } }}>Link Appeal</button>{appealId && <><span className="edc-moderation-appeal-status">{linkedAppeal ? `Appeal status: ${linkedAppeal.status}` : "Appeal record not found"}</span><Link to="/admin/support">View Appeal</Link></>}</div>}
+      {supportAppeals.length > 0 && <div className="edc-moderation-appeal-link"><label className="edc-admin-settings-field">Related Support & Appeals ID<select value={appealId} onChange={(event) => setAppealId(event.target.value)}><option value="">No linked appeal</option>{supportAppeals.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.subject}</option>)}</select></label><button className="edc-admin-action-button" type="button" onClick={saveAppealLink}>Link Appeal</button>{appealId && <><span className="edc-moderation-appeal-status">{linkedAppeal ? `Appeal status: ${linkedAppeal.status}` : "Appeal record not found"}</span><Link to="/admin/support">View Appeal</Link></>}</div>}
       <h4>Moderation History</h4><ActionList rows={(report.history || []).map((item) => ({ ...item, reportId: report.id, targetTitle: report.targetTitle }))} />
       {feedback && <p className={`edc-admin-feedback edc-admin-feedback-${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>{feedback.text}</p>}
     </section></div>}

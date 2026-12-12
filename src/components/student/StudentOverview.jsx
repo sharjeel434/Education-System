@@ -99,7 +99,7 @@ export default function StudentOverview({ email, profile, courses, publishedCour
 
   return <div className="edc-overview">
     <section className="edc-ov-welcome">
-      <div className="edc-ov-welcome-copy"><h2>Welcome Back,<br/>{profile.fullName?.trim() || "Student"} <span>👋</span></h2><p>Keep learning, keep growing, and achieve your goals<br className="edc-ov-desktop-break"/> with EduConnect AI.</p></div>
+      <div className="edc-ov-welcome-copy"><span className="edc-ov-welcome-eyebrow">Your Dashboard</span><h2>Welcome Back,<br/>{profile.fullName?.trim() || "Student"} <span>👋</span></h2><p>Keep learning, keep growing, and achieve your goals<br className="edc-ov-desktop-break"/> with EduConnect AI.</p></div>
       <img className="edc-ov-welcome-art" src={welcomeArtwork} alt=""/>
       <div className="edc-ov-learning-goal"><div className="edc-ov-goal-title"><Target size={24}/><div><span>Your Learning Goal</span><strong>{learningGoal}</strong></div></div><div className="edc-ov-goal-progress"><div><span style={{ width: `${goalProgress}%` }}/></div><strong>{goalProgress}%</strong></div><button type="button" onClick={() => onNavigate("planner")}><PencilLine size={14}/> Edit Goal</button></div>
     </section>

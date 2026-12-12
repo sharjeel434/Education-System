@@ -173,14 +173,15 @@ export default function StudentEbooks({
         : "Purchased eBooks, saved books, and course PDFs you can access will appear here.";
 
   return <div className="edc-tab-content edc-ebooks-page" id="my-ebooks">
-    <section className="edc-ebooks-hero">
-      <div>
-        <span className="edc-ebooks-eyebrow">YOUR DIGITAL LIBRARY</span>
-        <h1><BookOpen size={27} /> My eBooks</h1>
-        <p>Read and manage eBooks you purchased or saved, plus PDFs from courses you can access.</p>
-      </div>
-      <div className="edc-ebooks-hero-art" aria-hidden="true"><BookText size={76} /><BookOpen size={48} /></div>
-    </section>
+        <div className="edc-page-header-card">
+          <div className="edc-page-header-content">
+            <h2>My eBooks</h2>
+            <p>Read and manage eBooks you purchased or saved, plus PDFs from courses you can access.</p>
+          </div>
+          <div className="edc-page-header-icon">
+            <BookOpen size={40} strokeWidth={1.5} /> 
+          </div>
+        </div>
 
     <section className="edc-ebooks-stats" aria-label="eBook library summary">
       {[

@@ -22,7 +22,7 @@ export default function NotificationsCenter({ notifications = [], onRead, onRead
           <div className="edc-notification-icon"><Icon size={20}/></div>
           <div className="edc-notification-body">
             <div className="edc-notification-title"><strong>{item.title}</strong>{!item.read && <span className="edc-notification-dot" aria-label="Unread"/>}</div>
-            <p>{item.message}</p>
+            <p title={item.message} style={{ wordBreak: 'break-word', overflowWrap: 'anywhere', whiteSpace: 'normal' }}>{item.message}</p>
             <small>{item.createdAt ? new Date(item.createdAt).toLocaleString() : ""}</small>
             <div className="edc-notification-actions">
               {!item.read && <button type="button" onClick={() => onRead(item.id)}>Mark as read</button>}

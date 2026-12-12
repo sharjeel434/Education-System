@@ -130,18 +130,7 @@ export default function CartPage({ email, onBack, onComplete }) {
 
   return (
     <main className="edc-cart-page">
-      <button className="edc-cart-back" onClick={onBack} type="button">
-        <ArrowLeft size={17} /> Back to Courses
-      </button>
-
-      <header className="edc-cart-header">
-        <span className="edc-cart-icon"><ShoppingCart size={23} /></span>
-        <div>
-          <p className="edc-cart-eyebrow">YOUR LEARNING LIST</p>
-          <h1>Shopping Cart</h1>
-          <p>Review your courses and eBooks before completing checkout.</p>
-        </div>
-      </header>
+      
 
       {success ? (
         <section className="edc-cart-success" role="status">

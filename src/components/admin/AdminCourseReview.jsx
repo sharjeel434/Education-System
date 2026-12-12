@@ -1,5 +1,5 @@
-import { reviewContent, refreshContent, contentFileUrl } from "../../utils/contentApi";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { reviewContent, contentFileUrl } from "../../utils/contentApi";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,11 +27,11 @@ import {
   ADMIN_DATA_CHANGED_EVENT,
   ADMIN_USERS_KEY,
   appendAdminActivityRecord,
-  getAdminCourses,
   getAdminTeachers,
   readAdminArray,
 } from "./adminData";
 import { createCsvContent, downloadCsv } from "./adminCsvUtils";
+import { getAdminContentQueue } from "./adminQueueApi";
 
 const STATUS_ORDER = [
   "Draft",
@@ -229,7 +229,7 @@ function getCourseReviewChecks(course) {
   ];
 }
 
-function readCourseSnapshot() {
+function readCourseSnapshot(courses = []) {
   const users = readAdminArray(ADMIN_USERS_KEY);
   const teachers = getAdminTeachers(users);
   const teacherByEmail = new Map(
@@ -238,10 +238,8 @@ function readCourseSnapshot() {
       teacher,
     ]),
   );
-  const courses = getAdminCourses(users);
-
   return courses.map((course) => {
-    const email = course.teacherEmail.trim().toLowerCase();
+    const email = String(course.teacherEmail || "").trim().toLowerCase();
     const teacher = teacherByEmail.get(email);
     let profile = {};
 
@@ -296,7 +294,7 @@ function lessonText(lesson, key) {
 }
 
 function AdminCourseReview() {
-  const [courses, setCourses] = useState(readCourseSnapshot);
+  const [courses, setCourses] = useState([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [specificStatusFilter, setSpecificStatusFilter] = useState("all");
@@ -314,6 +312,21 @@ function AdminCourseReview() {
   const closeButtonRef = useRef(null);
   const returnFocusRef = useRef(null);
   const pageSize = 8;
+
+  const loadCourses = useCallback(async () => {
+    try {
+      const queue = await getAdminContentQueue("courses");
+      setCourses(readCourseSnapshot(queue.records));
+      setError(queue.source === "fallback"
+        ? "The backend is unavailable. Showing saved browser courses."
+        : "");
+    } catch (loadError) {
+      setCourses([]);
+      setError(loadError instanceof Error
+        ? loadError.message
+        : "Course review queue could not be loaded.");
+    }
+  }, []);
 
   const filters = useMemo(() => {
     const groups = getCourseFilters(courses);
@@ -375,24 +388,27 @@ function AdminCourseReview() {
 
   useEffect(() => {
     function refreshCourses() {
-      setCourses(readCourseSnapshot());
+      void loadCourses();
     }
 
     function closeOnEscape(event) {
       if (event.key === "Escape") setSelectedCourse(null);
     }
 
-    refreshContent().catch((error) => setError(error.message));
+    const initialRefresh = window.setTimeout(refreshCourses, 0);
     window.addEventListener("storage", refreshCourses);
+    window.addEventListener("focus", refreshCourses);
     window.addEventListener(ADMIN_DATA_CHANGED_EVENT, refreshCourses);
     window.addEventListener("keydown", closeOnEscape);
 
     return () => {
+      window.clearTimeout(initialRefresh);
       window.removeEventListener("storage", refreshCourses);
+      window.removeEventListener("focus", refreshCourses);
       window.removeEventListener(ADMIN_DATA_CHANGED_EVENT, refreshCourses);
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, []);
+  }, [loadCourses]);
 
   useEffect(() => {
     if (selectedCourse) {
@@ -591,8 +607,7 @@ function AdminCourseReview() {
                 : "Course revision requested",
         result: "Success",
       });
-      const updatedSnapshot = readCourseSnapshot();
-      setCourses(updatedSnapshot);
+      await loadCourses();
       closeDetails();
       setMessage(
         nextStatus === "Approved"

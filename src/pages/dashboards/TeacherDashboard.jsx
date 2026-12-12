@@ -200,7 +200,7 @@ const navigation = [
   ["course-assignments", "Course Assignments", ClipboardList],
   ["curriculum", "Curriculum Builder", ListTree],
   ["books", "My PDF/eBooks", BookOpen],
-  ["profile", "My Profile", UserRound],
+ 
   ["help-support", "Help & Support", LifeBuoy],
   ["appeals", "Moderation & Appeals", ShieldAlert],
 ];
@@ -291,7 +291,7 @@ function TeacherProfileOverview({
         <div>
           <span className="edc-pd-heading-icon"><UserRound size={27} /></span>
           <div>
-            <h1>Teacher Profile</h1>
+            <h1> Profile</h1>
             <p>Manage your personal information, teaching profile, and professional details.</p>
           </div>
         </div>

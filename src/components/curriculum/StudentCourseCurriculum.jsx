@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookmarkCheck, BookOpen, ChartNoAxesCombined, Check, CheckCircle2, ChevronDown, ChevronRight, ClipboardList, Clock3, Download, FileText, Folder, GraduationCap, Layers, LockKeyhole, NotebookPen, Play, UserRound, X } from "lucide-react";
-import { readCourseNotes, saveCourseNotes, saveNoteRecord } from "../../utils/courseNotes";
+import { Bookmark, BookmarkCheck, BookOpen, ChartNoAxesCombined, Check, CheckCircle2, ChevronDown, ChevronRight, ClipboardList, Clock3, Download, FileText, Folder, GraduationCap, Layers, ListTree, LockKeyhole, NotebookPen, Play, UserRound, X } from "lucide-react";import { readCourseNotes, saveCourseNotes, saveNoteRecord } from "../../utils/courseNotes";
 import { downloadFile } from "../assignments/assignmentStorage";
 import { buildStudentCurriculum, curriculumCourseKey, curriculumDurationLabel, loadStudentCurriculumFile, readCurriculumBookmarks, studentCurriculumCourses, subscribeStudentCurriculum, toggleCurriculumBookmark } from "./studentCurriculumHelpers";
 import { isMongoId, studentQuizzes as loadStudentQuizzes } from "../../utils/mongoQuizApi";
@@ -98,5 +97,28 @@ export default function StudentCourseCurriculum({ email, courses = [], published
   const course = owned.find(item => item.key === selectedKey) || owned[0];
   const data = useMemo(() => { void version; return course ? buildStudentCurriculum(email, course,
     remoteAssessments[course.key] || (course.mongoContent ? { quizzes: [], assignments: [], submissions: [] } : undefined)) : null; }, [email, course, remoteAssessments, version]);
-  return <section className="edc-student-curriculum"><header className="edc-cc-heading"><div><h2>Course Curriculum</h2><p>Explore the complete course content, lessons, and your progress.</p></div>{owned.length > 0 && <label>Course<select aria-label="Select curriculum course" value={course.key} onChange={event => setSelectedKey(event.target.value)}>{owned.map(item => <option key={item.key} value={item.key}>{item.title}</option>)}</select></label>}</header>{data ? <CourseCurriculumView key={`${email}-${course.key}`} email={email} data={data} onOpenLesson={onOpenLesson} onOpenQuiz={onOpenQuiz} onNavigate={onNavigate} /> : <section className="edc-cc-enroll-empty"><GraduationCap size={34} /><h3>No enrolled courses yet</h3><p>Your course curriculum will appear here after you enroll.</p>{onNavigate && <button type="button" className="edc-cc-secondary" onClick={() => onNavigate("learning")}><BookOpen size={15} />My Learning</button>}</section>}</section>;
+  return <section className="edc-student-curriculum">
+    <div className="edc-page-header-card">
+  <div className="edc-page-header-content">
+    <h2>Course Curriculum</h2>
+    <p>Explore the complete course content, lessons, and your progress.</p>
+  </div>
+  <div className="edc-page-header-action">
+    {owned.length > 0 && <div className="edc-cc-header-actions">
+      <label>Course
+        <select aria-label="Select curriculum course" value={course.key} onChange={event => setSelectedKey(event.target.value)}>
+          {owned.map(item => <option key={item.key} value={item.key}>{item.title}</option>)}
+        </select>
+      </label>
+    </div>}
+    <div className="edc-page-header-icon">
+      <ListTree size={40} strokeWidth={1.5} />
+    </div>
+  </div>
+</div>
+    
+    
+    
+    
+    {data ? <CourseCurriculumView key={`${email}-${course.key}`} email={email} data={data} onOpenLesson={onOpenLesson} onOpenQuiz={onOpenQuiz} onNavigate={onNavigate} /> : <section className="edc-cc-enroll-empty"><GraduationCap size={34} /><h3>No enrolled courses yet</h3><p>Your course curriculum will appear here after you enroll.</p>{onNavigate && <button type="button" className="edc-cc-secondary" onClick={() => onNavigate("learning")}><BookOpen size={15} />My Learning</button>}</section>}</section>;
 }

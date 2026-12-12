@@ -157,6 +157,18 @@ export default function UserModerationAppeals({ email, name, role }) {
   }
 
   return <section className={`edc-user-appeals-page edc-user-appeals-dashboard${role === "Student" ? " edc-user-student-page" : ""}`}>
+      {/* ========================================== */}
+    {/* YAHAN NAYA HEADER CARD ADD KAREIN */}
+    <div className="edc-page-header-card">
+      <div className="edc-page-header-content">
+        <h2>Moderation & Appeals</h2> 
+        <p>Submit an appeal or review the reports and decisions associated with your account.</p>
+      </div>
+      <div className="edc-page-header-icon">
+        <ShieldAlert size={40} strokeWidth={1.5} />
+      </div>
+    </div>
+    {/* ========================================== */}
     {role !== "Student" && <nav className="edc-user-page-breadcrumb" aria-label="Breadcrumb"><House size={13} /><span>/</span><strong>Moderation &amp; Appeals</strong></nav>}
     <header className="edc-user-appeals-heading edc-user-page-hero">
       <span><ShieldAlert size={24} /></span>
@@ -279,7 +291,7 @@ export default function UserModerationAppeals({ email, name, role }) {
         })() : <p className="edc-user-appeals-empty">Your reports and moderation outcomes will appear here when available.</p>}
       </aside>
     </div>
-    <p className="edc-user-appeals-note">Appeals are private support records. Admin decisions and internal review notes remain in the Admin workspace.</p>
+    <p className="edc-user-appeals-note"></p>
   </section>;
 }
 
@@ -486,6 +498,20 @@ export function UserSupportCenter({ email, name, role, onNavigate }) {
         <div><HelpCircle size={17} /><strong>{ticketFaqs.length.toLocaleString()}</strong><small>Published FAQs</small></div>
       </div>
     </header>
+       {/* ========================================== */}
+    {/* YAHAN NAYA HEADER CARD PASTE KAREIN */}
+    <div className="edc-page-header-card">
+      <div className="edc-page-header-content">
+        <h2>Help & Support</h2> 
+        <p>Find answers to your questions, submit a ticket, and get assistance from our team.</p>
+      </div>
+      <div className="edc-page-header-icon">
+        <LifeBuoy size={40} strokeWidth={1.5} />
+      </div>
+    </div>
+    {/* ========================================== */}
+
+    
     <nav className="edc-user-support-nav" aria-label="Help and support sections">
       {[
         ["help-center", "Help Center", House],
@@ -496,6 +522,7 @@ export function UserSupportCenter({ email, name, role, onNavigate }) {
       ].map(([section, label, Icon]) => <button key={section} type="button" aria-current={activeSupportSection === section ? "location" : undefined}
         onClick={() => navigateSupportSection(section)}><Icon size={15} />{label}</button>)}
       <button type="button" className="edc-user-support-nav-primary" onClick={() => navigateSupportSection("contact")}><Send size={15} />Submit a Ticket</button>
+
     </nav>
     {error && <p className="edc-user-support-feedback error" role="alert"><AlertCircle size={15} /> {error}</p>}
     {feedback && <p className="edc-user-support-feedback success" role="status">{feedback}</p>}
@@ -514,9 +541,9 @@ export function UserSupportCenter({ email, name, role, onNavigate }) {
         <div className="edc-user-support-fields"><label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}>{ticketCategories.map((item) => <option key={item}>{item}</option>)}</select></label><label>Priority<select value={priority} onChange={(event) => setPriority(event.target.value)}>{SUPPORT_REQUEST_PRIORITIES.map((item) => <option key={item}>{item}</option>)}</select></label></div>
         <label>Related course / PDF / order (optional)<input maxLength={180} value={relatedRecord} onChange={(event) => setRelatedRecord(event.target.value)} placeholder="Name or record ID" /></label>
         <label>Description<textarea required minLength={5} maxLength={5000} rows={5} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Explain what happened and what you need help with." /></label>
-        <label className="edc-user-support-attachment edc-user-support-attachment-disabled"><Paperclip size={15} /> Attachments are stored in MongoDB in this app. Share links or details in the description, or ask an Admin to attach files.</label>
+        <label className="edc-user-support-attachment edc-user-support-attachment-disabled"> </label>
         <button type="submit"><Send size={15} /> Submit Request</button>
-        <small className="edc-user-support-storage-note">Your ticket is saved to MongoDB and shared with Admin staff. Do not attach sensitive personal or payment information.</small>
+        <small className="edc-user-support-storage-note"></small>
       </form>
       <aside className="edc-user-support-resource-column">
         <section className="edc-user-support-card" id="edc-user-support-resources">
@@ -543,14 +570,14 @@ export function UserSupportCenter({ email, name, role, onNavigate }) {
     </div>
       {ownTickets.length ? ownTickets.map((ticket) => <article className="edc-user-support-ticket" key={ticket.id}>
         <header><div><strong>{ticket.subject}</strong><small>{ticket.id} · {ticket.category} · {ticket.priority} priority</small></div><span data-status={String(ticket.status).toLowerCase().replaceAll(" ", "-")}>{ticket.status}</span></header>
-        <p>{ticket.description}</p><small>Submitted {ticket.createdAt ? new Date(ticket.createdAt).toLocaleString() : "date unavailable"}{ticket.assignedStaff ? ` · Assigned to ${ticket.assignedStaff}` : ""}</small>
+        <p style={{ wordBreak: 'break-all', overflowWrap: 'anywhere' }}>{ticket.description}</p><small>Submitted {ticket.createdAt ? new Date(ticket.createdAt).toLocaleString() : "date unavailable"}{ticket.assignedStaff ? ` · Assigned to ${ticket.assignedStaff}` : ""}</small>
         {ticket.relatedRecordId && <small>Related: {ticket.relatedRecordTitle || ticket.relatedRecordId}</small>}
         {ticket.attachment?.dataUrl && <a href={ticket.attachment.dataUrl} download={ticket.attachment.name} target="_blank" rel="noreferrer">Attachment: {ticket.attachment.name}</a>}
-        <div className="edc-user-support-conversation">{(Array.isArray(ticket.responses) ? ticket.responses : []).filter((response) => response.type !== "internal_note").map((response) => <div key={response.id}><strong>{response.author || "Support"} <small>· {response.authorRole || "Support"}</small></strong><p>{response.message}</p><time>{response.createdAt ? new Date(response.createdAt).toLocaleString() : ""}</time></div>)}</div>
+        <div className="edc-user-support-conversation">{(Array.isArray(ticket.responses) ? ticket.responses : []).filter((response) => response.type !== "internal_note").map((response) => <div key={response.id}><strong>{response.author || "Support"} <small>· {response.authorRole || "Support"}</small></strong><p style={{ wordBreak: 'break-all', overflowWrap: 'anywhere' }}>{response.message}</p><time>{response.createdAt ? new Date(response.createdAt).toLocaleString() : ""}</time></div>)}</div>
         <div className="edc-user-support-ticket-actions">{ticket.status === "Resolved" && <button type="button" className="secondary" onClick={() => updateTicket(ticket, "Closed")}><X size={14} /> Close Ticket</button>}{ticket.status === "Closed" && <button type="button" className="secondary" onClick={() => updateTicket(ticket, "Open")}><RotateCcw size={14} /> Reopen Ticket</button>}</div>
         {ticket.status !== "Closed" && <form className="edc-user-support-reply" onSubmit={(event) => { event.preventDefault(); replyToTicket(ticket); }}><textarea aria-label={`Reply to ticket ${ticket.id}`} rows={2} maxLength={5000} value={replyDrafts[ticket.id] || ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [ticket.id]: event.target.value }))} placeholder="Write a reply to Admin" /><button type="submit" disabled={!String(replyDrafts[ticket.id] || "").trim()}><Send size={14} /> Send Reply</button></form>}
       </article>) : <p className="edc-user-support-empty">You have not submitted a support ticket yet.</p>}
     </section>
-    <p className="edc-user-support-privacy">Support tickets are stored in MongoDB and shared with Admin staff. Do not attach sensitive personal or payment information.</p>
+    <p className="edc-user-support-privacy">For more information about how we use your data, please see our <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</p>
   </section>;
 }

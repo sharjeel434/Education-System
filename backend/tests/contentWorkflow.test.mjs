@@ -299,6 +299,8 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
   await t.test("The actual frontend API adapter saves, submits, reviews and reloads the same content", async () => {
     const originalWindow = globalThis.window;
     globalThis.window = new EventTarget();
+    globalThis.window.sessionStorage = { getItem: () => null };
+    globalThis.__contentTestEnv = { DEV: false };
     let actor = "owner";
     globalThis.__contentTestApi = { apiBase: base, apiFetch: (path, options = {}) => fetch(base + path, {
       ...options, headers: { ...Object.fromEntries(new Headers(options.headers)), Cookie: cookies[actor],
@@ -306,7 +308,9 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
     }) };
     try {
       const source = (await readFile(new URL("../../src/utils/contentApi.js", import.meta.url), "utf8"))
-        .replace('import { apiBase, apiFetch } from "./api";', 'const { apiBase, apiFetch } = globalThis.__contentTestApi;');
+        .replace('import { apiBase, apiFetch } from "./api";', 'const { apiBase, apiFetch } = globalThis.__contentTestApi;')
+        .replace('import { isDevelopmentAdminSession } from "./devAdminSession";', 'const isDevelopmentAdminSession = () => false;')
+        .replaceAll("import.meta.env", "globalThis.__contentTestEnv");
       const client = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
       await client.refreshContent();
       let item = await client.saveContent("courses", { id: "frontend-contract", title: "Frontend course", description: "Frontend description", price: 0,
@@ -331,6 +335,7 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
     } finally {
       globalThis.window = originalWindow;
       delete globalThis.__contentTestApi;
+      delete globalThis.__contentTestEnv;
     }
   });
   await t.test("Vite blocks direct filesystem access to private uploads", async () => {

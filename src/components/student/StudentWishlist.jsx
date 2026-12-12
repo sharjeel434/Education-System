@@ -183,14 +183,20 @@ export default function StudentWishlist({
   }
 
   return <div className="edc-tab-content edc-wishlist-page">
-    <section className="edc-wishlist-hero">
-      <div>
-        <span className="edc-wishlist-eyebrow">YOUR SAVED LEARNING</span>
-        <h1>My Wishlist</h1>
-        <p>Keep published courses and approved eBooks you have saved together in one place.</p>
+            <div className="edc-page-header-card">
+        <div className="edc-page-header-content">
+          <h2>My Wishlist</h2>
+          <p>Save courses and books to revisit them later.</p>
+        </div>
+        <div className="edc-page-header-action">
+          <button type="button" className="edc-wishlist-find-btn" onClick={onBrowseBooks}>
+            Find Learning Resources
+          </button>
+          <div className="edc-page-header-icon">
+            <Heart size={40} strokeWidth={1.5} />
+          </div>
+        </div>
       </div>
-      <button type="button" onClick={onBrowseCourses}><ShoppingBag size={17} /> Find Learning Resources</button>
-    </section>
 
     <section className="edc-wishlist-stats" aria-label="Wishlist summary">
       {[

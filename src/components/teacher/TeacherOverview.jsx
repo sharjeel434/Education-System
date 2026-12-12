@@ -405,7 +405,7 @@ export default function TeacherOverview({
       <div className="edc-to-heading">
         <div>
           <h1>
-            Teacher Overview <BookOpen size={28} />
+            <BookOpen size={28} />Teacher Overview 
           </h1>
           <p>
             Welcome back, {profile.name || "Teacher"}! Here’s your teaching

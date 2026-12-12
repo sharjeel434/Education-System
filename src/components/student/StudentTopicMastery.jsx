@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, CircleHelp, GraduationCap, Layers, Lightbulb, Play, Search, Target, TrendingUp, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, Award, BookOpen, Brain, CalendarDays, CheckCircle2, CircleHelp, GraduationCap, Layers, Lightbulb, Play, Search, Target, TrendingUp, X } from "lucide-react";
 import { quizCourseKey, studentQuizLibrary, subscribeStudentQuizzes } from "../../utils/studentQuizzes";
 import "./StudentTopicMastery.css";
 
@@ -113,10 +113,15 @@ export default function StudentTopicMastery({ email, courses = [], publishedCour
   }
 
   return <section className="edc-topic-mastery">
-    <header className="edc-tm-heading">
-      <div className="edc-tm-heading-copy"><span className="edc-tm-heading-icon"><Layers size={25} /></span><div><h2>Topic Mastery</h2><p>Track strengths and areas to review using your completed course quizzes.</p></div></div>
-      <div className="edc-tm-heading-art" aria-hidden="true"><GraduationCap /><Target /></div>
-    </header>
+      <div className="edc-page-header-card">
+      <div className="edc-page-header-content">
+        <h2>Topic Mastery</h2>
+        <p>Track strengths and areas to review using your completed course quizzes.</p>
+      </div>
+      <div className="edc-page-header-icon">
+          <Brain size={40} strokeWidth={1.5} />
+      </div>
+    </div>
 
     <div className="edc-tm-stats" aria-label="Quiz mastery summary">
       <button type="button" className="edc-tm-stat purple" aria-pressed={questionFilter === "all"} onClick={() => selectQuestionFilter("all")}>

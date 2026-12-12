@@ -455,10 +455,7 @@ function Teacher({ email, courses }) {
         </button>
       </header>
 
-      <p className="edca-t-notice">
-        <CircleAlert size={16} />
-        Browser-local records only. Counts and grades come from saved assignments and submissions; no sample activity or real backend sync is added.
-      </p>
+      
 
       <section className="edca-t-stats" aria-label="Assignment summary">
         <button type="button" className="purple" onClick={() => { setStatusFilter("all"); setCourseFilter("all"); setSearch(""); }}>

@@ -11,6 +11,13 @@ const auditTeacherDecision = (req, teacher, status) => recordAdminAction({
   description: `${req.user.fullName || req.user.email} ${status === "approved" ? "approved" : "rejected"} teacher application for ${teacher.email}.`,
 });
 
+const teacherStatusPriority = {
+  pending: 0,
+  approved: 1,
+  rejected: 2,
+  not_applicable: 3,
+};
+
 // Get pending teachers
 export const getPendingTeachers = async (req, res, next) => {
   try {
@@ -142,7 +149,15 @@ export const getAllTeachers = async (req, res, next) => {
   try {
     const teachers = await Teacher.find({})
       .select("_id fullName email teacherStatus isActive createdAt updatedAt")
-      .sort({ createdAt: -1 });
+      .lean();
+
+    teachers.sort((first, second) => {
+      const statusDifference =
+        (teacherStatusPriority[first.teacherStatus] ?? 4) -
+        (teacherStatusPriority[second.teacherStatus] ?? 4);
+      if (statusDifference) return statusDifference;
+      return new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime();
+    });
 
     res.status(200).json({
       success: true,

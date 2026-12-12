@@ -1769,6 +1769,8 @@
   font-size: 11px;
   line-height: 1.55;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .edc-admin-support-box-label {
@@ -2435,8 +2437,8 @@
 
 .edc-admin-modal-backdrop {
   position: fixed;
-  inset: 0;
-  z-index: 50;
+  inset: var(--edc-navbar-height) 0 0 0;
+  z-index: 1200;
   display: grid;
   overflow-y: auto;
   place-items: center;
@@ -5227,7 +5229,7 @@
 .edc-admin-support-category-chart { display: grid; gap: 4px; }
 .edc-admin-support-bar-track { height: 6px; margin: 0 0 5px; overflow: hidden; border-radius: 999px; background: var(--edc-admin-primary-light); }
 .edc-admin-support-bar-track span { display: block; height: 100%; border-radius: inherit; background: var(--edc-admin-primary); transition: width .2s ease; }
-.edc-admin-support-detail { max-height: min(88vh, 900px); overflow: auto; }
+.edc-admin-support-detail { max-height: min(88vh, 900px); overflow: auto; overflow-x: hidden; }
 .edc-admin-support-detail .edc-admin-details-list > div { min-width: 0; }
 .edc-admin-support-detail .edc-admin-details-list dd { overflow-wrap: anywhere; }
 .edc-admin-support-detail .edc-admin-support-desc-box a { display: inline-block; margin-top: 7px; color: var(--edc-admin-primary); font-size: 11px; font-weight: 700; }
@@ -5242,7 +5244,7 @@
 .edc-admin-support-thread-item { display: grid; gap: 7px; padding: 11px; border: 1px solid var(--edc-admin-line); border-radius: 9px; }
 .edc-admin-support-thread-item header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--edc-admin-ink); font-size: 10px; }
 .edc-admin-support-thread-item time { color: var(--edc-admin-muted); }
-.edc-admin-support-thread-item p { margin: 0; color: var(--edc-admin-ink); font-size: 11px; line-height: 1.5; white-space: pre-wrap; }
+.edc-admin-support-thread-item p { margin: 0; color: var(--edc-admin-ink); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;}
 .edc-admin-support-thread-internal { border-color: #f2c879; background: #fff9eb; }
 .edc-admin-theme-dark .edc-admin-support-thread-internal { background: #322b1e; }
 .edc-admin-support-stat.is-active { border-color: #9a7be8; }

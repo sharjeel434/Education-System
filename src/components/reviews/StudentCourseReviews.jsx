@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Code2, Database, PencilLine, Plus, Search, SquarePen, Star, ThumbsUp, Trash2, UserRound, X } from "lucide-react";
 import { fetchMyReviews, saveMongoReview, deleteMongoReview, LEARNING_UPDATED_EVENT } from "../../utils/mongoLearningApi";
-import reviewArtwork from "../../assets/student-reviews.svg";
 import reactLogo from "../../assets/partners/react.svg";
 import pythonLogo from "../../assets/partners/python.svg";
 import figmaLogo from "../../assets/partners/figma.svg";
@@ -124,7 +123,17 @@ export default function StudentCourseReviews({ email, courses = [], publishedCou
   const clearFilters = () => { setSearch(""); setCourseFilter("all"); setRatingFilter("all"); setPage(1); };
 
   return <section className="edc-my-reviews">
-    <header className="edc-mr-heading"><h2>My Reviews</h2><p>View, manage, and update your course reviews and ratings.</p><img src={reviewArtwork} alt="" className="edc-mr-heading-art"/></header>
+        <div className="edc-page-header-card">
+      <div className="edc-page-header-content">
+        <h2>My Reviews</h2>
+        <p>View, manage, and update your course reviews and ratings.</p>
+      </div>
+      <div className="edc-page-header-icon">
+        <Star size={40} strokeWidth={1.5} />
+      </div>
+      
+    </div>
+    
     <div className="edc-mr-controls"><div className="edc-mr-stats">{[{ label: "Total Reviews", value: own.length, icon: Star, color: "purple" }, { label: "Avg. Rating", value: `${average} / 5`, icon: Star, color: "amber" }, { label: "Positive Reviews", value: positive, icon: ThumbsUp, color: "green" }, { label: "Reviews You Can Edit", value: editable, icon: SquarePen, color: "purple" }].map(stat => <article key={stat.label} className={`edc-mr-stat edc-mr-stat-${stat.color}`}><span className="edc-mr-stat-icon"><stat.icon size={27} strokeWidth={1.8}/></span><div><span>{stat.label}</span><strong>{stat.value}</strong></div></article>)}</div>
       <div className="edc-mr-toolbar"><label className="edc-mr-search"><Search size={17}/><input type="search" aria-label="Search your reviews" placeholder="Search your reviews..." value={search} onChange={event => { setSearch(event.target.value); setPage(1); }}/></label><select aria-label="Filter reviews by course" value={courseFilter} onChange={event => { setCourseFilter(event.target.value); setPage(1); }}><option value="all">All Courses</option>{filterOptions.map(([key, title]) => <option key={key} value={key}>{title}</option>)}</select><select aria-label="Filter reviews by rating" value={ratingFilter} onChange={event => { setRatingFilter(event.target.value); setPage(1); }}><option value="all">All Ratings</option>{[5, 4, 3, 2, 1].map(value => <option key={value} value={value}>{value} {value === 1 ? "Star" : "Stars"}</option>)}</select><button type="button" className="edc-mr-primary" disabled={!enrolled.length} onClick={() => openEditor()}><Plus size={17}/> Write a Review</button></div>
     </div>

@@ -32,12 +32,18 @@ async function loginAccount(email, password) {
       body: JSON.stringify({ email, password }),
     });
   } catch {
-    throw new Error("Cannot connect to backend. Please check that it is running.");
+    throw Object.assign(
+      new Error("Cannot connect to backend. Please check that it is running."),
+      { backendUnavailable: true },
+    );
   }
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.message || "Login failed. Please try again.");
+    throw Object.assign(
+      new Error(data.message || "Login failed. Please try again."),
+      { status: response.status },
+    );
   }
   if (!data.success || !data.user?.email || !["student", "teacher", "admin"].includes(data.user.role)) {
     throw new Error("Invalid login response from backend.");
@@ -160,19 +166,47 @@ function LoginPage() {
         return;
       }
 
-      const savedAccount = findSavedAccount(normalizedEmail);
-      if (savedAccount && savedAccount.role !== "Admin") {
-        recordAdminLoginAttempt(
-          normalizedEmail,
-          false,
-          "An Admin sign-in attempt was blocked because the saved account does not have the Admin role.",
-        );
-        setError("This account does not have Admin access.");
-        return;
-      }
+      setLoading(true);
+      try {
+        const result = await loginAccount(normalizedEmail, password);
+        if (result.user.role !== "admin") {
+          throw new Error("This account does not have Admin access.");
+        }
+        authenticatedUser = result.user;
+      } catch (loginError) {
+        if (!loginError?.backendUnavailable) {
+          recordAdminLoginAttempt(
+            normalizedEmail,
+            false,
+            "Configured Admin credentials were rejected by the backend Admin session endpoint.",
+          );
+          setError(
+            loginError?.status === 401
+              ? "This Admin account is not configured in MongoDB with the same credentials."
+              : loginError instanceof Error
+                ? loginError.message
+                : "Admin login failed.",
+          );
+          setLoading(false);
+          return;
+        }
 
-      authenticatedUser = { email: configuredAdminEmail, role: "admin" };
-      isDevelopmentAdminLogin = true;
+        const savedAccount = findSavedAccount(normalizedEmail);
+        if (savedAccount && savedAccount.role !== "Admin") {
+          recordAdminLoginAttempt(
+            normalizedEmail,
+            false,
+            "An Admin sign-in attempt was blocked because the saved account does not have the Admin role.",
+          );
+          setError("This account does not have Admin access.");
+          setLoading(false);
+          return;
+        }
+
+        authenticatedUser = { email: configuredAdminEmail, role: "admin" };
+        isDevelopmentAdminLogin = true;
+      }
+      setLoading(false);
     } else {
       setLoading(true);
       try {
@@ -526,4 +560,3 @@ function LoginPage() {
 }
 
 export default LoginPage;
-

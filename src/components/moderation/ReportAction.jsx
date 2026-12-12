@@ -11,10 +11,10 @@ export default function ReportAction({ target, reporterEmail, reporterName, repo
   const [feedback, setFeedback] = useState("");
   const [done, setDone] = useState(false);
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     try {
-      submitModerationReport({ ...target, reason, description, evidence, reporterEmail, reporterName, reporterRole });
+      await submitModerationReport({ ...target, reason, description, evidence, reporterEmail, reporterName, reporterRole });
       setDone(true);
       setFeedback("Report submitted. Admin will review the allegation and evidence.");
     } catch (error) {

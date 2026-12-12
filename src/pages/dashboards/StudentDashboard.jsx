@@ -179,7 +179,7 @@ const DEMO_TUTORS = [
 ];
 
 const MENU = [
-  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "overview", label: "Dashboard", icon: LayoutDashboard },
   { id: "learning", label: "My Learning", icon: BookOpen },
   { id: "reviews", label: "My Reviews", icon: Star },
   { id: "discussions", label: "Course Q&A", icon: MessageCircle },
@@ -2366,15 +2366,20 @@ export default function StudentDashboard({ email = "student", account, onVerific
           : shown.educationLevel === "online"
             ? (shown.program || "Course interest not selected")
             : "Not added yet";
+            
     return (
-      <div className="edc-tab-content edc-student-profile-page edc-profile-dashboard">
-        <header className="edc-profile-hero">
-          <div><span className="edc-profile-eyebrow">YOUR ACCOUNT</span><h1><UserRound size={27} />My Profile</h1>
+          <div className="edc-tab-content edc-student-profile-page edc-profile-dashboard">
+        
+        {/* YAHAN NAYA HEADER CARD LAGAYA HAI */}
+        <div className="edc-page-header-card">
+          <div className="edc-page-header-content">
+            <h2>My Profile</h2> 
             <p>Manage your personal information and see your learning activity.</p>
-            <small>Only your saved profile details and account activity are shown.</small>
           </div>
-          <div className="edc-profile-hero-art" aria-hidden="true"><UserRound /><Pencil /></div>
-        </header>
+          <div className="edc-page-header-icon">
+            <UserRound size={40} strokeWidth={1.5} />
+          </div>
+        </div>
         {!profileCompleted && (
           <div className="edc-profile-update-banner" role="status">
             <div className="edc-profile-update-banner-icon" aria-hidden="true"><Info size={20} /></div>
@@ -2541,36 +2546,6 @@ export default function StudentDashboard({ email = "student", account, onVerific
             </section>
 
             {IdentityVerification()}
-
-            <section className="edc-profile-panel edc-profile-activity">
-              <header className="edc-profile-panel-heading"><div><h2><ChartNoAxesCombined size={19} />Activity Summary</h2><p>Based on your enrolled courses and recorded learning activity.</p></div></header>
-              <div className="edc-profile-activity-grid">
-                <button type="button" className="purple" onClick={() => navigateTo("learning", "all")} aria-label={`Courses Enrolled: ${enrolledCourses.length}. View all courses`}>
-                  <span><BookOpen size={19} /></span><strong>{enrolledCourses.length.toLocaleString()}</strong><small>Courses Enrolled</small>
-                </button>
-                <button type="button" className="blue" onClick={() => navigateTo("learning", "progress")} aria-label={`Courses In Progress: ${inProgressCourses.length}. View in-progress courses`}>
-                  <span><Play size={19} /></span><strong>{inProgressCourses.length.toLocaleString()}</strong><small>Courses In Progress</small>
-                </button>
-                <button type="button" className="green" onClick={() => navigateTo("learning", "completed")} aria-label={`Courses Completed: ${completedCourses.length}. View completed courses`}>
-                  <span><CheckCircle2 size={19} /></span><strong>{completedCourses.length.toLocaleString()}</strong><small>Courses Completed</small>
-                </button>
-                <button type="button" className="violet" onClick={() => navigateTo("analytics")} aria-label={`Recorded Learning Time: ${learningTime}. View learning analytics`}>
-                  <span><Clock3 size={19} /></span><strong>{learningTime}</strong><small>Recorded Learning Time</small>
-                </button>
-              </div>
-              <small className="edc-profile-activity-note">Learning time is calculated from recorded course video playback.</small>
-            </section>
-
-            <section className="edc-profile-panel edc-profile-settings">
-              <header className="edc-profile-panel-heading"><div><h2><Pencil size={19} />Profile &amp; Account</h2><p>Shortcuts to settings available in your student dashboard.</p></div></header>
-              <div className="edc-profile-settings-list">
-                <button type="button" onClick={beginProfileEdit}><span><UserRound size={17} /></span><span><strong>Personal Information</strong><small>Update your name, contact details, and education.</small></span><ChevronRight size={15} /></button>
-                <button type="button" onClick={beginProfileEdit}><span><Target size={17} /></span><span><strong>Education &amp; Subjects</strong><small>Update your education details and related subjects.</small></span><ChevronRight size={15} /></button>
-                <button type="button" onClick={() => navigateTo("notifications")}><span><Bell size={17} /></span><span><strong>Notifications</strong><small>Review notifications available to this account.</small></span><ChevronRight size={15} /></button>
-                <button type="button" onClick={() => navigateTo("analytics")}><span><ChartNoAxesCombined size={17} /></span><span><strong>Learning Analytics</strong><small>See your course progress and activity details.</small></span><ChevronRight size={15} /></button>
-              </div>
-              <p className="edc-profile-storage-note">Profile details are stored in this browser and are not synced across devices.</p>
-            </section>
           </div>
         </div>
       </div>
@@ -2663,18 +2638,18 @@ export default function StudentDashboard({ email = "student", account, onVerific
     }
 
     return <div className="edc-tab-content edc-shopping-cart-page">
-      <header className="edc-cart-hero">
-        <div>
-          <span className="edc-cart-eyebrow">YOUR SELECTED LEARNING</span>
-          <h1><ShoppingCart size={29} /> Shopping Cart</h1>
+            <div className="edc-page-header-card">
+        <div className="edc-page-header-content">
+          <h2>Shopping Cart</h2>
           <p>Review published courses and approved eBooks before secure checkout.</p>
         </div>
-        <div className="edc-cart-hero-art" aria-hidden="true">
-          <BookOpen size={54} />
-          <ShoppingCart size={74} />
-          <BookText size={42} />
+        <div className="edc-page-header-icon">
+          <ShoppingCart size={40} strokeWidth={1.5} />
         </div>
-      </header>
+      </div>
+      
+          
+      
 
       {cartNotice && <p className="edc-cart-notice" role="status">{cartNotice}</p>}
 
@@ -2863,15 +2838,15 @@ export default function StudentDashboard({ email = "student", account, onVerific
 
     return (
       <div className="edc-tab-content edc-portfolio-page edc-portfolio-dashboard">
-        <header className="edc-portfolio-hero">
-          <div>
-            <span className="edc-portfolio-eyebrow">YOUR LEARNING ACHIEVEMENTS</span>
-            <h1><Award size={28} /> Certificates &amp; Portfolio</h1>
+          <div className="edc-page-header-card">
+          <div className="edc-page-header-content">
+            <h2>Certificates &amp; Portfolio</h2> 
             <p>Keep your course completion records, projects, and skills together.</p>
-            <small>Completion records are demo-only and are not accredited credentials.</small>
           </div>
-          <div className="edc-portfolio-hero-art" aria-hidden="true"><GraduationCap /><Award /><BookOpen /></div>
-        </header>
+          <div className="edc-page-header-icon">
+            <Award size={40} strokeWidth={1.5} />
+          </div>
+        </div>
 
         <section className="edc-portfolio-stats" aria-label="Portfolio summary">
           {stats.map(({ label, value, icon: Icon, color, tab }) => <button type="button" className={`edc-portfolio-stat ${color}`} key={label} onClick={() => changePortfolioTab(tab)} aria-pressed={portfolioTab === tab} aria-label={`${label}: ${value}. Show matching records`}>
@@ -3366,8 +3341,8 @@ export default function StudentDashboard({ email = "student", account, onVerific
             <span className="edc-breadcrumb">
               {activeTab === "overview" ? "STUDENT DASHBOARD" : currentTab?.label?.toUpperCase()}
             </span>
-            <h2>{currentTab?.label}</h2>
-            {activeTab === "overview" && <p className="edc-page-description">Track your learning, progress, and recommendations.</p>}
+        
+            
           </div>
         </div>
 {activeTab === "overview" && Overview()}
@@ -3620,9 +3595,12 @@ export default function StudentDashboard({ email = "student", account, onVerific
           courses={enrolledCourses} publishedCourses={latestPublishedCourses}
           onNavigate={navigateTo} onOpenQuiz={openStudentQuiz} />}
 
-        {activeTab === "ai" && <div className="edc-tab-content edc-ai-page"><SectionHeading eyebrow="PERSONALIZED LEARNING" title="AI Learning Help" description="Ask education-level questions, get guided explanations, and discover relevant materials." /><div className="edc-ai-notice"><Bot size={20} /><span><strong>AI integration pending.</strong> No AI service is connected, so this page does not generate answers. Browse published books and courses or send a help request to Admin from a teacher profile.</span></div><button type="button" className="edc-btn edc-btn-light" onClick={() => navigateTo("books")}>Browse Books & Teachers <ArrowRight size={16} /></button></div>}
+        {activeTab === "ai" && <div className="edc-tab-content edc-ai-page"><div className="edc-page-header-card"><div className="edc-page-header-content"><h2>AI Learning Help</h2><p>Ask education-level questions, get guided explanations, and discover relevant materials.</p></div><div className="edc-page-header-icon"><Bot size={40} strokeWidth={1.5} /></div></div><div className="edc-ai-notice"><Bot size={20} />
+        <span><strong>AI integration pending.</strong> No AI service is connected, so this page does not generate answers. Browse published books and courses or send a help request to Admin from a teacher profile.</span>
+        </div><button type="button" className="edc-btn edc-btn-light" onClick={() => navigateTo("books")}>Browse Books & Teachers <ArrowRight size={16} /></button></div>}
         {activeTab === "ai-demo-disabled" && (
           <div className="edc-tab-content edc-ai-page">
+            
             <SectionHeading
               eyebrow="PERSONALIZED LEARNING"
               title="Personal AI Tutor"
@@ -3788,26 +3766,26 @@ export default function StudentDashboard({ email = "student", account, onVerific
         {activeTab === "research" && (
           researchView === "overview" ? (
             <div className="edc-tab-content edc-research-page edc-research-dashboard">
-              <header className="edc-research-hero">
-                <div>
-                  <span className="edc-research-eyebrow">YOUR RESEARCH, ORGANIZED</span>
-                  <h1><Microscope size={27} />Research Workspace</h1>
+                <div className="edc-page-header-card">
+                <div className="edc-page-header-content">
+                  <h2>Research Workspace</h2> 
                   <p>Plan and organize your own projects, sources, notes, datasets, and experiments.</p>
-                  <small>Your records are private to your account, synchronized to MongoDB when available, and kept in this browser as a fallback.</small>
                 </div>
-                <div className="edc-research-hero-art" aria-hidden="true"><BookOpen /><Microscope /><NotebookPen /></div>
-              </header>
-
-              <section className="edc-research-overview" aria-label="Research record summary">
+                <div className="edc-page-header-icon">
+                  <Microscope size={40} strokeWidth={1.5} />
+                </div>
+              </div>
+        
+              <section className="edc-portfolio-stats" aria-label="Research record summary">
                 {[
                   { label: "Research Projects", value: projectResearchItems.length, color: "purple", icon: BookOpen, tab: "projects" },
                   { label: "Research Papers", value: (researchRecords.papers || []).length, color: "blue", icon: BookText, tab: "papers" },
                   { label: "Literature Notes", value: (researchRecords.matrix || []).length, color: "green", icon: NotebookPen, tab: "matrix" },
                   { label: "References", value: (researchRecords.references || []).length, color: "violet", icon: NotebookPen, tab: "references" },
                 ].map(({ label, value, color, icon: Icon, tab }) => <button key={label} type="button"
-                  className={`edc-research-count edc-research-count-button ${color}`} onClick={() => switchResearchTab(tab)}
+                  className={`edc-portfolio-stat ${color}`} onClick={() => switchResearchTab(tab)}
                   aria-label={`${label}: ${value}. Open related records`}>
-                  <span className="edc-research-count-icon"><Icon size={20} /></span><span className="edc-research-count-copy"><small>{label}</small><strong>{value.toLocaleString()}</strong></span>
+                  <span><Icon size={22} /></span><div><small>{label}</small><strong>{value.toLocaleString()}</strong></div>
                 </button>)}
               </section>
 
@@ -3891,7 +3869,7 @@ export default function StudentDashboard({ email = "student", account, onVerific
                   </div>
                 </section>
               </div>
-              <p className="edc-research-storage-note">Research entries are stored in this browser for this student account. They are not synced, uploaded, or automatically verified.</p>
+              <p className="edc-research-storage-note"></p>
             </div>
           ) : (
             <div className="edc-tab-content edc-research-page edc-research-section-view">
@@ -3953,13 +3931,13 @@ export default function StudentDashboard({ email = "student", account, onVerific
                     description={researchSearch ? "Try a different search term." : "Use the form to add your first research record."} />}
                 </section>
               </div>
-              <p className="edc-research-disclaimer">Research records are synchronized to your MongoDB account when available and kept in this browser as a fallback. Content is not externally verified; back up important research elsewhere.</p>
+              
             </div>
           )
         )}
 
         <div className="edc-footer-note">
-          EduConnect AI · Student Workspace
+          
         </div>
       </div>
     </div>

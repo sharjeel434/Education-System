@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { apiFetch } from "../../utils/api";
 import {
   ArrowLeft,
   ArrowRight,
@@ -30,6 +29,11 @@ import {
   saveAdminPlatformSettings,
 } from "./adminPlatformSettings";
 import { createCsvContent, downloadCsv } from "./adminCsvUtils";
+import {
+  getAdminTeacherApplications,
+  notifyAdminTeacherApplicationsChanged,
+  updateAdminTeacherApplication,
+} from "./adminTeacherApi";
 
 const FILTERS = [
   { id: "all", label: "All Applications" },
@@ -128,27 +132,6 @@ function statusClass(application) {
   return "edc-admin-status-unknown";
 }
 
-function mapTeacher(teacher) {
-  return {
-    ...teacher,
-    id: teacher._id,
-    name: teacher.fullName || teacher.name || "Not provided",
-    status: teacher.teacherStatus || "pending",
-  };
-}
-
-async function teacherApi(path, method = "GET") {
-  let response;
-  try {
-    response = await apiFetch(path.replace(/^\/api\//, "/"), { method });
-  } catch {
-    throw new Error("Cannot connect to backend. Check that port 5000 is running.");
-  }
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
-  return data;
-}
-
 function AdminTeacherApplications() {
   const [applications, setApplications] = useState([]);
   const [loadingApplications, setLoadingApplications] = useState(true);
@@ -164,8 +147,7 @@ function AdminTeacherApplications() {
 
   async function refreshApplications() {
     try {
-      const data = await teacherApi("/api/admin/teachers");
-      setApplications((data.teachers || []).map(mapTeacher));
+      setApplications(await getAdminTeacherApplications());
       setError("");
     } catch (loadError) {
       setError(loadError.message || "Could not load teachers.");
@@ -175,7 +157,7 @@ function AdminTeacherApplications() {
   }
 
   useEffect(() => {
-    void refreshApplications();
+    const initialRefresh = window.setTimeout(refreshApplications, 0);
 
     function closeOnEscape(event) {
       if (event.key === "Escape") setSelectedApplication(null);
@@ -187,10 +169,13 @@ function AdminTeacherApplications() {
 
     window.addEventListener(ADMIN_PLATFORM_SETTINGS_CHANGED_EVENT, refreshPlatformSettings);
     window.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("focus", refreshApplications);
 
     return () => {
+      window.clearTimeout(initialRefresh);
       window.removeEventListener(ADMIN_PLATFORM_SETTINGS_CHANGED_EVENT, refreshPlatformSettings);
       window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("focus", refreshApplications);
     };
   }, []);
 
@@ -310,8 +295,7 @@ function AdminTeacherApplications() {
 
     setSavingTeacherId(application.id);
     try {
-      const action = nextStatus === "approved" ? "approve" : "reject";
-      await teacherApi(`/api/admin/teachers/${encodeURIComponent(application.id)}/${action}`, "PATCH");
+      await updateAdminTeacherApplication(application.id, nextStatus);
       const manager = window.sessionStorage.getItem("educonnect.demoEmail") || "Admin";
       try {
         appendAdminActivityRecord({
@@ -334,6 +318,7 @@ function AdminTeacherApplications() {
       }
       setSelectedApplication(null);
       await refreshApplications();
+      notifyAdminTeacherApplicationsChanged();
       setMessage(nextStatus === "approved" ? "Teacher application approved." : "Teacher application rejected.");
     } catch (statusError) {
       setError(statusError.message || "The teacher application could not be updated.");

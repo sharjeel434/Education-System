@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, FileText, GraduationCap, MoreVertical, Pencil, Play, Plus, Search, Trash2, X } from "lucide-react";
-import { courseLessonCount, deleteNoteRecord, filterStudyNotes, formatNoteTime, noteCourseKey, noteDisplayTitle, noteHasTimestamp, notesLibrary, readCourseNotes, removeLessonBookmark, saveCourseNotes, savedLessonIndex, savedLessonTitle, saveNoteRecord, subscribeCourseNotes, togglePinnedNote } from "../../utils/courseNotes";
-import notesArt from "../../assets/student-notes.svg";
+import { Bookmark, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, FileText, GraduationCap, MoreVertical, NotebookPen, Pencil, Play, Plus, Search, Trash2, X } from "lucide-react";import { courseLessonCount, deleteNoteRecord, filterStudyNotes, formatNoteTime, noteCourseKey, noteDisplayTitle, noteHasTimestamp, notesLibrary, readCourseNotes, removeLessonBookmark, saveCourseNotes, savedLessonIndex, savedLessonTitle, saveNoteRecord, subscribeCourseNotes, togglePinnedNote } from "../../utils/courseNotes";
 import "./NotesBookmarksWorkspace.css";
 
 const PAGE_SIZE = 4;
@@ -98,7 +96,15 @@ export default function NotesBookmarksWorkspace({ email = "student", courses = [
   const empty = (kind, filtered) => <div className="edc-nb-empty">{kind === "notes" ? <FileText size={27} /> : <Bookmark size={27} />}<strong>{filtered ? "No matching results" : kind === "notes" ? "Your notes start here" : "No bookmarked lessons yet"}</strong><p>{filtered ? "Try a different search or course filter." : kind === "notes" ? "Save your own ideas and key points from your courses." : "Bookmark a lesson in your learning player to find it here."}</p>{filtered ? <button type="button" onClick={() => { filter(setSearch, ""); filter(setCourseFilter, "all"); }}>Clear filters</button> : kind === "notes" && owned.length ? <button type="button" onClick={() => openEditor()}><Plus size={14} /> Add your first note</button> : onNavigate && <button type="button" onClick={() => onNavigate("learning")}>Go to My Learning <ChevronRight size={14} /></button>}</div>;
 
   return <section className={`edc-study-notes ${activeView === "bookmarks" ? "edc-nb-bookmarks-selected" : ""}`}>
-    <header className="edc-nb-heading"><h2><Bookmark size={29} /> Notes & Bookmarks</h2><p>Keep your study notes and saved lessons in one place for quick access.</p><img src={notesArt} alt="" /></header>
+        <div className="edc-page-header-card">
+      <div className="edc-page-header-content">
+        <h2>Notes &amp; Bookmarks</h2>
+        <p>Keep your study notes and saved lessons in one place for quick access.</p>
+      </div>
+      <div className="edc-page-header-icon">
+        <NotebookPen size={40} strokeWidth={1.5} />
+      </div>
+    </div>
 
     <div className="edc-nb-stats">
       <button type="button" className="edc-nb-stat" onClick={() => focusPanel("notes")}><span><FileText size={26} /></span><span><small>Total Notes</small><strong>{library.notes.length}</strong></span></button>
@@ -126,7 +132,7 @@ export default function NotesBookmarksWorkspace({ email = "student", courses = [
         <Pagination count={bookmarks.length} page={currentBookmarkPage} onChange={setBookmarkPage} label="bookmarks" />
       </section>
     </div>
-    <p className="edc-nb-storage-note">Your notes and bookmarks are private and saved in this browser.</p>
+    <p className="edc-nb-storage-note"></p>
 
     <dialog ref={dialog} className="edc-nb-dialog" aria-labelledby="edc-nb-dialog-title" onCancel={() => setModal(null)} onClick={event => { if (event.target === dialog.current && (event.clientX < dialog.current.getBoundingClientRect().left || event.clientX > dialog.current.getBoundingClientRect().right || event.clientY < dialog.current.getBoundingClientRect().top || event.clientY > dialog.current.getBoundingClientRect().bottom)) setModal(null); }}>
       <header><span><FileText size={21} /><h3 id="edc-nb-dialog-title">{modal?.mode === "read" ? "Your saved note" : modal?.id ? "Edit Note" : "Add Note"}</h3></span><button type="button" aria-label="Close note" onClick={() => setModal(null)}><X size={20} /></button></header>
