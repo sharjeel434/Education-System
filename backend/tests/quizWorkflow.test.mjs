@@ -58,9 +58,9 @@ test("Browser quizzes migrate to MongoDB and use authenticated publication and a
   const moduleUrl = source => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
   globalThis.quizTestFetch = (path, options = {}) => originalFetch(base + path, { ...options, headers: { ...options.headers, Cookie: cookies.owner, "X-Requested-With": "XMLHttpRequest" } });
   const transport = moduleUrl("export const apiFetch = (...args) => globalThis.quizTestFetch(...args);");
-  const apiSource = await readFile(new URL("../../src/utils/mongoQuizApi.js", import.meta.url), "utf8");
+  const apiSource = await readFile(new URL("../../frontend/src/utils/mongoQuizApi.js", import.meta.url), "utf8");
   const apiUrl = moduleUrl(apiSource.replace('"./api"', JSON.stringify(transport)));
-  const migrationSource = await readFile(new URL("../../src/utils/importBrowserQuizzes.js", import.meta.url), "utf8");
+  const migrationSource = await readFile(new URL("../../frontend/src/utils/importBrowserQuizzes.js", import.meta.url), "utf8");
   const { loadTeacherQuizCourse } = await import(moduleUrl(migrationSource.replace('"./mongoQuizApi"', JSON.stringify(apiUrl))));
   const { saveTeacherQuiz } = await import(apiUrl);
   const key = `educonnect.quiz.v1.${encodeURIComponent(owner.email)}.${course.legacyId}`;

@@ -307,7 +307,7 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
         Origin: "http://localhost:5173", "X-Requested-With": "XMLHttpRequest" },
     }) };
     try {
-      const source = (await readFile(new URL("../../src/utils/contentApi.js", import.meta.url), "utf8"))
+      const source = (await readFile(new URL("../../frontend/src/utils/contentApi.js", import.meta.url), "utf8"))
         .replace('import { apiBase, apiFetch } from "./api";', 'const { apiBase, apiFetch } = globalThis.__contentTestApi;')
         .replace('import { isDevelopmentAdminSession } from "./devAdminSession";', 'const isDevelopmentAdminSession = () => false;')
         .replaceAll("import.meta.env", "globalThis.__contentTestEnv");
@@ -344,7 +344,7 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
     const sentinel = fileURLToPath(new URL(`../uploads/content/storage-test-${randomUUID()}`, import.meta.url));
     await mkdir(fileURLToPath(new URL("../uploads/content/", import.meta.url)), { recursive: true });
     await writeFile(sentinel, "private-test-content", { flag: "wx" });
-    const vite = await createServer({ root, configFile: root + "vite.config.js", logLevel: "silent", server: { port: 0, host: "127.0.0.1", hmr: false } });
+    const vite = await createServer({ root, configFile: root + "frontend/vite.config.js", logLevel: "silent", server: { port: 0, host: "127.0.0.1", hmr: false } });
     try {
       await vite.listen();
       const url = `http://127.0.0.1:${vite.httpServer.address().port}`;
