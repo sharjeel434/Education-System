@@ -6,7 +6,7 @@ import { sessionCookieName } from "../utils/sessionCookie.js";
 const accountModels = [Student, Teacher, Admin];
 
 export const protect = async (req, res, next) => {
-  try {
+ try {
     const token = req.cookies?.[sessionCookieName];
     if (!token) return res.status(401).json({ success: false, message: "Session missing. Please log in." });
     const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"] });

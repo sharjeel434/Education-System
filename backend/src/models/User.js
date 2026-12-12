@@ -63,6 +63,9 @@ const userSchema = new mongoose.Schema(
       ],
       default: "not_applicable"
     },
+      profileSetupShown: {
+  type: Boolean
+},
 
     sessionVersion: { type: Number, default: 0, select: false },
 
