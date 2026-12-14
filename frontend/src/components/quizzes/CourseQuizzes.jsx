@@ -448,7 +448,7 @@ function TeacherQuizzes({ email, courses }) {
     <main className="edc-quiz-root edc-quiz-teacher">
       <header className="edc-tq-header">
         <div>
-          
+
           <h1><ClipboardList size={26} /> Course Quizzes</h1>
           <p>Create quizzes and review actual student attempts and scores.</p>
         </div>

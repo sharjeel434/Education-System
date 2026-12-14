@@ -72,7 +72,7 @@ export default function StudentDashboardHeader({ email, onLogout, fullName, iden
           {recentNotifications.length ? <ul>
             {recentNotifications.map(item => <li className={item.read ? "" : "is-unread"} key={item.id}>
               <span className="edc-topbar-notification-dot" aria-hidden="true"/>
-              <div><strong>{item.title}</strong><p>{item.message}</p>{item.createdAt && <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time>}</div>
+              <div><strong>{item.title}</strong><p style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }} >{item.message} </p>{item.createdAt && <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time>}</div>
             </li>)}
           </ul> : <p className="edc-topbar-notification-empty">No notifications yet.</p>}
           <button type="button" className="edc-topbar-notification-all" onClick={() => openTab("notifications")}>See all notifications <ArrowRight size={15}/></button>

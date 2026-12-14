@@ -9,7 +9,7 @@ export default defineConfig({
       deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/backend/uploads/**', '**/backend/private/**'],
     },
     proxy: {
-      '/api': { 
+      '/api': {
         target: process.env.VITE_API_PROXY || 'http://127.0.0.1:5000',
         changeOrigin: true,
       },

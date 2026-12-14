@@ -123,7 +123,7 @@ if (user.role === "teacher") {
   data.profileUpdatedOnce =
     user.profileUpdatedOnce === true;
 }
-  
+
     }
   }
 

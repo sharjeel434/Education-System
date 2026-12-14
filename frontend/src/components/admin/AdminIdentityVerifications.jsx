@@ -22,14 +22,18 @@ export default function AdminIdentityVerifications() {
     const controller = new AbortController();
     async function load() {
       try {
-        const groups = await Promise.all(["teacher", "student"].map(async accountRole => {
+        const results = await Promise.allSettled(["teacher", "student"].map(async accountRole => {
           const response = await verificationRequest(verificationPath(accountRole), { signal: controller.signal });
           const data = await response.json();
           return data.verifications.map(record => ({ ...record, role: accountRole }));
         }));
         if (controller.signal.aborted) return;
+        const groups = results.filter(result => result.status === "fulfilled").map(result => result.value);
+        const failures = results.filter(result => result.status === "rejected");
         setRecords(groups.flat().sort((left, right) => Date.parse(right.submittedAt) - Date.parse(left.submittedAt)));
-        setError("");
+        setError(failures.length
+          ? failures.map(result => result.reason?.message || "A verification queue could not be loaded.").join(" ")
+          : "");
       } catch (loadError) {
         if (!controller.signal.aborted) setError(loadError.message || "Could not load verification requests.");
       } finally {

@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import {
   Link,
@@ -48,7 +47,7 @@ function DashboardPage() {
     marker: window.sessionStorage.getItem("educonnect.devAdminSession"),
   });
   const [account, setAccount] = useState(null);
-  const [authState, setAuthState] = useState(() => isDevAdminSession ? "valid" : "loading");
+  const [authState, setAuthState] = useState("loading");
   const [retryCount, setRetryCount] = useState(0);
   const refreshAccount = useCallback(() => setRetryCount((value) => value + 1), []);
 
@@ -87,7 +86,7 @@ function DashboardPage() {
   }, [email, isBlockedAdminRoute, location.pathname, role]);
 
   useEffect(() => {
-    if (!email || !role || isDevAdminSession) {
+    if (!email || !role) {
       return;
     }
     const controller = new AbortController();
@@ -110,7 +109,10 @@ function DashboardPage() {
         if (role !== "Admin") refreshContent(true).catch(console.error);
         setAuthState("valid");
       } catch (error) {
-        if (error.name !== "AbortError") setAuthState((current) => current === "valid" ? current : "error");
+        if (error.name !== "AbortError") {
+          if (isDevAdminSession) setAuthState("valid");
+          else setAuthState((current) => current === "valid" ? current : "error");
+        }
       }
     })();
     return () => controller.abort();
@@ -258,7 +260,7 @@ function DashboardPage() {
         role === "Teacher" ? "teacher-fullscreen-page" : ""
       }`}
     >
-      {role === "Student" || role === "Teacher" ? (
+                  {role === "Student" || role === "Teacher" ? (
         <WorkspaceSidebarProvider
           storageKey={`educonnect.sidebarCollapsed.${role.toLowerCase()}`}
         >

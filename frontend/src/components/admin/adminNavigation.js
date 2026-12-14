@@ -36,7 +36,7 @@ export const ADMIN_SECTIONS = [
     id: "teachers",
     path: "/admin/teachers",
     title: "Teacher Applications",
-   
+
     icon: ClipboardCheck,
   },
   {

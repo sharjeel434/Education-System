@@ -25,7 +25,6 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { apiFetch } from "../../utils/api";
 import {
   ADMIN_DATA_CHANGED_EVENT,
   MODERATION_APPEAL_STATUSES,
@@ -46,6 +45,11 @@ import {
 } from "./adminData";
 import { getStudentHelpRequests } from "../../utils/books";
 import { createCsvContent, downloadCsv } from "./adminCsvUtils";
+import {
+  adminApiRequest,
+  getAdminSupportQueue,
+  normalizeAdminSupportTicket,
+} from "./adminQueueApi";
 
 const PAGE_SIZE = 15;
 const ALL_REQUEST_STATUSES = [...new Set([...SUPPORT_REQUEST_STATUSES, ...MODERATION_APPEAL_STATUSES])];
@@ -138,36 +142,19 @@ function SupportOverviewTable({ rows, type, error, onOpen }) {
   );
 }
 
-function normalizeBackendTicket(ticket) {
-  return {
-    id: String(ticket.id),
-    ticketId: ticket.ticketId,
-    subject: ticket.subject,
-    description: ticket.description,
-    category: ticket.category,
-    priority: ticket.priority,
-    status: ticket.status,
-    requesterName: ticket.requesterName || "User",
-    requesterEmail: ticket.requesterEmail,
-    requesterRole: ticket.requesterRole,
-    assignedStaff: ticket.assignedStaff || "",
-    assignedBy: ticket.assignedBy || "",
-    responses: (ticket.responses || []).map((response) => ({ id: response.id, message: response.message, type: response.type, author: response.author, authorRole: response.authorRole, createdAt: response.createdAt })),
-    resolvedAt: ticket.resolvedAt || null,
-    closedAt: ticket.closedAt || null,
-    createdAt: ticket.createdAt,
-    updatedAt: ticket.updatedAt,
-  };
-}
-
 function AdminSupportModeration({ email, moderationOnly = false, initialView = "overview", detailPage = false }) {
   const adminActor = email || window.sessionStorage.getItem("educonnect.demoEmail") || "Admin";
   const [localRequests, setRequests] = useState(() => readAdminSupportRequestsState().records);
   const [apiTickets, setApiTickets] = useState([]);
+  const [apiSource, setApiSource] = useState("loading");
   const [apiError, setApiError] = useState("");
-  const [storeError, setStoreError] = useState(() => readAdminSupportRequestsState().error || "");
-  // MongoDB-backed tickets are the primary support records when the backend lists them.
-  const requests = useMemo(() => (apiTickets.length ? apiTickets : localRequests), [apiTickets, localRequests]);
+  const [localStoreError, setStoreError] = useState(() => readAdminSupportRequestsState().error || "");
+  const storeError = apiSource === "backend" ? "" : localStoreError;
+  const requests = useMemo(() => {
+    if (apiSource === "backend") return apiTickets;
+    if (apiSource === "fallback") return localRequests;
+    return [];
+  }, [apiSource, apiTickets, localRequests]);
   const [faqs, setFaqs] = useState(getAdminHelpFaqs);
   const [faqError, setFaqError] = useState(() => readAdminHelpFaqsState().error || "");
   const [activeView, setActiveView] = useState(moderationOnly ? "appeals" : initialView);
@@ -210,13 +197,14 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
 
   const fetchBackendTickets = useCallback(async () => {
     try {
-      const response = await apiFetch("/admin/support/tickets?limit=100", { method: "GET" });
-      if (!response.ok) throw Object.assign(new Error((await response.json().catch(() => ({}))).message || "Support tickets could not be loaded from the backend."), { status: response.status });
-      const data = await response.json();
-      setApiTickets((data.tickets || []).map(normalizeBackendTicket));
+      const queue = await getAdminSupportQueue();
+      setApiTickets(queue.records.map(normalizeAdminSupportTicket));
+      setApiSource("backend");
       setApiError("");
-    } catch {
-      setApiError(""); // MongoDB tickets are optional: browser records still display.
+    } catch (error) {
+      setApiTickets([]);
+      setApiSource(error?.backendUnavailable ? "fallback" : "backend");
+      setApiError(error instanceof Error ? error.message : "Support tickets could not be loaded.");
     }
   }, []);
 
@@ -380,9 +368,7 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
 
   // MongoDB-backed admin actions run first; browser-local updates remain as fallback.
   async function callTicketApi(path, options) {
-    const response = await apiFetch(path, options);
-    if (!response.ok) throw Object.assign(new Error((await response.json().catch(() => ({}))).message || "The support ticket update could not be completed."), { status: response.status });
-    return response.json();
+    return adminApiRequest(path, options);
   }
 
   async function refreshAfterTicketChange() {
@@ -401,6 +387,10 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
         setFeedback({ type: "success", message });
         await refreshAfterTicketChange();
       } catch (error) {
+        if (!error?.backendUnavailable) {
+          setFeedback({ type: "error", message: error instanceof Error ? error.message : "Status could not be updated." });
+          return;
+        }
         try {
           updateAdminSupportRequestStatus(request.id, nextStatus, adminActor, decisionReason);
           setFeedback({ type: "success", message });
@@ -421,6 +411,10 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
         setFeedback({ type: "success", message });
         await refreshAfterTicketChange();
       } catch (error) {
+        if (!error?.backendUnavailable) {
+          setFeedback({ type: "error", message: error instanceof Error ? error.message : "Assignment could not be saved." });
+          return;
+        }
         try {
           updateAdminSupportRequestAssignment(selectedRequest.id, assignment, adminActor);
           setFeedback({ type: "success", message });
@@ -439,6 +433,10 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
         setFeedback({ type: "success", message });
         await refreshAfterTicketChange();
       } catch (error) {
+        if (!error?.backendUnavailable) {
+          setFeedback({ type: "error", message: error instanceof Error ? error.message : "Priority could not be changed." });
+          return;
+        }
         try {
           updateAdminSupportRequestPriority(selectedRequest.id, priorityDraft, adminActor);
           setFeedback({ type: "success", message });
@@ -460,6 +458,10 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
         setFeedback({ type: "success", message });
         await refreshAfterTicketChange();
       } catch (error) {
+        if (!error?.backendUnavailable) {
+          setResponseError(error instanceof Error ? error.message : "Reply could not be sent.");
+          return;
+        }
         try {
           addAdminSupportResponse(selectedRequest.id, { message: responseMessage, type: responseType, author: adminActor, actor: adminActor, authorRole: "Admin" });
           setResponseMessage("");
@@ -554,7 +556,7 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
       )}
 
       {feedback && <p className={`edc-admin-feedback edc-admin-feedback-${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>{feedback.message}</p>}
-      {apiError && <p className="edc-admin-feedback edc-admin-feedback-error" role="status"><AlertTriangle size={15} /> MongoDB support tickets are unavailable: {apiError} Browser records are shown.</p>}
+      {apiError && <p className="edc-admin-feedback edc-admin-feedback-error" role="status"><AlertTriangle size={15} /> {apiSource === "fallback" ? `MongoDB support tickets are unavailable: ${apiError} Browser records are shown.` : apiError}</p>}
       {storeError && <p className="edc-admin-feedback edc-admin-feedback-error" role="alert"><AlertTriangle size={15} /> {storeError} Existing data was preserved.</p>}
 
       {detailPage && <Link className="edc-admin-support-back" to="/admin/support"><ArrowLeft size={15} /> Back to Support Overview</Link>}
@@ -655,7 +657,7 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
           <label>Assigned staff<select value={assignedFilter} onChange={(event) => setAssignedFilter(event.target.value)}><option value="all">All assignments</option><option value="unassigned">Unassigned</option>{assignedStaffOptions.map((staff) => <option key={staff}>{staff}</option>)}</select></label>
           <label>From<input type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} /></label>
           <label>To<input type="date" value={toDate} onChange={(event) => setToDate(event.target.value)} /></label>
-          <div className="edc-admin-support-filter-actions"><button className="edc-admin-action-button" type="submit"><Search size={14} /> Search / Apply Filters</button><button className="edc-admin-action-button" type="button" onClick={resetFilters}><RotateCcw size={14} /> Clear Filters</button><button className="edc-admin-action-button" type="button" onClick={refreshRequests}><Filter size={14} /> Refresh</button></div>
+          <div className="edc-admin-support-filter-actions"><button className="edc-admin-action-button" type="submit"><Search size={14} /> Search / Apply Filters</button><button className="edc-admin-action-button" type="button" onClick={resetFilters}><RotateCcw size={14} /> Clear Filters</button><button className="edc-admin-action-button" type="button" onClick={fetchBackendTickets}><Filter size={14} /> Refresh</button></div>
         </form>
         {storeError ? <div className="edc-admin-applications-empty edc-admin-support-empty" role="alert"><AlertTriangle size={23} /><h3>Saved support records unavailable</h3><p>Fix the browser storage error above before relying on request totals.</p></div> : filteredRequests.length ? <div className="edc-admin-table-wrap"><table className="edc-admin-applications-table edc-admin-support-table"><thead><tr><th>Ticket / Appeal ID</th><th>Requester</th><th>Title</th><th>Category</th><th>Priority</th><th>Assigned Staff</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>{pageRequests.map((item) => <tr key={item.id}>
           <td><code>{item.id}</code></td><td><strong>{item.requesterName || "User"}</strong><small>{item.requesterRole || "Role unknown"} · {item.requesterEmail || "Email unavailable"}</small></td><td><strong>{item.subject}</strong>{item.relatedRecordId && <small>Related: {item.relatedRecordId}</small>}</td><td><span className="edc-admin-activity-tag">{item.category}</span></td><td><span className={`edc-admin-status-badge ${priorityClass(item.priority)}`}>{item.priority || "Medium"}</span></td><td>{item.assignedStaff || <span className="edc-admin-muted">Unassigned</span>}</td><td><span className={`edc-admin-status-badge ${badgeClass(item.status)}`}>{item.status}</span></td><td>{formatTimestamp(item.createdAt)}</td><td><button className="edc-admin-action-button" type="button" onClick={() => openRequest(item)}><Eye size={14} /> View Details</button></td>

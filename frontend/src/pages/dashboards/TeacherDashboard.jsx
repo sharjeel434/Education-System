@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -305,7 +304,7 @@ const emptyCourse = {
   description: "",
   price: "",
   thumbnail: "",
-};  
+};
 
 
 const navigation = [
@@ -321,7 +320,7 @@ const navigation = [
   ["course-assignments", "Course Assignments", ClipboardList],
   ["curriculum", "Curriculum Builder", ListTree],
   ["books", "My PDF/eBooks", BookOpen],
-  ["profile", "My Profile", UserRound],
+
   ["help-support", "Help & Support", LifeBuoy],
    ["appeals", "Moderation & Appeals", ShieldAlert],
 ];
@@ -610,12 +609,12 @@ function TeacherProfileOverview({
           </section>
         </div>
       )}
-    </div>  
+    </div>
   );
 }
 
 function TeacherDashboard({ email = "teacher@example.com", account, onVerificationSubmitted, onLogout: signOut }) {
-  const [showTeachingOptions, setShowTeachingOptions] = useState(false);  
+  const [showTeachingOptions, setShowTeachingOptions] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
@@ -972,7 +971,7 @@ const [lessonForm, setLessonForm] = useState({
   const profileImageUploadRequest = useRef(0);
   const [profileImageProcessing, setProfileImageProcessing] = useState(false);
   const [profileImageError, setProfileImageError] = useState("");
-  
+
 const [previewCourse, setPreviewCourse] = useState(null);
 
 const [courseSearch, setCourseSearch] = useState("");
@@ -1071,7 +1070,7 @@ useEffect(() => {
   function closeCourseEditor() {
     navigateTo("courses");
   }
-  
+
 function handleThumbnailUpload(event) {
   const file = event.target.files?.[0];
 
@@ -1854,7 +1853,7 @@ async function handleTeacherProfileImage(event) {
           onNavigate={navigateTo}
           onLogout={signOut}
         />
-{!["courses", "books", "curriculum", "reviews", "discussions", "lessons", "students", "earnings", "analytics", "quizzes", "course-assignments", "profile", "appeals","help-support"].includes(tab) && (  
+{!["courses", "books", "curriculum", "reviews", "discussions", "lessons", "students", "earnings", "analytics", "quizzes", "course-assignments", "profile", "appeals","help-support"].includes(tab) && (
   <header className="edc-teacher-topbar">
             <div>
               {tab !== "curriculum" && (
@@ -1992,7 +1991,7 @@ async function handleTeacherProfileImage(event) {
 
         {/* MY COURSES */}
 
-       
+
 {tab === "analytics" && <InstructorAnalytics email={email} courses={courses} serverAnalytics={serverTeacherAnalytics} earnings={serverTeacherEarnings} />}
 {tab === "quizzes" && <CourseQuizzes role="teacher" email={email} courses={courses.map(c => ({ ...c, teacherEmail: email }))} />}
 {tab === "course-assignments" && <CourseAssignments role="teacher" email={email} courses={courses.map(c => ({ ...c, teacherEmail: email }))} />}
@@ -2535,7 +2534,7 @@ async function handleTeacherProfileImage(event) {
 
         {/* STUDENTS */}
 
-      
+
 {/* STUDENTS */}
 
 {tab === "students" && !teacherStudentDetailConfig && (
@@ -2745,11 +2744,11 @@ async function handleTeacherProfileImage(event) {
                   </div>
                   <div className="edc-profile-field">
                     <label htmlFor="edc-teacher-teaching-level">Teaching Level</label>
-                    <select 
-                    id="edc-teacher-teaching-level" 
-                    value={teacherTeachingProfile.educationLevel} 
-                    onChange={(event) => 
-                    updateTeacherTeachingProfile("teachingEducationLevel", 
+                    <select
+                    id="edc-teacher-teaching-level"
+                    value={teacherTeachingProfile.educationLevel}
+                    onChange={(event) =>
+                    updateTeacherTeachingProfile("teachingEducationLevel",
                     event.target.value)}>
                       <option value="">Select a teaching level</option>
                       <option value="school">School</option>
@@ -2825,8 +2824,8 @@ async function handleTeacherProfileImage(event) {
 )}
                   {teacherTeachingProfile.educationLevel === "intermediate" && <>
                     <div className="edc-profile-field">
-                      
- 
+
+
                     </div>
                     <div className="edc-profile-field">
   <label>Select Years (Multiple Allowed)</label>
@@ -3178,7 +3177,7 @@ async function handleTeacherProfileImage(event) {
         >
           Course and profile changes are saved in this browser.
         </p>
-        
+
 {previewCourse && (
   <div
     className="edc-teacher-preview-overlay"

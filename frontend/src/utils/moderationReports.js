@@ -7,6 +7,7 @@ import { getReviews, saveModeratedReview } from "./courseReviews";
 import { getBookRecords, getBookReviews, saveBookReviews } from "./books";
 import { readDiscussions, saveDiscussions } from "./courseDiscussions";
 import { getModerationVisibilityMap, setModerationVisibility } from "./moderationVisibility";
+import { apiFetch } from "./api";
 
 export const MODERATION_REPORTS_KEY = "educonnect.moderationReports.v1";
 export const MODERATION_REPORTS_EVENT = "educonnect:moderation-reports-changed";
@@ -48,7 +49,7 @@ export function getModerationReportsState() {
   }
 }
 
-export function submitModerationReport(input) {
+export async function submitModerationReport(input) {
   const reason = String(input.reason || "").trim();
   const description = String(input.description || "").trim();
   const priority = "Medium";
@@ -71,7 +72,7 @@ export function submitModerationReport(input) {
   if (activeDuplicate) throw new Error("You already have an active report for this item.");
 
   const now = new Date().toISOString();
-  const record = {
+  let record = {
     id: reportId(),
     reportType: input.reportType === "user" ? "user" : "content",
     targetType: String(input.targetType),
@@ -94,7 +95,18 @@ export function submitModerationReport(input) {
     violation: null,
     appealId: "",
   };
-  window.localStorage.setItem(MODERATION_REPORTS_KEY, JSON.stringify([record, ...state.records]));
+  try {
+    const response = await apiFetch("/moderation/reports", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw Object.assign(new Error(data.message || "Report could not be submitted."), { status: response.status });
+    record = data.report;
+  } catch (error) {
+    if (error?.status) throw error;
+  }
+  window.localStorage.setItem(MODERATION_REPORTS_KEY, JSON.stringify([record, ...state.records.filter((item) => item.id !== record.id)]));
   announce();
   return record;
 }

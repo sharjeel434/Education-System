@@ -35,10 +35,46 @@ function getTimestamp(record, fields) {
   return null;
 }
 
-function getCourseNotifications(teachers) {
+function getCourseNotifications(teachers, liveCourses) {
   const notifications = [];
   const errors = [];
   const seen = new Set();
+
+  function addCourse(course, fallbackEmail = "") {
+    if (course.status !== "Pending Approval") return;
+    const teacherEmail = firstText(course, ["teacherEmail", "instructorEmail"])
+      || fallbackEmail;
+    const identity = course.id === undefined || course.id === null || course.id === ""
+      ? JSON.stringify(course)
+      : String(course.id);
+    const dedupeKey = `${teacherEmail.toLowerCase()}:${identity}`;
+    if (seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
+
+    const courseTitle = firstText(course, ["title", "name"]) || "Untitled course";
+    notifications.push({
+      id: `course:${dedupeKey}`,
+      category: "course",
+      categoryLabel: "Course review",
+      title: "Course awaiting approval",
+      description: `${courseTitle} is marked Pending Approval.`,
+      related: courseTitle,
+      timestamp: getTimestamp(course, [
+        "submittedAt",
+        "submissionDate",
+        "submittedOn",
+        "submittedDate",
+        "createdAt",
+      ]),
+      path: "/admin/courses",
+      icon: BookOpenCheck,
+    });
+  }
+
+  if (Array.isArray(liveCourses)) {
+    liveCourses.filter(isRecord).forEach((course) => addCourse(course));
+    return { notifications, errors };
+  }
 
   teachers.forEach((teacher) => {
     const teacherEmail = teacher.email.trim();
@@ -58,59 +94,36 @@ function getCourseNotifications(teachers) {
       return;
     }
 
-    courses.filter(isRecord).forEach((course) => {
-      if (course.status !== "Pending Approval") return;
-
-      const identity =
-        course.id === undefined || course.id === null || course.id === ""
-          ? JSON.stringify(course)
-          : String(course.id);
-      const dedupeKey = `${teacherEmail.toLowerCase()}:${identity}`;
-      if (seen.has(dedupeKey)) return;
-      seen.add(dedupeKey);
-
-      const courseTitle = firstText(course, ["title", "name"]) || "Untitled course";
-      notifications.push({
-        id: `course:${dedupeKey}`,
-        category: "course",
-        categoryLabel: "Course review",
-        title: "Course awaiting approval",
-        description: `${courseTitle} is marked Pending Approval.`,
-        related: courseTitle,
-        timestamp: getTimestamp(course, [
-          "submittedAt",
-          "submissionDate",
-          "submittedOn",
-          "submittedDate",
-          "createdAt",
-        ]),
-        path: "/admin/courses",
-        icon: BookOpenCheck,
-      });
-    });
+    courses.filter(isRecord).forEach((course) => addCourse(course, teacherEmail));
   });
 
   return { notifications, errors };
 }
 
-export function getAdminNotifications() {
+export function getAdminNotifications({
+  teacherApplications,
+  courses,
+  knowledgeProposals,
+  supportRequests,
+} = {}) {
   const errors = [];
   const userState = readAdminUsersState();
   if (userState.error) errors.push(userState.error);
 
   const teachers = getAdminTeachers(userState.users);
+  const notificationTeachers = Array.isArray(teacherApplications)
+    ? teacherApplications
+    : teachers;
   const notifications = [];
 
-  teachers.forEach((teacher) => {
-    if (
-      typeof teacher.status !== "string" ||
-      teacher.status.trim().toLowerCase() !== "pending"
-    ) {
-      return;
-    }
+  notificationTeachers.forEach((teacher) => {
+    const status = firstText(teacher, ["status", "teacherStatus"])
+      .toLowerCase();
+    if (status !== "pending") return;
 
-    const email = teacher.email.trim().toLowerCase();
-    const name = firstText(teacher, ["name"]) || email;
+    const email = firstText(teacher, ["email"]).toLowerCase();
+    if (!email) return;
+    const name = firstText(teacher, ["name", "fullName"]) || email;
     notifications.push({
       id: `teacher:${email}`,
       category: "teacher",
@@ -129,11 +142,13 @@ export function getAdminNotifications() {
     });
   });
 
-  const courseState = getCourseNotifications(teachers);
+  const courseState = getCourseNotifications(teachers, courses);
   notifications.push(...courseState.notifications);
   errors.push(...courseState.errors);
 
-  const knowledgeState = getAdminKnowledgeStorageState();
+  const knowledgeState = Array.isArray(knowledgeProposals)
+    ? { proposals: knowledgeProposals, error: "" }
+    : getAdminKnowledgeStorageState();
   if (knowledgeState.error) errors.push(knowledgeState.error);
   const seenProposals = new Set();
   knowledgeState.proposals.forEach((proposal) => {
@@ -164,7 +179,9 @@ export function getAdminNotifications() {
     });
   });
 
-  const supportState = readAdminSupportRequestsState();
+  const supportState = Array.isArray(supportRequests)
+    ? { records: supportRequests, error: "" }
+    : readAdminSupportRequestsState();
   if (supportState.error) errors.push(supportState.error);
   supportState.records.forEach((request) => {
     if (request.legacyImported) return;

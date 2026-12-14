@@ -37,6 +37,15 @@ import {
   getAdminPlatformSettings,
 } from "./adminPlatformSettings";
 import { createCsvContent, downloadCsv } from "./adminCsvUtils";
+import { getAdminTeacherApplications } from "./adminTeacherApi";
+import {
+  adminApiRequest,
+  getAdminContentQueue,
+  getAdminOperationalQueue,
+  getAdminSupportQueue,
+  normalizeAdminSupportTicket,
+  saveAdminOperationalRecord,
+} from "./adminQueueApi";
 import { courseReviewKey, getReviews, REVIEW_EVENT } from "../../utils/courseReviews";
 
 const SECTIONS = [
@@ -106,6 +115,72 @@ function loadMarketplaceData() {
   };
 }
 
+async function loadLiveMarketplaceData() {
+  const local = loadMarketplaceData();
+  try {
+    const [teachers, courses, support, decisions, bookings] = await Promise.all([
+      getAdminTeacherApplications(),
+      getAdminContentQueue("courses"),
+      getAdminSupportQueue(),
+      getAdminOperationalQueue(
+        "tutor-profiles",
+        local.profiles.map((profile) => ({ id: profile.id, status: profile.status })),
+        (profile) => profile.id,
+      ),
+      getAdminOperationalQueue(
+        "tutor-bookings",
+        local.bookings.records,
+        (booking) => booking.id,
+      ),
+    ]);
+    const localByEmail = new Map(
+      local.profiles.map((profile) => [String(profile.email).toLowerCase(), profile]),
+    );
+    const decisionsById = new Map(
+      decisions.records.map((record) => [String(record.id), record]),
+    );
+    const profiles = teachers.map((teacher) => {
+      const localProfile = localByEmail.get(String(teacher.email).toLowerCase()) || {};
+      const decision = decisionsById.get(String(teacher.id)) || {};
+      const defaultStatus = teacher.status === "approved"
+        ? "Verified"
+        : teacher.status === "rejected"
+          ? "Rejected"
+          : "Pending Review";
+      return {
+        ...localProfile,
+        id: teacher.id,
+        name: teacher.name,
+        email: teacher.email,
+        createdAt: teacher.createdAt,
+        status: decision.status || defaultStatus,
+      };
+    });
+    return {
+      ...local,
+      source: "backend",
+      users: { users: teachers, error: null },
+      profiles,
+      listings: { records: courses.records, errors: [] },
+      bookings: { records: bookings.records, errors: [] },
+      requests: {
+        records: support.records.map(normalizeAdminSupportTicket),
+        error: null,
+      },
+      settings: {
+        ...local.settings,
+        tutorReviews: Object.fromEntries(
+          decisions.records.map((record) => [record.id, record.status]),
+        ),
+        error: null,
+      },
+    };
+  } catch (error) {
+    if (error?.backendUnavailable) return { ...local, source: "fallback" };
+    throw error;
+  }
+}
+
 function subjectList(profile) {
   if (Array.isArray(profile.subjects)) return profile.subjects;
   return String(profile.subject || "")
@@ -147,7 +222,7 @@ function formatDate(value) {
 }
 
 function AdminTutorMarketplace({ email }) {
-  const [data, setData] = useState(loadMarketplaceData);
+  const [data, setData] = useState(() => ({ ...loadMarketplaceData(), source: "loading" }));
   const [search, setSearch] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("all");
   const [dateRange, setDateRange] = useState("all");
@@ -158,17 +233,23 @@ function AdminTutorMarketplace({ email }) {
   const [selected, setSelected] = useState(null);
   const [feedback, setFeedback] = useState(null);
 
-  function refresh() {
-    setData(loadMarketplaceData());
+  async function refresh() {
+    try {
+      setData(await loadLiveMarketplaceData());
+    } catch (error) {
+      setFeedback({ type: "error", text: error instanceof Error ? error.message : "Tutor marketplace could not be loaded." });
+    }
   }
 
   useEffect(() => {
+    const initialRefresh = window.setTimeout(refresh, 0);
     window.addEventListener("storage", refresh);
     window.addEventListener(ADMIN_DATA_CHANGED_EVENT, refresh);
     window.addEventListener(ADMIN_PLATFORM_SETTINGS_CHANGED_EVENT, refresh);
     window.addEventListener(REVIEW_EVENT, refresh);
     window.addEventListener("educonnect:student-data-changed", refresh);
     return () => {
+      window.clearTimeout(initialRefresh);
       window.removeEventListener("storage", refresh);
       window.removeEventListener(ADMIN_DATA_CHANGED_EVENT, refresh);
       window.removeEventListener(ADMIN_PLATFORM_SETTINGS_CHANGED_EVENT, refresh);
@@ -353,15 +434,25 @@ function AdminTutorMarketplace({ email }) {
     setPage(1);
   }
 
-  function recordActivity(profile, status) {
+  async function recordActivity(profile, status) {
     try {
-      updateTutorReviewStatus(
-        data.settings,
-        profile.id,
-        status,
-        email || window.sessionStorage.getItem("educonnect.demoEmail") || "Admin",
-      );
-      refresh();
+      try {
+        updateTutorReviewStatus(
+          data.settings,
+          profile.id,
+          status,
+          email || window.sessionStorage.getItem("educonnect.demoEmail") || "Admin",
+        );
+      } catch (localError) {
+        if (data.source === "fallback") throw localError;
+      }
+      if (data.source !== "fallback") {
+        await saveAdminOperationalRecord("tutor-profiles", profile.id, {
+          id: profile.id,
+          status,
+        });
+      }
+      await refresh();
       setSelected((current) => current && current.id === profile.id ? { ...current, status } : current);
       setFeedback({ type: "success", text: `Review status updated to ${status}.` });
     } catch (error) {
@@ -372,14 +463,22 @@ function AdminTutorMarketplace({ email }) {
     }
   }
 
-  function updateBooking(booking, status) {
+  async function updateBooking(booking, status) {
     try {
-      updateAdminTutorBookingStatus(
-        booking,
-        status,
-        email || window.sessionStorage.getItem("educonnect.demoEmail") || "Admin",
-      );
-      refresh();
+      const updated = { ...booking, status, adminReviewedAt: new Date().toISOString() };
+      if (data.source !== "fallback") {
+        await saveAdminOperationalRecord("tutor-bookings", booking.id, updated);
+      }
+      try {
+        updateAdminTutorBookingStatus(
+          booking,
+          status,
+          email || window.sessionStorage.getItem("educonnect.demoEmail") || "Admin",
+        );
+      } catch {
+        // MongoDB remains authoritative when this browser has no legacy booking.
+      }
+      await refresh();
       setSelected(null);
       setFeedback({
         type: "success",
@@ -393,14 +492,21 @@ function AdminTutorMarketplace({ email }) {
     }
   }
 
-  function updateCase(request, status) {
+  async function updateCase(request, status) {
     try {
-      updateAdminSupportRequestStatus(
-        request.id,
-        status,
-        email || window.sessionStorage.getItem("educonnect.demoEmail") || "Admin",
-      );
-      refresh();
+      if (data.source !== "fallback") {
+        await adminApiRequest(
+          `/admin/support/tickets/${encodeURIComponent(request.id)}/status`,
+          { method: "PATCH", body: JSON.stringify({ status }) },
+        );
+      } else {
+        updateAdminSupportRequestStatus(
+          request.id,
+          status,
+          email || window.sessionStorage.getItem("educonnect.demoEmail") || "Admin",
+        );
+      }
+      await refresh();
       setSelected(null);
       setFeedback({ type: "success", text: `Support record status updated to ${status}.` });
     } catch (error) {

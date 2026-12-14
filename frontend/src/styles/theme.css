@@ -219,7 +219,7 @@
 
   /* Student-specific visualizations */
   --edc-student-shell-glow: #efe5ff88;
-  --edc-student-progress-color: var(--edc-success);
+  --edc-student-progress-color: #EABF43;
   --edc-student-progress-track: var(--edc-success-track);
   --edc-student-circle-color: var(--edc-info);
   --edc-student-circle-light: var(--edc-info-light);

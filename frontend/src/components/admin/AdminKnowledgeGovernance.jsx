@@ -39,6 +39,10 @@ import {
   saveAdminPlatformSettings,
 } from "./adminPlatformSettings";
 import { createCsvContent, downloadCsv } from "./adminCsvUtils";
+import {
+  getAdminOperationalQueue,
+  saveAdminOperationalRecord,
+} from "./adminQueueApi";
 
 const KNOWLEDGE_FILTERS = [
   ["all", "All Proposals"],
@@ -220,6 +224,7 @@ function AdminKnowledgeGovernance() {
   const [storeError, setStoreError] = useState(
     () => getAdminKnowledgeStorageState().error || "",
   );
+  const [queueSource, setQueueSource] = useState("loading");
   const [courseChoices, setCourseChoices] = useState(readCourseChoices);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -242,21 +247,34 @@ function AdminKnowledgeGovernance() {
   const returnFocusRef = useRef(null);
   const pageSize = 8;
 
-  const refreshData = useCallback(() => {
+  const refreshData = useCallback(async () => {
     const state = getAdminKnowledgeStorageState();
-    setProposals(state.proposals);
-    setStoreError(state.error || "");
+    try {
+      const queue = await getAdminOperationalQueue(
+        "knowledge",
+        state.proposals,
+        (proposal) => proposal.proposalId,
+      );
+      setProposals(queue.records);
+      setQueueSource(queue.source);
+      setStoreError(queue.source === "fallback" ? state.error || "" : "");
+      setSelectedProposal((current) =>
+        current
+          ? queue.records.find(
+              (proposal) => proposalKey(proposal) === proposalKey(current),
+            ) ?? null
+          : null,
+      );
+    } catch (loadError) {
+      setProposals([]);
+      setQueueSource("backend");
+      setStoreError(loadError instanceof Error ? loadError.message : "Knowledge proposals could not be loaded.");
+    }
     setCourseChoices(readCourseChoices());
-    setSelectedProposal((current) =>
-      current
-        ? state.proposals.find(
-            (proposal) => proposalKey(proposal) === proposalKey(current),
-          ) ?? null
-        : null,
-    );
   }, []);
 
   useEffect(() => {
+    const initialRefresh = window.setTimeout(refreshData, 0);
     window.addEventListener("storage", refreshData);
     window.addEventListener("storage", refreshPlatformSettings);
     window.addEventListener(ADMIN_DATA_CHANGED_EVENT, refreshData);
@@ -276,6 +294,7 @@ function AdminKnowledgeGovernance() {
     window.addEventListener("keydown", closeOnEscape);
 
     return () => {
+      window.clearTimeout(initialRefresh);
       window.removeEventListener("storage", refreshData);
       window.removeEventListener("storage", refreshPlatformSettings);
       window.removeEventListener(ADMIN_DATA_CHANGED_EVENT, refreshData);
@@ -499,7 +518,7 @@ function AdminKnowledgeGovernance() {
     }
   }
 
-  function submitCourseProposal(event) {
+  async function submitCourseProposal(event) {
     event.preventDefault();
     setFeedback("");
     setError("");
@@ -512,8 +531,11 @@ function AdminKnowledgeGovernance() {
     }
 
     try {
-      createAdminKnowledgeProposal(choice.course, choice.teacherName);
-      refreshData();
+      const proposal = createAdminKnowledgeProposal(choice.course, choice.teacherName);
+      if (queueSource !== "fallback") {
+        await saveAdminOperationalRecord("knowledge", proposal.proposalId, proposal);
+      }
+      await refreshData();
       setCreateDialogOpen(false);
       setSelectedCourseKey("");
       setFeedback(
@@ -528,7 +550,7 @@ function AdminKnowledgeGovernance() {
     }
   }
 
-  function submitReviewDecision(status) {
+  async function submitReviewDecision(status) {
     setFeedback("");
     setError("");
     if (status !== "Approved for Processing" && reviewNote.trim().length < 10) {
@@ -545,11 +567,37 @@ function AdminKnowledgeGovernance() {
     }
 
     try {
-      updateAdminKnowledgeProposal(
-        selectedProposal.proposalId,
-        status,
-        reviewNote,
-      );
+      if (queueSource === "fallback") {
+        updateAdminKnowledgeProposal(
+          selectedProposal.proposalId,
+          status,
+          reviewNote,
+        );
+      } else {
+        const updatedProposal = {
+          ...selectedProposal,
+          status,
+          reviewNotes: reviewNote.trim(),
+          ...(status === "Rights Evidence Requested"
+            ? { rightsEvidenceStatus: "Evidence Requested" }
+            : {}),
+          decisionAt: new Date().toISOString(),
+        };
+        await saveAdminOperationalRecord(
+          "knowledge",
+          selectedProposal.proposalId,
+          updatedProposal,
+        );
+        try {
+          updateAdminKnowledgeProposal(
+            selectedProposal.proposalId,
+            status,
+            reviewNote,
+          );
+        } catch {
+          // MongoDB remains authoritative if this browser has no legacy copy.
+        }
+      }
       const manager = window.sessionStorage.getItem("educonnect.demoEmail") || "Admin";
       appendAdminActivityRecord({
         id: `knowledge-${selectedProposal.proposalId}-${Date.now()}`,
@@ -577,7 +625,7 @@ function AdminKnowledgeGovernance() {
                 : "Knowledge proposal change request",
         result: "Success",
       });
-      refreshData();
+      await refreshData();
       setSelectedProposal(null);
       setFeedback(
         status === "Approved for Processing"

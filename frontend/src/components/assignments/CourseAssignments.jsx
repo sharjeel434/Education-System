@@ -438,7 +438,7 @@ function Teacher({ email, courses }) {
     <main className="edca-root edca-teacher-dashboard">
       <header className="edca-t-header">
         <div>
-          
+
           <h1><ClipboardList size={26} /> Course Assignments</h1>
           <p>Create, manage, and grade assignments from your saved student submissions.</p>
         </div>
@@ -1227,4 +1227,3 @@ function MongoStudent({ courses, dashboardLayout = false }) {
     </section>
   );
 }
-

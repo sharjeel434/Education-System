@@ -4,7 +4,7 @@ import {
   getConfiguredDevelopmentAdminEmail,
   isDevelopmentAdminSession,
   matchesDevelopmentAdminCredentials,
-} from "../../src/utils/devAdminSession.js";
+} from "../../frontend/src/utils/devAdminSession.js";
 
 const developmentConfig = {
   isDevelopment: true,

@@ -3,6 +3,7 @@
 .edc-ov-welcome { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(180px, .9fr) minmax(190px, .95fr); align-items: center; overflow: hidden; min-height: 160px; padding: 12px 24px; border-radius: 15px; background: radial-gradient(ellipse at 74% 8%, #a967ff 0, transparent 55%), linear-gradient(110deg, #7420d7, #7534e5 58%, #8a3ff0); color: #fff; }
 .edc-ov-welcome::after { position: absolute; bottom: -118px; left: 150px; width: 700px; height: 250px; border-radius: 50%; background: #fff; opacity: .035; transform: rotate(-15deg); content: ""; pointer-events: none; }
 .edc-ov-welcome-copy { position: relative; z-index: 1; }
+.edc-ov-welcome-eyebrow { display: inline-flex; align-items: center; gap: px; margin: 0 0 15px; padding: 7px 8px; border-radius: 400px; background: rgba(255, 255, 255, 0.96); color: #743aad; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; box-shadow: 0 3px 10px rgba(16, 4, 68, 0.192); }
 .edc-ov-welcome-copy h2 { margin: 0; color: #fff; font-size: clamp(21px, 1.8vw, 28px); font-weight: 750; line-height: 1.23; letter-spacing: -.6px; overflow-wrap: anywhere; }
 .edc-ov-welcome-copy h2 > span { display: inline-block; font-size: .86em; }
 .edc-ov-welcome-copy p { margin: 10px 0 0; color: #f5ecff; font-size: 12px; line-height: 1.55; }

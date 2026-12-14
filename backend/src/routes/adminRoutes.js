@@ -17,6 +17,12 @@ import {
   addSupportTicketReply,
   listSupportTicketStats,
 } from "../controllers/adminSupportController.js";
+import {
+  deleteAdminQueueRecord,
+  importAdminQueue,
+  listAdminQueue,
+  saveAdminQueueRecord,
+} from "../controllers/adminQueueController.js";
 
 const router = express.Router();
 router.use(protect);
@@ -46,6 +52,12 @@ router.patch("/support/tickets/:id/status", authorize("admin"), updateSupportTic
 router.patch("/support/tickets/:id/priority", authorize("admin"), updateSupportTicketPriority);
 router.patch("/support/tickets/:id/assign", authorize("admin"), assignSupportTicket);
 router.post("/support/tickets/:id/replies", authorize("admin"), addSupportTicketReply);
+
+// Operational review queues without a dedicated domain model: authenticated Admin only.
+router.get("/queues/:queue", authorize("admin"), listAdminQueue);
+router.post("/queues/:queue/import", authorize("admin"), importAdminQueue);
+router.put("/queues/:queue/:recordId", authorize("admin"), saveAdminQueueRecord);
+router.delete("/queues/:queue/:recordId", authorize("admin"), deleteAdminQueueRecord);
 
 // User Management (MongoDB-backed): Admin only.
 router.get("/users", authorize("admin"), listUsers);

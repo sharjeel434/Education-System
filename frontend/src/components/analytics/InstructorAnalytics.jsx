@@ -430,7 +430,7 @@ export default function InstructorAnalytics({ email, courses = [], serverAnalyti
         <>
           <header className="edc-ia-head">
             <div>
-             
+
               <h1><ChartNoAxesCombined size={25} /> Learning Analytics &amp; Sales</h1>
               <p>Track saved student progress, course activity, and recorded demo sales.</p>
             </div>
