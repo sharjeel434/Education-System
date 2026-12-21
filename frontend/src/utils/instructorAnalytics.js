@@ -18,13 +18,8 @@ function readJson(key, fallback) {
   }
 }
 
-function studentIdentity(email, registered) {
-  const profile = readJson(`educonnect.student.${email}.profile`, {});
-  const account = registered.find((user) => normalize(user?.email) === email);
-  return {
-    name: profile?.fullName || profile?.name || account?.name || email,
-    avatar: profile?.avatar || "",
-  };
+function studentIdentity(email) {
+  return { name: email, avatar: "" };
 }
 
 // The same saved records drive the overview, students, sales and analytics pages.
@@ -47,8 +42,6 @@ export function collectInstructorCourseAnalytics(email, courses = []) {
       },
     ]),
   );
-  const registeredValue = readJson("educonnect.registeredUsers", []);
-  const registered = Array.isArray(registeredValue) ? registeredValue : [];
   const seenOrders = new Set();
   const seenOrderItems = new Set();
   const orderPurchases = new Set();
@@ -97,7 +90,7 @@ export function collectInstructorCourseAnalytics(email, courses = []) {
           : 0;
         course.enrollmentRecords.push({
           id: `${student}::${course.id}`,
-          ...studentIdentity(student, registered),
+          ...studentIdentity(student),
           email: student,
           courseId: String(course.id),
           courseTitle: course.title || row.title || "Untitled course",

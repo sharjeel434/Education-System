@@ -29,6 +29,33 @@ teacherSchema.add({
     default: "",
     maxlength: 2000
   },
+  headline: {
+    type: String,
+    trim: true,
+    default: "",
+    maxlength: 200
+  },
+  expertise: {
+    type: String,
+    trim: true,
+    default: "",
+    maxlength: 500
+  },
+  teachingSubjects: {
+    type: [String],
+    default: []
+  },
+  availability: {
+    type: String,
+    enum: ["", "Available", "Busy", "Unavailable"],
+    default: ""
+  },
+  teachingProgram: {
+    type: String,
+    trim: true,
+    default: "",
+    maxlength: 100
+  },
 
   // Only one primary teaching level can be selected
   teachingLevel: {

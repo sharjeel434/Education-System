@@ -98,32 +98,34 @@ const publicUser = async (user) => {
     if (user.role === "teacher") {
       data.canUploadContent = true;
 
-// Return Teacher profile fields from MongoDB
-if (user.role === "teacher") {
-  data.qualification = user.qualification || "";
-  data.experience = user.experience || "";
-  data.aboutMe = user.aboutMe || "";
-  data.teachingLevel = user.teachingLevel || "";
-
-  // Return the saved multiple selections
-  data.schoolClasses = user.schoolClasses || [];
-  data.collegeYears = user.collegeYears || [];
-  data.collegeGroups = user.collegeGroups || [];
-
-  data.universityDegreeLevels =
-    user.universityDegreeLevels || [];
-
-  data.universityPrograms =
-    user.universityPrograms || [];
-
-  data.onlineCourseInterests =
-    user.onlineCourseInterests || [];
-
-  // Control the Update Your Profile banner
-  data.profileUpdatedOnce =
-    user.profileUpdatedOnce === true;
-}
-
+      data.qualification = user.qualification || "";
+      data.experience = user.experience || "";
+      data.aboutMe = user.aboutMe || "";
+      data.headline = user.headline || "";
+      data.expertise = user.expertise || "";
+      data.availability = user.availability || "";
+      data.teachingProgram = user.teachingProgram || "";
+      data.teachingSubjects = user.teachingSubjects || [];
+      data.teachingLevel = user.teachingLevel || "";
+      data.schoolClasses = user.schoolClasses || [];
+      data.collegeYears = user.collegeYears || [];
+      data.collegeGroups = user.collegeGroups || [];
+      data.universityDegreeLevels = user.universityDegreeLevels || [];
+      data.universityPrograms = user.universityPrograms || [];
+      data.onlineCourseInterests = user.onlineCourseInterests || [];
+      data.profileUpdatedOnce = user.profileUpdatedOnce === true;
+    } else {
+      data.phone = user.phone || "";
+      data.city = user.city || "";
+      data.about = user.about || "";
+      data.educationLevel = user.educationLevel || "";
+      data.classNumber = user.classNumber || "";
+      data.intermediateYear = user.intermediateYear || "";
+      data.stream = user.stream || "";
+      data.degreeLevel = user.degreeLevel || "";
+      data.programChoice = user.programChoice || "";
+      data.program = user.program || "";
+      data.profileCompleted = user.profileCompleted === true;
     }
   }
 

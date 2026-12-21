@@ -5,6 +5,7 @@ import { beginProviderCheckout } from "../../utils/paymentFlow";
 import PaymentProviderPicker from "../../components/Marketplace/PaymentProviderPicker";
 import { getCartState, getStudentOrders, addToCart, removeFromCart, clearCart, demoCheckout, ORDERS_EVENT } from "../../utils/studentCart";
 import { CART_CHANGED_EVENT } from "../../utils/marketplaceApi";
+import { apiFetch } from "../../utils/api";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -259,7 +260,24 @@ function ProgressBar({ value, label = "Progress" }) {
   );
 }
 
-export default function StudentDashboard({ email = "student", account, onVerificationSubmitted }) {
+function studentProfileFromAccount(user = {}) {
+  return {
+    fullName: user.fullName || "",
+    phone: user.phone || "",
+    city: user.city || "",
+    about: user.about || "",
+    avatar: user.avatar || "",
+    educationLevel: user.educationLevel || "",
+    classNumber: user.classNumber || "",
+    intermediateYear: user.intermediateYear || "",
+    stream: user.stream || "PreEngineering",
+    degreeLevel: user.degreeLevel || "",
+    programChoice: user.programChoice || "",
+    program: user.program || "",
+  };
+}
+
+export default function StudentDashboard({ email = "student", account, onAccountUpdate, onVerificationSubmitted }) {
   const cnicStatus = account?.cnicVerification?.status || "not_submitted";
   const identityVerified = cnicStatus === "verified";
   const baseKey = `educonnect.student.${email.trim().toLowerCase()}`;
@@ -369,70 +387,27 @@ export default function StudentDashboard({ email = "student", account, onVerific
     } catch { /* wait for metadata */ }
   }
 
-  const registeredAccount = useMemo(() => {
-    const accountEmail = String(email || "").trim().toLowerCase();
-    const users = readStorage("educonnect.registeredUsers", []);
-    if (!accountEmail || !Array.isArray(users)) return null;
-    return users.find((user) => String(user?.email || "").trim().toLowerCase() === accountEmail) || null;
-  }, [email]);
   const [profileCompleted, setProfileCompleted] = useState(
-    () => registeredAccount?.profileCompleted === true
+    () => account?.profileCompleted === true
   );
-  const [studentProfile, setStudentProfile] = useState(() => {
-    const existingProfile = readStorage(`${baseKey}.profile`, {});
-    return {
-      fullName:existingProfile.fullName || account?.fullName || registeredAccount?.name || ""  ,
-      phone: existingProfile.phone || "",
-      city: existingProfile.city || "",
-      about: existingProfile.about || "",
-      avatar: existingProfile.avatar || "",
-      educationLevel: existingProfile.educationLevel || "",
-      classNumber: existingProfile.classNumber || "",
-      intermediateYear: existingProfile.intermediateYear || "",
-      stream: existingProfile.stream || "PreEngineering",
-      degreeLevel: existingProfile.degreeLevel || "",
-      programChoice: existingProfile.programChoice || "",
-      program: existingProfile.program || "",
-    };
-  });
-  const [profileDraft, setProfileDraft] = useState(() =>
-    (() => {
-      const existingProfile = readStorage(`${baseKey}.profile`, {});
-      return {
-        fullName: existingProfile.fullName || registeredAccount?.name || "",
-        phone: existingProfile.phone || "",
-        city: existingProfile.city || "",
-        about: existingProfile.about || "",
-        avatar: existingProfile.avatar || "",
-        educationLevel: existingProfile.educationLevel || "",
-        classNumber: existingProfile.classNumber || "",
-        intermediateYear: existingProfile.intermediateYear || "",
-        stream: existingProfile.stream || "PreEngineering",
-        degreeLevel: existingProfile.degreeLevel || "",
-        programChoice: existingProfile.programChoice || "",
-        program: existingProfile.program || "",
-      };
-    })()
-  );
+  const [studentProfile, setStudentProfile] = useState(() => studentProfileFromAccount(account));
+  const [profileDraft, setProfileDraft] = useState(() => studentProfileFromAccount(account));
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileNotice, setProfileNotice] = useState("");
   const [resourceNotice, setResourceNotice] = useState("");
   const [serverRecommendations, setServerRecommendations] = useState(null);
   const [interestProfile, setInterestProfile] = useState({ interests: [], learningGoals: [] });
   const [serverStudentAnalytics, setServerStudentAnalytics] = useState(null);
-  const profileDisplayName = studentProfile.fullName?.trim() || account?.fullName || registeredAccount?.name?.trim() || "Student";
-  const profileAvatar = studentProfile.avatar || registeredAccount?.avatar || registeredAccount?.profile?.avatar || "";
+  const profileDisplayName = studentProfile.fullName?.trim() || account?.fullName || "Student";
+  const profileAvatar = studentProfile.avatar || account?.avatar || "";
 
   useEffect(() => {
-    try {
-      localStorage.setItem(`${baseKey}.profile`, JSON.stringify(studentProfile));
-      window.dispatchEvent(new Event("educonnect:student-header-changed"));
-    } catch {
-      // Surface persistence failure in the profile editor.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setProfileNotice("Profile image may be too large for browser storage. Try a smaller photo.");
-    }
-  }, [baseKey, studentProfile]);
+    if (editingProfile) return;
+    const savedProfile = studentProfileFromAccount(account);
+    setStudentProfile(savedProfile);
+    setProfileDraft(savedProfile);
+    setProfileCompleted(account?.profileCompleted === true);
+  }, [account, editingProfile]);
 
   // Phase 7: load personalized recommendations, interest profile, and analytics from MongoDB.
   useEffect(() => {
@@ -480,7 +455,7 @@ export default function StudentDashboard({ email = "student", account, onVerific
       phone: profileDraft.phone.trim().slice(0, 25),
       city: profileDraft.city.trim().slice(0, 80),
       about: profileDraft.about.trim().slice(0, 500),
-      avatar: profileDraft.avatar || "",
+      avatar: profileDraft.avatar === null ? null : profileDraft.avatar || "",
       educationLevel: profileDraft.educationLevel || "",
       classNumber: profileDraft.educationLevel === "school" ? profileDraft.classNumber : "",
       intermediateYear: profileDraft.educationLevel === "intermediate" ? profileDraft.intermediateYear : "",
@@ -489,8 +464,6 @@ export default function StudentDashboard({ email = "student", account, onVerific
       programChoice: ["university", "online"].includes(profileDraft.educationLevel) ? profileDraft.programChoice : "",
       program: ["university", "online"].includes(profileDraft.educationLevel) ? profileDraft.program.trim().slice(0, 100) : "",
 };
-    setStudentProfile(nextProfile);
-
     const hasEducationLevel = Boolean(
       String(nextProfile.educationLevel || "").trim()
     );
@@ -513,34 +486,24 @@ export default function StudentDashboard({ email = "student", account, onVerific
               : false
     );
 
-    setProfileCompleted(complete);
-
     try {
-      const users = readStorage("educonnect.registeredUsers", []);
-
-      if (Array.isArray(users)) {
-        const accountEmail = String(email || "").trim().toLowerCase();
-
-        const accountIndex = users.findIndex(
-          (user) =>
-            String(user?.email || "").trim().toLowerCase() === accountEmail
-        );
-
-        if (accountIndex >= 0) {
-          users[accountIndex] = {
-            ...users[accountIndex],
-            name: nextProfile.fullName,
-            profileCompleted: complete,
-          };
-
-          localStorage.setItem(
-            "educonnect.registeredUsers",
-            JSON.stringify(users)
-          );
-        }
+      const response = await apiFetch("/auth/me/profile", {
+        method: "PATCH",
+        body: JSON.stringify({ ...nextProfile, profileCompleted: complete }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.user) {
+        throw new Error(result.message || "Profile could not be saved.");
       }
-    } catch {
-      // The profile remains saved if account metadata cannot be updated.
+      const savedProfile = studentProfileFromAccount(result.user);
+      setStudentProfile(savedProfile);
+      setProfileDraft(savedProfile);
+      setProfileCompleted(result.user.profileCompleted === true);
+      onAccountUpdate?.(result.user);
+      window.dispatchEvent(new Event("educonnect:student-header-changed"));
+    } catch (error) {
+      setProfileNotice(error instanceof Error ? error.message : "Profile could not be saved.");
+      return;
     }
 
     const interests = String(profileDraft.interestsText || "")
@@ -568,13 +531,10 @@ export default function StudentDashboard({ email = "student", account, onVerific
         .then(setServerRecommendations)
         .catch(() => {});
 
-      setProfileNotice("Profile and learning interests saved.");
-        } catch {
+      setProfileNotice("Profile and learning interests saved to your account.");
+    } catch {
       setInterestProfile({ interests, learningGoals });
-
-      setProfileNotice(
-        "Profile saved in this browser. Learning interests could not be synced to the server right now."
-      );
+      setProfileNotice("Profile saved to MongoDB. Learning interests could not be synced to the server right now.");
     }
     setEditingProfile(false);
   }
@@ -2439,7 +2399,7 @@ export default function StudentDashboard({ email = "student", account, onVerific
                     <input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadStudentAvatar} />
                   </label>
                   {profileDraft.avatar && <button type="button" className="edc-btn edc-btn-light"
-                    onClick={() => setProfileDraft((prev) => ({ ...prev, avatar: "" }))}>Remove Photo</button>}
+                    onClick={() => setProfileDraft((prev) => ({ ...prev, avatar: null }))}>Remove Photo</button>}
                 </div>
                 <p className="edc-student-profile-hint">JPG, PNG or WebP Â· Maximum 1 MB</p>
                 <div className="edc-student-profile-fields">

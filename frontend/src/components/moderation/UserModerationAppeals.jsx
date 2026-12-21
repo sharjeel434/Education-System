@@ -495,6 +495,8 @@ export function UserSupportCenter({ email, name, role, onNavigate }) {
         <article><CheckCircle2 size={20} /><div><small>Resolved</small><strong>{resolvedTicketCount.toLocaleString()}</strong></div></article>
         <article><Clock3 size={20} /><div><small>In Progress</small><strong>{inProgressTicketCount.toLocaleString()}</strong></div></article>
         <article><HelpCircle size={20} /><div><small>Published FAQs</small><strong>{ticketFaqs.length.toLocaleString()}</strong></div></article>
+        <nav className="edc-user-support-nav" aria-label="Help and support sections"></nav>
+        
       </section>
        {/* ========================================== */}
     {/*  HEADER CARD */}

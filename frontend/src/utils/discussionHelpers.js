@@ -5,10 +5,7 @@ import { addDemoNotification } from "./demoNotifications";
 export const discussionEmail = value => String(value || "").trim().toLowerCase();
 const emails = values => [...new Set((Array.isArray(values) ? values : []).map(discussionEmail).filter(Boolean))];
 
-export function discussionProfile(role, email) {
-  try { return JSON.parse(localStorage.getItem(`educonnect.${role}.${discussionEmail(email)}.profile`) || "{}") || {}; }
-  catch { return {}; }
-}
+export function discussionProfile() { return {}; }
 
 export function discussionName(email, name = "", role = "student") {
   const profile = discussionProfile(role, email);

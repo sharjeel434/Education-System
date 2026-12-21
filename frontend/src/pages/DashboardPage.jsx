@@ -36,20 +36,30 @@ const DASHBOARDS = {
 function DashboardPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const role = window.sessionStorage.getItem("educonnect.demoRole");
-  const email = window.sessionStorage.getItem("educonnect.demoEmail");
+  const legacyRole = window.sessionStorage.getItem("educonnect.demoRole");
+  const legacyEmail = window.sessionStorage.getItem("educonnect.demoEmail");
   const isDevAdminSession = isDevelopmentAdminSession({
     isDevelopment: import.meta.env.DEV,
     adminEmail: import.meta.env.VITE_ADMIN_EMAIL,
     adminPassword: import.meta.env.VITE_ADMIN_PASSWORD,
-    role,
-    email,
+    role: legacyRole,
+    email: legacyEmail,
     marker: window.sessionStorage.getItem("educonnect.devAdminSession"),
   });
   const [account, setAccount] = useState(null);
   const [authState, setAuthState] = useState("loading");
   const [retryCount, setRetryCount] = useState(0);
   const refreshAccount = useCallback(() => setRetryCount((value) => value + 1), []);
+  const role = isDevAdminSession
+    ? "Admin"
+    : account?.role === "teacher"
+      ? "Teacher"
+      : account?.role === "admin"
+        ? "Admin"
+        : account?.role === "student"
+          ? "Student"
+          : null;
+  const email = isDevAdminSession ? legacyEmail : account?.email || null;
 
   useEffect(() => {
     window.addEventListener("focus", refreshAccount);
@@ -86,7 +96,9 @@ function DashboardPage() {
   }, [email, isBlockedAdminRoute, location.pathname, role]);
 
   useEffect(() => {
-    if (!email || !role) {
+    if (isDevAdminSession) {
+      setAccount({ email: legacyEmail, role: "admin", fullName: "Admin" });
+      setAuthState("valid");
       return;
     }
     const controller = new AbortController();
@@ -101,22 +113,21 @@ function DashboardPage() {
         }
         const data = await response.json();
         const user = data.user;
-        if (!user || user.email?.toLowerCase() !== email.toLowerCase() || user.role?.toLowerCase() !== role.toLowerCase()) {
+        if (!data.success || !user || !["student", "teacher", "admin"].includes(user.role)) {
           setAuthState("invalid");
           return;
         }
         setAccount(user);
-        if (role !== "Admin") refreshContent(true).catch(console.error);
+        if (user.role !== "admin") refreshContent(true).catch(console.error);
         setAuthState("valid");
       } catch (error) {
         if (error.name !== "AbortError") {
-          if (isDevAdminSession) setAuthState("valid");
-          else setAuthState((current) => current === "valid" ? current : "error");
+          setAuthState((current) => current === "valid" ? current : "error");
         }
       }
     })();
     return () => controller.abort();
-  }, [email, isDevAdminSession, role, retryCount]);
+  }, [isDevAdminSession, legacyEmail, retryCount]);
 
   async function signOut() {
     if (!isDevAdminSession) {
@@ -141,18 +152,6 @@ function DashboardPage() {
     navigate("/login", { replace: true });
   }
 
-  if (!email || !["Student", "Teacher", "Admin"].includes(role)) {
-    return <Navigate to="/login" replace />;
-  }
-  if (role === "Admin" && ADMIN_PATH_REDIRECTS[location.pathname]) {
-    return <Navigate to={ADMIN_PATH_REDIRECTS[location.pathname]} replace />;
-  }
-  const expectedPath = DASHBOARDS[role];
-  const isRoleSubpage = ["Student", "Teacher"].includes(role) && location.pathname.startsWith(`${expectedPath}/`);
-  const isAdminSubpage = role === "Admin" && ADMIN_ROUTES.includes(location.pathname);
-  if (location.pathname !== expectedPath && !isRoleSubpage && !isAdminSubpage) {
-    return <Navigate to={expectedPath} replace />;
-  }
   if (authState === "loading") {
     return <main className="auth-page dashboard-page" style={{ padding: 32 }}><p>Verifying your account...</p></main>;
   }
@@ -168,6 +167,18 @@ function DashboardPage() {
         <button type="button" onClick={signOut}>Log out</button>
       </main>
     );
+  }
+  if (!email || !role) {
+    return <Navigate to="/login" replace />;
+  }
+  if (role === "Admin" && ADMIN_PATH_REDIRECTS[location.pathname]) {
+    return <Navigate to={ADMIN_PATH_REDIRECTS[location.pathname]} replace />;
+  }
+  const expectedPath = DASHBOARDS[role];
+  const isRoleSubpage = ["Student", "Teacher"].includes(role) && location.pathname.startsWith(`${expectedPath}/`);
+  const isAdminSubpage = role === "Admin" && ADMIN_ROUTES.includes(location.pathname);
+  if (location.pathname !== expectedPath && !isRoleSubpage && !isAdminSubpage) {
+    return <Navigate to={expectedPath} replace />;
   }
 
   if (role === "Admin") {
@@ -190,6 +201,7 @@ function DashboardPage() {
         <StudentDashboardHeader
           email={email}
           fullName={account?.fullName}
+          avatar={account?.avatar}
           identityVerified={account?.cnicVerification?.status === "verified"}
           onLogout={signOut}
         />
@@ -234,11 +246,12 @@ function DashboardPage() {
           </div>
           <div className="dashboard-welcome-icon"><GraduationCap size={48} /></div>
         </section>
-        {role === "Student" && <StudentDashboard email={email} account={account} onVerificationSubmitted={refreshAccount} />}
+        {role === "Student" && <StudentDashboard email={email} account={account} onAccountUpdate={(user) => setAccount((current) => ({ ...current, ...user }))} onVerificationSubmitted={refreshAccount} />}
         {role === "Teacher" && (
           <TeacherDashboard
             email={email}
             account={account}
+            onAccountUpdate={(user) => setAccount((current) => ({ ...current, ...user }))}
             onVerificationSubmitted={refreshAccount}
             onLogout={signOut}
           />
