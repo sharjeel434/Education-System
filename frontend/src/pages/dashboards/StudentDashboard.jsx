@@ -191,7 +191,6 @@ const MENU = [
   { id: "curriculum", label: "Course Curriculum", icon: ListTree },
   { id: "books", label: "Books & Teachers", icon: BookOpen },
   { id: "planner", label: "Study Planner", icon: CalendarDays },
-  { id: "assignments", label: "Assignments & Grades", icon: ClipboardList },
   { id: "mastery", label: "Topic Mastery", icon: Brain },
   { id: "ai", label: "AI Tutor", icon: Bot },
   { id: "wishlist", label: "Wishlist", icon: Heart },
@@ -2145,9 +2144,9 @@ export default function StudentDashboard({ email = "student", account, onVerific
   }
 
   function Overview() {
-    const legacyTasks = [
-      ...availableAssignments.filter(task => !submissions[task.id]).map(task => ({ id: task.id, title: task.title, type: "assignment", tab: "assignments" })),
-      ...availableQuizzes.filter(quiz => !quizResults[quiz.id]).map(quiz => ({ id: quiz.id, title: quiz.title, type: "quiz", tab: "assignments" })),
+       const legacyTasks = [
+      ...availableAssignments.filter(task => !submissions[task.id]).map(task => ({ id: task.id, title: task.title, type: "assignment", tab: "course-assignments" })),
+      ...availableQuizzes.filter(quiz => !quizResults[quiz.id]).map(quiz => ({ id: quiz.id, title: quiz.title, type: "quiz", tab: "course-assignments" })),
     ];
     return <StudentOverview
       email={email}
@@ -3381,14 +3380,7 @@ export default function StudentDashboard({ email = "student", account, onVerific
             onNavigate={navigateTo}
           />}
 
-        {activeTab === "assignments" && <CourseAssignments
-          role="student"
-          email={email}
-          courses={enrolledCourses}
-          publishedCourses={latestPublishedCourses}
-          onNavigate={navigateTo}
-          dashboardLayout
-        />}
+
         {activeTab === "assignments-demo-disabled" && (
           <div className="edc-tab-content edc-academic-page">
             <SectionHeading eyebrow="ACADEMIC WORKSPACE" title="Assignments & Grades"

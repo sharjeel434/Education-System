@@ -157,29 +157,32 @@ export default function UserModerationAppeals({ email, name, role }) {
   }
 
   return <section className={`edc-user-appeals-page edc-user-appeals-dashboard${role === "Student" ? " edc-user-student-page" : ""}`}>
-      {/* ========================================== */}
-    {/* YAHAN NAYA HEADER CARD ADD KAREIN */}
-    <div className="edc-page-header-card">
-      <div className="edc-page-header-content">
-        <h2>Moderation & Appeals</h2> 
-        <p>Submit an appeal or review the reports and decisions associated with your account.</p>
-      </div>
-      <div className="edc-page-header-icon">
-        <ShieldAlert size={40} strokeWidth={1.5} />
-      </div>
-    </div>
     {/* ========================================== */}
-    {role !== "Student" && <nav className="edc-user-page-breadcrumb" aria-label="Breadcrumb"><House size={13} /><span>/</span><strong>Moderation &amp; Appeals</strong></nav>}
-    <header className="edc-user-appeals-heading edc-user-page-hero">
-      <span><ShieldAlert size={24} /></span>
-      <div>{role !== "Student" && <span className="edc-user-appeals-eyebrow">YOUR ACCOUNT CASES</span>}<h1>Moderation &amp; Appeals</h1>
-        <p>Submit an appeal or review the reports and decisions associated with your account.</p></div>
-      <div className="edc-user-page-hero-art" aria-hidden="true"><ShieldAlert /><FileText /></div>
-      <div className="edc-user-appeals-heading-actions">
-        <button type="button" className="edc-user-guidelines-link" onClick={() => document.getElementById("edc-user-appeal-guidelines")?.scrollIntoView({ behavior: "smooth", block: "start" })}><BookOpen size={15} />Moderation Guidelines</button>
-        <button type="button" className="edc-user-submit-appeal-link" onClick={showAppealForm}><Send size={15} />Submit an Appeal</button>
+    {/* STUDENT: header card wapas — TEACHER: naya card yahan paste hoga */}
+    {/* ========================================== */}
+    {role === "Student" ? (
+      <div className="edc-page-header-card">
+        <div className="edc-page-header-content">
+          <h2>Moderation & Appeals</h2>
+          <p>Submit an appeal or review the reports and decisions associated with your account.</p>
+        </div>
+        <div className="edc-page-header-icon">
+          <ShieldAlert size={40} strokeWidth={1.5} />
+        </div>
       </div>
-    </header>
+    ) : (
+      <>
+                    <div className="edc-tma-header-card">
+        <div className="edc-tma-content">
+          <span className="edc-tma-eyebrow">Teacher Space</span>
+          <h2>Moderation & Appeals</h2>
+          <p>Review account reports, moderation decisions, and submit appeals to the admin team.</p>
+        </div>
+        <div className="edc-tma-icon"><ShieldAlert size={34} strokeWidth={1.6} /></div>
+      </div>
+      </>
+    )}
+    {/* ========================================== */}
 
     <section className="edc-user-case-stats" aria-label="Your moderation summary">
       {[
@@ -477,38 +480,35 @@ export function UserSupportCenter({ email, name, role, onNavigate }) {
   }
 
   return <section className={`edc-user-support-center edc-user-support-dashboard${role === "Student" ? " edc-user-student-page" : ""}`}>
-    {role !== "Student" && <nav className="edc-user-page-breadcrumb" aria-label="Breadcrumb"><House size={13} /><span>/</span><strong>Help &amp; Support</strong></nav>}
-    <header className="edc-user-support-heading edc-user-page-hero">
-      <span><LifeBuoy size={24} /></span>
-      <div className="edc-user-support-hero-content">
-        {role !== "Student" && <small>TEACHER SUPPORT</small>}
-        <h1>Help &amp; Support</h1>
-        <p>Find answers in published help articles or contact Admin through a support ticket.</p>
-        <form className="edc-user-support-search" role="search" aria-label="Search help articles" onSubmit={(event) => { event.preventDefault(); navigateSupportSection("faqs"); }}>
-          <Search size={18} /><input type="search" aria-label="Search published help articles" value={faqSearch}
-            onChange={(event) => setFaqSearch(event.target.value)} placeholder="Search help articles, FAQs, or issues..." />
-          {faqSearch && <button type="button" aria-label="Clear help search" onClick={() => setFaqSearch("")}><X size={15} /></button>}
-          <button type="submit">Search</button>
-        </form>
-      </div>
-      <div className="edc-user-support-hero-stats" aria-label="Your support summary">
-        <div><FileText size={17} /><strong>{ownTickets.length.toLocaleString()}</strong><small>My Tickets</small></div>
-        <div><CheckCircle2 size={17} /><strong>{resolvedTicketCount.toLocaleString()}</strong><small>Resolved</small></div>
-        <div><Clock3 size={17} /><strong>{inProgressTicketCount.toLocaleString()}</strong><small>In Progress</small></div>
-        <div><HelpCircle size={17} /><strong>{ticketFaqs.length.toLocaleString()}</strong><small>Published FAQs</small></div>
-      </div>
-    </header>
+          {role !== "Student" && (
+        <div className="edc-tma-header-card">
+          <div className="edc-tma-content">
+            <span className="edc-tma-eyebrow">Teacher Space</span>
+            <h2>Help & Support</h2>
+            <p>Find answers in published help articles or contact Admin through a support ticket.</p>
+          </div>
+          <div className="edc-tma-icon"><LifeBuoy size={34} strokeWidth={1.6} /></div>
+        </div>
+      )}
+      <section className="edc-usd-stats-row" aria-label="Support summary">
+        <article><FileText size={20} /><div><small>My Tickets</small><strong>{ownTickets.length.toLocaleString()}</strong></div></article>
+        <article><CheckCircle2 size={20} /><div><small>Resolved</small><strong>{resolvedTicketCount.toLocaleString()}</strong></div></article>
+        <article><Clock3 size={20} /><div><small>In Progress</small><strong>{inProgressTicketCount.toLocaleString()}</strong></div></article>
+        <article><HelpCircle size={20} /><div><small>Published FAQs</small><strong>{ticketFaqs.length.toLocaleString()}</strong></div></article>
+      </section>
        {/* ========================================== */}
-    {/* YAHAN NAYA HEADER CARD PASTE KAREIN */}
-    <div className="edc-page-header-card">
-      <div className="edc-page-header-content">
-        <h2>Help & Support</h2> 
-        <p>Find answers to your questions, submit a ticket, and get assistance from our team.</p>
+    {/*  HEADER CARD */}
+        {role === "Student" && (
+      <div className="edc-page-header-card">
+        <div className="edc-page-header-content">
+          <h2>Help & Support</h2>
+          <p>Find answers to your questions, submit a ticket, and get assistance from our team.</p>
+        </div>
+        <div className="edc-page-header-icon">
+          <LifeBuoy size={40} strokeWidth={1.5}/>
+        </div>
       </div>
-      <div className="edc-page-header-icon">
-        <LifeBuoy size={40} strokeWidth={1.5} />
-      </div>
-    </div>
+    )}
     {/* ========================================== */}
 
     

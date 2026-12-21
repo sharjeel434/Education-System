@@ -219,3 +219,4 @@
 .edc-tpf-report{padding-top:10px;border-top:1px solid #ece6f4}
 @media(max-width:540px){.edc-books-hub .edc-pds-modal{padding:18px}.edc-tpf-info-grid{grid-template-columns:minmax(0,1fr)}.edc-tpf-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.edc-tpf-header{flex-direction:column;text-align:center;align-items:center}}
 .edc-pds-modal input{min-width:0;width:100%;padding:10px;border:1px solid #ded7ea;border-radius:8px;background:#fff;font:inherit;color:#342b40;box-sizing:border-box}
+.edc-tpc-avail { flex: 0 0 auto; white-space: nowrap; }

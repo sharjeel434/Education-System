@@ -35,6 +35,7 @@ import "./CourseAssignments.css";
 import "./CourseAssignmentsTeacher.css";
 import StudentCourseAssignments from "./StudentCourseAssignments";
 
+
 const blankAssignment = () => ({
   id: uid(),
   title: "",
@@ -918,12 +919,7 @@ function MongoStudent({ courses, dashboardLayout = false }) {
       dashboardLayout ? "edc-sa-dashboard" : ""
     }`}>
 
-      <header className="edc-sa-modern-header">
-  <div>
-    <h2>Course Assignments</h2>
-    <p>View assignments, upload your work, and check grades.</p>
-  </div>
-</header>
+            <div className="edc-page-header-card"><div className="edc-page-header-content"><h2>Course Assignments</h2><p>View assignments, upload your work, and check grades.</p></div><div className="edc-page-header-icon"><ClipboardList size={40} strokeWidth={1.5} /></div></div>
 
       {message && (
         <div className="edc-sa-modern-notice" role="status">

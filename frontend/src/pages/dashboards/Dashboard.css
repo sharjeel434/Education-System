@@ -4956,21 +4956,26 @@ body:has(.edc-teacher-shell) .dashboard-container {
   margin-top: 0px !important;
 }
 /* =========================================
-   COURSE QUIZZES TOP GAP EXACT FIX
+   COURSE QUIZZES — TOP + SIDE GAP + BG FIX
    ========================================= */
+
+.edc-main[data-active-tab="quizzes"] .edc-mq-student {
+  padding: 0 !important;
+  background: transparent !important;
+  min-height: auto !important;
+}
+
+.edc-main[data-active-tab="quizzes"] .edc-tab-content {
+  padding: 0 !important;
+  margin-top: 0 !important;
+}
 
 .edc-main[data-active-tab="quizzes"] .edc-main-header {
   display: none !important;
 }
 
-.edc-main[data-active-tab="quizzes"] .edc-tab-content,
-.edc-main[data-active-tab="quizzes"] .edc-student-quizzes {
-  padding-top: 0px !important;
-  margin-top: 0px !important;
-}
-
 .edc-main[data-active-tab="quizzes"] .edc-page-header-card {
-  margin-top: 1px !important;
+  margin-top: 0 !important;
 }
 /* =========================================
    COURSE ASSIGNMENTS TOP GAP EXACT FIX
@@ -5005,6 +5010,21 @@ body:has(.edc-teacher-shell) .dashboard-container {
 
 .edc-main[data-active-tab="course-assignments"] .edc-page-header-card {
   margin-top: 1px !important;
+}
+
+/* =========================================
+   COURSE ASSIGNMENTS — SIDE GAP FIX
+   (card ko full width karna, 26px side padding hatana)
+   ========================================= */
+
+.edc-main[data-active-tab="course-assignments"] .edc-sa-modern {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+.edc-main[data-active-tab="course-assignments"] .edc-tab-content {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
 }
 /* =========================================
    MY LEARNING TOP GAP EXACT FIX
@@ -5215,4 +5235,101 @@ body:has(.edc-teacher-shell) .dashboard-container {
   letter-spacing: .06em !important;
   line-height: 1.3 !important;
   text-transform: uppercase !important;
+}
+/* =========================================
+   PAGE HEADER CARD — COUNT BADGE (v2)
+   ========================================= */
+
+.edc-page-header-icon-wrap { display: flex; flex-direction: row; align-items: center; gap: 10px; margin-right: 0px; flex: none; }
+
+.edc-page-header-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3ecff;
+  border: 1px solid #d9c8f7;
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.edc-page-header-count strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+/* ============================================
+   TEACHER HEADER CARD — CLEAN v3
+   Mobile + Desktop dono par fit
+   ============================================ */
+.edc-teacher-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 24px;
+  margin-bottom: 15px;
+  border-radius: 18px;
+  border: 1px solid #e4d9f7;
+  background: linear-gradient(115deg, #f8f5ff 0%, #ffffff 55%, #f4edff 100%);
+  box-shadow: 0 8px 24px rgba(88, 28, 135, 0.08);
+}
+
+.edc-teacher-header-content { min-width: 0; flex: 1; }
+
+.edc-teacher-header-eyebrow {
+  display: inline-block;
+  margin: 0 0 7px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f3ecff;
+  border: 1px solid #d9c8f7;
+  color: #6d28d9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.edc-teacher-header-content h2 {
+  margin: 0 0 5px;
+  color: #241244;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.edc-teacher-header-content p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.edc-teacher-header-icon {
+  flex: none;
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f3ecff, #e9dcff);
+  border: 1px solid #d9c8f7;
+  color: #6d28d9;
+}
+
+/* Mobile — sab kuch ek row mein hi rehta hai, bas sizes chhotay */
+@media (max-width: 760px) {
+  .edc-teacher-header-card {
+    flex-wrap: wrap;
+    padding: 16px 16px;
+    gap: 10px;
+  }
+  .edc-teacher-header-content { flex-basis: calc(100% - 76px); }
+  .edc-teacher-header-content h2 { font-size: 19px; }
+  .edc-teacher-header-content p { font-size: 12.5px; }
+  .edc-teacher-header-icon { width: 58px; height: 58px; border-radius: 16px; }
 }
