@@ -10,7 +10,7 @@ const optionalText = (max) => z.string().trim().max(max).optional();
 
 // Student profile validation
 const studentProfileSchema = z.object({
-  fullName: z.string().trim().min(2).max(100),
+  fullName: z.string().trim().min(2).max(100).optional(),
   phone: optionalText(25),
   city: optionalText(80),
   about: optionalText(500),
@@ -23,7 +23,10 @@ const studentProfileSchema = z.object({
   programChoice: optionalText(100),
   program: optionalText(100),
   profileCompleted: z.boolean().optional()
-}).strict();
+}).strict().refine(
+  (data) => Object.keys(data).length > 0,
+  { message: "At least one profile field is required." }
+);
 
 // Teacher profile validation
 const teacherProfileSchema = z.object({
@@ -94,11 +97,18 @@ export async function updateMyProfile(req, res) {
     const updateData = Object.fromEntries(
       Object.entries(parsed.data).filter(([, value]) =>
         value === null ||
-        typeof value !== "string" && !Array.isArray(value) ||
-        typeof value === "string" && value.length > 0 ||
-        Array.isArray(value) && value.length > 0
+        typeof value === "boolean" ||
+        (typeof value === "string" && value.length > 0) ||
+        (Array.isArray(value) && value.length > 0)
       )
     );
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one non-empty profile field is required."
+      });
+    }
 
     // Mark Teacher profile as updated
     if (req.user.role === "teacher") {

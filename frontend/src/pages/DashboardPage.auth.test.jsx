@@ -40,6 +40,8 @@ vi.mock("../components/admin/AdminLayout", () => ({
 describe("DashboardPage authentication", () => {
   beforeEach(() => {
     sessionStorage.clear();
+    globalThis.React = React;
+    window.scrollTo = vi.fn();
     apiFetch.mockReset();
   });
 
