@@ -336,7 +336,7 @@ export default function TeacherBooks({ email, profile }) {
         <div>
           <span className="edc-tb-heading-icon"><BookOpen size={27} /></span>
           <div>
-            <h1>My PDF/eBooks</h1>
+            <h1>My PDF & eBooks</h1>
             <p>Manage your PDF uploads, approval status, and published books.</p>
             <button type="button" className="edc-tb-secondary" onClick={() => importBrowserContent("books", email).then(setMessage).catch((error) => setError(error.message))}></button>
           </div>

@@ -25,7 +25,8 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
   const { default: app } = await import("../src/app.js");
   const server = app.listen(0, "127.0.0.1");
   await new Promise((resolve) => server.on("listening", resolve));
-  const base = `http://127.0.0.1:${server.address().port}/api/auth`;
+  const apiBase = `http://127.0.0.1:${server.address().port}/api`;
+  const base = `${apiBase}/auth`;
 
   t.after(async () => {
     await new Promise((resolve) => server.close(resolve));
@@ -89,6 +90,93 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
     const me = await request("/me", { cookie: studentCookie });
     assert.equal(me.code, 200);
     assert.equal(me.setCookie, "", "Protected requests must not silently renew unsupported sessions");
+  });
+
+  await t.test("Student profile updates persist in MongoDB without empty overwrites", async () => {
+    const update = await request("/me/profile", {
+      method: "PATCH",
+      cookie: studentCookie,
+      body: {
+        fullName: "Mongo Student",
+        phone: "555-0101",
+        city: "Lahore",
+        about: "Student biography",
+        educationLevel: "university",
+        degreeLevel: "bs",
+        programChoice: "Computer Science",
+        program: "Computer Science",
+        profileCompleted: true,
+      },
+    });
+    assert.equal(update.code, 200);
+    assert.equal(update.data.user.city, "Lahore");
+    assert.equal(update.data.user.profileCompleted, true);
+
+    const emptyUpdate = await request("/me/profile", {
+      method: "PATCH",
+      cookie: studentCookie,
+      body: { fullName: "Mongo Student", city: "" },
+    });
+    assert.equal(emptyUpdate.code, 200);
+    assert.equal(emptyUpdate.data.user.city, "Lahore");
+
+    const me = await request("/me", { cookie: studentCookie });
+    assert.equal(me.data.user.fullName, "Mongo Student");
+    assert.equal(me.data.user.program, "Computer Science");
+    assert.equal(await Student.findOne({ email: studentInput.email }).then((user) => user.phone), "555-0101");
+  });
+
+  await t.test("Teacher profile updates persist and remain role-scoped", async () => {
+    const update = await request("/me/profile", {
+      method: "PATCH",
+      cookie: teacherCookie,
+      body: {
+        fullName: "Mongo Teacher",
+        avatar: null,
+        headline: "Math educator",
+        expertise: "Algebra, Calculus",
+        qualification: "MSc Mathematics",
+        experience: "8 years",
+        aboutMe: "Teacher biography",
+        availability: "Available",
+        teachingProgram: "Calculus",
+        teachingSubjects: ["Algebra", "Calculus"],
+        teachingLevel: "university",
+        universityDegreeLevels: ["bs"],
+        universityPrograms: ["Mathematics"],
+      },
+    });
+    assert.equal(update.code, 200);
+    assert.equal(update.data.user.headline, "Math educator");
+    assert.deepEqual(update.data.user.teachingSubjects, ["Algebra", "Calculus"]);
+    assert.equal(update.data.user.profileUpdatedOnce, true);
+
+    const me = await request("/me", { cookie: teacherCookie });
+    assert.equal(me.data.user.email, teacherInput.email.toLowerCase());
+    assert.equal(me.data.user.availability, "Available");
+    assert.equal(await Teacher.findOne({ email: teacherInput.email }).then((user) => user.qualification), "MSc Mathematics");
+
+    assert.equal((await request("/me/profile", {
+      method: "PATCH",
+      cookie: studentCookie,
+      body: { headline: "Must not update student" },
+    })).code, 400);
+    assert.equal((await request("/me/profile", {
+      method: "PATCH",
+      cookie: teacherCookie,
+      body: { city: "Must not update teacher" },
+    })).code, 400);
+  });
+
+  await t.test("Public teacher directory returns only approved active profiles", async () => {
+    await Teacher.updateOne({ email: teacherInput.email }, { $set: { teacherStatus: "approved" } });
+    const response = await fetch(`${apiBase}/teachers/directory`);
+    const data = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(data.teachers.length, 1);
+    assert.equal(data.teachers[0].email, teacherInput.email.toLowerCase());
+    assert.equal(data.teachers[0].headline, "Math educator");
+    assert.equal(Object.hasOwn(data.teachers[0], "password"), false);
   });
 
   await t.test("Invalid, tampered and expired tokens are rejected", async () => {

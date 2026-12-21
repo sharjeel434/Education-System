@@ -71,17 +71,6 @@ function recordAdminLoginAttempt(email, success, description) {
   }
 }
 
-function findSavedAccount(email) {
-  try {
-    const users = JSON.parse(window.localStorage.getItem("educonnect.registeredUsers") || "[]");
-    return Array.isArray(users)
-      ? users.find((user) => String(user?.email || "").trim().toLowerCase() === email)
-      : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -222,18 +211,6 @@ function LoginPage() {
                 ? loginError.message
                 : "Admin login failed.",
           );
-          setLoading(false);
-          return;
-        }
-
-        const savedAccount = findSavedAccount(normalizedEmail);
-        if (savedAccount && savedAccount.role !== "Admin") {
-          recordAdminLoginAttempt(
-            normalizedEmail,
-            false,
-            "An Admin sign-in attempt was blocked because the saved account does not have the Admin role.",
-          );
-          setError("This account does not have Admin access.");
           setLoading(false);
           return;
         }

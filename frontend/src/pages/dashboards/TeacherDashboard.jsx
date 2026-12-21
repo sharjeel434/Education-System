@@ -74,38 +74,15 @@ import { REVIEW_EVENT } from "../../utils/courseReviews";
 import { ORDERS_EVENT } from "../../utils/studentCart";
 import { ASSIGNMENT_EVENT } from "../../components/assignments/assignmentStorage";
 import { DISCUSSIONS_EVENT } from "../../utils/courseDiscussions";
+import { apiFetch } from "../../utils/api";
 import "../../components/teacher/TeacherColorTheme.css";
 import "../../components/DashboardCardClarity.css";
 
 const purple = "var(--edc-primary)";
-// Backend API URL using the same hostname as the frontend
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
-
-// Load the authenticated user's profile from MongoDB
-async function fetchTeacherProfile() {
-  const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
-    method: "GET",
-    credentials: "include"
-  });
-
-  const data = await response.json();
-
-  if (!response.ok || !data.success) {
-    throw new Error(data.message || "Failed to load teacher profile");
-  }
-
-  return data.user;
-}
-
 // Save Teacher profile information to MongoDB
 async function saveTeacherProfile(profile) {
-  const response = await fetch(`${API_BASE_URL}/api/auth/me/profile`, {
+  const response = await apiFetch("/auth/me/profile", {
     method: "PATCH",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json"
-    },
     body: JSON.stringify(profile)
   });
 
@@ -130,9 +107,15 @@ function teacherProfileToApi(profile) {
 
   return {
     fullName: String(profile.name || "").trim(),
+    avatar: profile.avatar === null ? null : profile.avatar || "",
     qualification: profile.qualification || "",
     experience: profile.experience || "",
     aboutMe: profile.bio || "",
+    headline: profile.headline || "",
+    expertise: profile.expertise || "",
+    teachingSubjects: profile.teachingSubjects || [],
+    availability: profile.availability || "",
+    teachingProgram: profile.teachingProgram || "",
 
     // The frontend uses "intermediate" for College
     teachingLevel:
@@ -182,9 +165,15 @@ function teacherProfileFromApi(user, previous = {}) {
   return {
     ...previous,
     name: user.fullName || "",
+    avatar: user.avatar || "",
     qualification: user.qualification || "",
     experience: user.experience || "",
     bio: user.aboutMe || "",
+    headline: user.headline || "",
+    expertise: user.expertise || "",
+    availability: user.availability || "",
+    teachingSubjects: user.teachingSubjects || [],
+    teachingProgram: user.teachingProgram || "",
     teachingEducationLevel: teachingLevel,
     teachingClassNumbers: user.schoolClasses || [],
     teachingIntermediateYears: user.collegeYears || [],
@@ -196,6 +185,7 @@ function teacherProfileFromApi(user, previous = {}) {
         : teachingLevel === "online"
           ? user.onlineCourseInterests || []
           : [],
+    teachingProgramChoice: user.teachingProgram || "",
     profileUpdatedOnce: user.profileUpdatedOnce === true
   };
 }
@@ -207,24 +197,6 @@ function readSaved(key, fallback) {
   } catch {
     return fallback;
   }
-}
-
-function readTeacherProfile(profileKey, email) {
-  let accountName = "";
-  try {
-    const users = JSON.parse(localStorage.getItem("educonnect.registeredUsers") || "[]");
-    const account = Array.isArray(users)
-      ? users.find((user) => String(user.email || "").trim().toLowerCase() === String(email || "").trim().toLowerCase())
-      : null;
-    accountName = account?.name || "";
-  } catch (error) {
-    console.error("Could not read the teacher account profile.", error);
-  }
-  const saved = readSaved(profileKey, null);
-  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
-    return { ...saved, name: saved.name || accountName };
-  }
-  return { name: accountName, headline: "", bio: "" };
 }
 
 function compressImageForStorage(file) {
@@ -319,7 +291,7 @@ const navigation = [
   ["quizzes", "Course Quizzes", ListChecks],
   ["course-assignments", "Course Assignments", ClipboardList],
   ["curriculum", "Curriculum Builder", ListTree],
-  ["books", "My PDF/eBooks", BookOpen],
+  ["books", "My PDF & eBooks", BookOpen],
 
   ["help-support", "Help & Support", LifeBuoy],
    ["appeals", "Moderation & Appeals", ShieldAlert],
@@ -613,7 +585,7 @@ function TeacherProfileOverview({
   );
 }
 
-function TeacherDashboard({ email = "teacher@example.com", account, onVerificationSubmitted, onLogout: signOut }) {
+function TeacherDashboard({ email = "teacher@example.com", account, onAccountUpdate, onVerificationSubmitted, onLogout: signOut }) {
   const [showTeachingOptions, setShowTeachingOptions] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -642,15 +614,7 @@ function TeacherDashboard({ email = "teacher@example.com", account, onVerificati
     requestedCourseId = null;
   }
   const courseKey = `educonnect.teacher.${email}.courses`;
-  const profileKey = `educonnect.teacher.${email}.profile`;
   const teacherNotificationKey = `educonnect.teacher.${String(email || "").trim().toLowerCase()}.notifications`;
-  const registeredAccount = useMemo(() => {
-    const accountEmail = String(email || "").trim().toLowerCase();
-    const users = readSaved("educonnect.registeredUsers", []);
-    return Array.isArray(users)
-      ? users.find((user) => String(user.email || "").trim().toLowerCase() === accountEmail) || null
-      : null;
-  }, [email]);
 
   const [courses, setCourses] = useState(() =>
     getManagedCourses(email)
@@ -704,73 +668,8 @@ function TeacherDashboard({ email = "teacher@example.com", account, onVerificati
     ? courses.find((item) => String(item.id) === requestedCourseId)
     : null;
 
-  const [profile, setProfile] = useState(() => readTeacherProfile(profileKey, email));
-  // Track whether the profile has loaded from MongoDB
-const [profileLoading, setProfileLoading] = useState(true);
-
-// Load the Teacher profile from MongoDB when the account changes
-useEffect(() => {
-  let cancelled = false;
-
-  const loadProfile = async () => {
-    try {
-      // Fetch the authenticated Teacher's profile
-      const user = await fetchTeacherProfile();
-
-      // Stop if the component has been unmounted
-      if (cancelled) return;
-
-      // Make sure the response belongs to the current Teacher
-      if (
-        user.role !== "teacher" ||
-        String(user.email || "").toLowerCase() !==
-          String(email || "").toLowerCase()
-      ) {
-        return;
-      }
-
-      // Convert MongoDB fields into frontend profile fields
-      const savedProfile = teacherProfileFromApi(
-        user,
-        readTeacherProfile(profileKey, email)
-      );
-
-      // Update the profile displayed in the Teacher Dashboard
-      setProfile(savedProfile);
-
-// Check whether the Teacher has updated their profile
-
-} catch (error) {
-      // Keep the existing local profile if the API fails
-      if (!cancelled) {
-        console.error(
-          "TEACHER PROFILE LOAD ERROR:",
-          error.message
-        );
-      }
-    }
-  };
-
-  loadProfile();
-
-  // Prevent updates from an outdated request
-  return () => {
-    cancelled = true;
-  };
-}, [email, profileKey]);
-
-  useEffect(() => {
-  const name = String(account?.fullName || "").trim();
-
-  if (name) {
-    setProfile((previous) =>
-      previous.name ? previous : { ...previous, name }
-    );
-  }
-}, [account?.fullName]);
-  const [profileCompleted, setProfileCompleted] = useState(
-    () => registeredAccount?.profileCompleted === true
-  );
+  const [profile, setProfile] = useState(() => teacherProfileFromApi(account || {}));
+  const [persistedProfile, setPersistedProfile] = useState(() => teacherProfileFromApi(account || {}));
 
   const dashboardPathname = location.pathname;
   const dashboardSearch = location.search;
@@ -895,17 +794,13 @@ function deleteNotification(id) {
 
 const [workspaceRevision, setWorkspaceRevision] = useState(0);
 useEffect(() => {
-  const refresh = event => {
-    if (event.type === "storage" && event.key === profileKey) {
-      const saved = readSaved(profileKey, null);
-      if (saved && typeof saved === "object") setProfile(saved);
-    }
+  const refresh = () => {
     setWorkspaceRevision(value => value + 1);
   };
   const events = ["storage", "focus", "educonnect:student-data-changed", "educonnect:student-header-changed", "educonnect:teacher-profile-changed", "educonnect:moderation-visibility-changed", REVIEW_EVENT, ORDERS_EVENT, ASSIGNMENT_EVENT, DISCUSSIONS_EVENT];
   events.forEach(event => window.addEventListener(event, refresh));
   return () => events.forEach(event => window.removeEventListener(event, refresh));
-}, [courseKey, profileKey]);
+}, [courseKey]);
 // Analytics also reads localStorage-backed records refreshed by workspace events.
 // eslint-disable-next-line react-hooks/exhaustive-deps
 const courseAnalytics = useMemo(() => collectInstructorCourseAnalytics(email, courses), [email, courses, workspaceRevision]);
@@ -968,6 +863,12 @@ const [lessonForm, setLessonForm] = useState({
 
   const [profileSaved, setProfileSaved] = useState(false);
   const [showProfileEditor, setShowProfileEditor] = useState(false);
+  useEffect(() => {
+    if (showProfileEditor) return;
+    const savedProfile = teacherProfileFromApi(account || {});
+    setProfile(savedProfile);
+    setPersistedProfile(savedProfile);
+  }, [account, showProfileEditor]);
   const profileImageUploadRequest = useRef(0);
   const [profileImageProcessing, setProfileImageProcessing] = useState(false);
   const [profileImageError, setProfileImageError] = useState("");
@@ -1422,9 +1323,8 @@ async function handleSaveTeacherProfile(event) {
     const updatedProfile = teacherProfileFromApi(updatedUser, profile);
 
     setProfile(updatedProfile);
-
-    // Preserve browser-only profile information
-    localStorage.setItem(profileKey, JSON.stringify(updatedProfile));
+    setPersistedProfile(updatedProfile);
+    onAccountUpdate?.(updatedUser);
 
     // Notify other components
     window.dispatchEvent(
@@ -1456,7 +1356,7 @@ function cancelProfileEdit() {
   profileImageUploadRequest.current += 1;
   setProfileImageProcessing(false);
   setProfileImageError("");
-  setProfile(readTeacherProfile(profileKey, email));
+  setProfile(persistedProfile);
   setProfileSaved(false);
   setShowProfileEditor(false);
 }
@@ -2683,7 +2583,7 @@ async function handleTeacherProfileImage(event) {
                             profileImageUploadRequest.current += 1;
                             setProfileImageProcessing(false);
                             setProfileImageError("");
-                            setProfile((previous) => ({ ...previous, avatar: "" }));
+                            setProfile((previous) => ({ ...previous, avatar: null }));
                             setProfileSaved(false);
                           }}
                         >

@@ -1,4 +1,5 @@
 import { enrollContent } from "../../utils/contentApi";
+import { apiFetch } from "../../utils/api";
 import { useEffect, useMemo, useState } from "react";
 import { BookOpen, Download, ExternalLink, Heart, Search, Send, Star, UserRound, X } from "lucide-react";
 import { createBookSystemId, getBookReviews, getPublishedBooks, isBookPurchased, loadBookFile, saveBookReview } from "../../utils/books";
@@ -9,8 +10,6 @@ import ReportAction from "../moderation/ReportAction";
 import { MODERATION_VISIBILITY_EVENT } from "../../utils/moderationVisibility";
 import "./books.css";
 
-const userList = () => { try { const value = JSON.parse(localStorage.getItem("educonnect.registeredUsers") || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
-const profileFor = (email) => { try { return JSON.parse(localStorage.getItem(`educonnect.teacher.${String(email).toLowerCase()}.profile`) || "{}"); } catch { return {}; } };
 const tokens = (value) => (Array.isArray(value) ? value : [value]).flatMap((item) => String(item || "").split(/[,;\n]+/)).map((item) => item.trim()).filter(Boolean);
 const average = (values) => values.length ? values.reduce((sum, item) => sum + Number(item), 0) / values.length : null;
 function teacherFocusFor(profile) {
@@ -67,19 +66,60 @@ export default function BookTeacherHub({ email, profile, courses = [], cart = []
   const [books, setBooks] = useState(getPublishedBooks);
   const [bookReviews, setBookReviews] = useState(getBookReviews);
   const [courseReviews, setCourseReviews] = useState(getReviews);
+  const [teacherDirectory, setTeacherDirectory] = useState([]);
   useEffect(() => {
-    const refresh = () => { setBooks(getPublishedBooks()); setBookReviews(getBookReviews()); setCourseReviews(getReviews()); };
+    let cancelled = false;
+    const loadDirectory = async () => {
+      try {
+        const response = await apiFetch("/teachers/directory");
+        const result = await response.json();
+        if (!response.ok || !result.success || !Array.isArray(result.teachers)) {
+          throw new Error(result.message || "Teacher directory could not be loaded.");
+        }
+        if (!cancelled) setTeacherDirectory(result.teachers);
+      } catch (error) {
+        if (!cancelled) setNotice(error instanceof Error ? error.message : "Teacher directory could not be loaded.");
+      }
+    };
+    const refresh = () => {
+      setBooks(getPublishedBooks());
+      setBookReviews(getBookReviews());
+      setCourseReviews(getReviews());
+      loadDirectory();
+    };
     const events = ["storage", "educonnect:books-changed", "educonnect:book-reviews-changed", "educonnect:reviews-changed", "educonnect:teacher-profile-changed", "educonnect:teacher-courses-changed", MODERATION_VISIBILITY_EVENT];
     events.forEach((event) => window.addEventListener(event, refresh));
-    return () => events.forEach((event) => window.removeEventListener(event, refresh));
+    loadDirectory();
+    return () => { cancelled = true; events.forEach((event) => window.removeEventListener(event, refresh)); };
   }, []);
   const subjects = getStudentAcademicSubjects(profile);
   const normalizedProgram = normalizeRecommendationText(profile.program || profile.classOrProgram || "");
   const teacherMap = useMemo(() => {
-    const registered = userList().filter((user) => user.role === "Teacher" && (!user.status || ["approved", "active"].includes(String(user.status).toLowerCase())));
-    return registered.map((user) => {
+    return teacherDirectory.map((user) => {
       const teacherEmail = String(user.email || "").trim().toLowerCase();
-      const teacherProfile = profileFor(teacherEmail);
+      const teachingLevel = user.teachingLevel === "college" ? "intermediate" : user.teachingLevel || "";
+      const teacherProfile = {
+        name: user.fullName || "",
+        avatar: user.avatar || "",
+        qualification: user.qualification || "",
+        experience: user.experience || "",
+        headline: user.headline || "",
+        bio: user.aboutMe || "",
+        expertise: user.expertise || "",
+        availability: user.availability || "",
+        teachingEducationLevel: teachingLevel,
+        teachingClassNumbers: user.schoolClasses || [],
+        teachingIntermediateYears: user.collegeYears || [],
+        teachingStreams: user.collegeGroups || [],
+        teachingDegreeLevels: user.universityDegreeLevels || [],
+        teachingProgram: user.teachingProgram || "",
+        teachingProgramChoices: teachingLevel === "university"
+          ? user.universityPrograms || []
+          : teachingLevel === "online"
+            ? user.onlineCourseInterests || []
+            : [],
+        teachingSubjects: user.teachingSubjects || [],
+      };
       const teacherCourses = courses.filter((course) => String(course.teacherEmail || "").toLowerCase() === teacherEmail);
       const teacherBooks = books.filter((book) => String(book.teacherEmail || "").toLowerCase() === teacherEmail);
       const focus = teacherFocusFor(teacherProfile);
@@ -90,13 +130,13 @@ export default function BookTeacherHub({ email, profile, courses = [], cart = []
       const expertise = tokens(teacherProfile.expertise || teacherProfile.subjects || teacherProfile.specializations);
       const teachingLevels = [...new Set([...tokens(teacherProfile.teachingLevels), focus.educationLevel, ...teacherCourses.flatMap((course) => [course.educationLevel, course.targetLevel, course.classNumber ? `Class ${course.classNumber}` : "", course.intermediateYear ? `${course.intermediateYear}${Number(course.intermediateYear) === 2 ? "nd" : "st"}-Year` : ""])].filter(Boolean))];
       const programs = [...new Set([...tokens(teacherProfile.programs), focus.program, ...teacherCourses.flatMap((course) => tokens([course.program, course.programs]))].filter(Boolean))];
-      return { email: teacherEmail, name: teacherProfile.name || user.name || teacherEmail.split("@")[0], profile: { ...teacherProfile, teachingLevels, programs }, courses: teacherCourses, books: teacherBooks, teachingFocus: focus.label, teachingLevels, programs, subjects: [...new Set([...expertise, ...focus.subjects, ...bookSubjects, ...teacherCourses.flatMap((course) => tokens([course.subjects, course.subject, course.specialization]))])], ratings: [...ratings, ...ratingsFromBooks], rating: average([...ratings, ...ratingsFromBooks]) };
+      return { email: teacherEmail, name: teacherProfile.name || teacherEmail.split("@")[0], profile: { ...teacherProfile, teachingLevels, programs }, courses: teacherCourses, books: teacherBooks, teachingFocus: focus.label, teachingLevels, programs, subjects: [...new Set([...expertise, ...focus.subjects, ...bookSubjects, ...teacherCourses.flatMap((course) => tokens([course.subjects, course.subject, course.specialization]))])], ratings: [...ratings, ...ratingsFromBooks], rating: average([...ratings, ...ratingsFromBooks]) };
     });
-  }, [books, courses, bookReviews, courseReviews]);
+  }, [books, courses, bookReviews, courseReviews, teacherDirectory]);
   const filteredBooks = useMemo(() => {
     const query = normalizeRecommendationText(search);
     const filtered = books.filter((book) => {
-      const teacherName = book.teacherName || profileFor(book.teacherEmail).name || "";
+      const teacherName = book.teacherName || teacherDirectory.find((teacher) => String(teacher.email).toLowerCase() === String(book.teacherEmail || "").toLowerCase())?.fullName || "";
       const haystack = normalizeRecommendationText([book.title, book.author, book.subject, book.classOrProgram, book.description, book.teacherEmail, teacherName].join(" "));
       if (query && !haystack.includes(query)) return false;
       if (subjectFilter && normalizeRecommendationText(book.subject) !== normalizeRecommendationText(subjectFilter)) return false;
@@ -121,7 +161,7 @@ export default function BookTeacherHub({ email, profile, courses = [], cart = []
     const profileMatches = filtered.filter((book) => score(book) > 0);
     const results = recommendedOnly ? profileMatches : filtered;
     return results.sort((a, b) => score(b) - score(a));
-  }, [books, search, subjectFilter, levelFilter, priceFilter, minPrice, maxPrice, bookReviews, subjects, normalizedProgram, profile, recommendedOnly]);
+  }, [books, search, subjectFilter, levelFilter, priceFilter, minPrice, maxPrice, bookReviews, subjects, normalizedProgram, profile, recommendedOnly, teacherDirectory]);
   const bookSubjectOptions = [...new Set(books.map((book) => book.subject).filter(Boolean))].sort();
   const teacherSubjectOptions = [...new Set(teacherMap.flatMap((teacher) => teacher.subjects).filter(Boolean))].sort();
   const subjectOptions = [...new Set([...books.map((book) => book.subject), ...teacherMap.flatMap((teacher) => teacher.subjects)].filter(Boolean))].sort();

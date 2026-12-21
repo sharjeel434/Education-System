@@ -10,26 +10,11 @@ export function courseReviewKey(course) {
 
 export function resolveReviewStudent(review) {
   const email = String(review.studentEmail || "").trim().toLowerCase();
-  let profile = {};
-  let account;
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(`educonnect.student.${email}.profile`) || "null");
-    if (saved && typeof saved === "object" && !Array.isArray(saved)) profile = saved;
-  } catch { /* Older reviews can still use their saved author name. */ }
-
-  try {
-    const users = JSON.parse(localStorage.getItem("educonnect.registeredUsers") || "[]");
-    if (Array.isArray(users)) {
-      account = users.find(user => user && String(user.email || "").trim().toLowerCase() === email
-        && String(user.role || "").toLowerCase() === "student");
-    }
-  } catch { /* A missing registration record must not hide a review. */ }
-
-  const studentName = [profile.fullName, profile.name, account?.name, review.studentName, email.split("@")[0]]
+  const studentName = [review.studentName, email.split("@")[0]]
     .find(name => typeof name === "string" && name.trim() && name.trim().toLowerCase() !== "student");
-  const studentAvatar = [profile.avatar, review.studentAvatar]
-    .find(avatar => typeof avatar === "string" && avatar.trim());
+  const studentAvatar = typeof review.studentAvatar === "string" && review.studentAvatar.trim()
+    ? review.studentAvatar
+    : "";
 
   return { studentName: studentName?.trim() || "Student", studentAvatar: studentAvatar || "" };
 }

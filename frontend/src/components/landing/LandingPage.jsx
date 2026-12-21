@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Code2, FlaskConical, Globe, GraduationCap, HeartPulse, Layers, Leaf, LifeBuoy, Mail, Menu, Monitor, Palette, Play, Quote, Route, Search, ShoppingCart, Sparkles, Star, Target, UserRound, X, Zap } from "lucide-react";
 import { loadBookFile } from "../../utils/books";
+import { apiFetch } from "../../utils/api";
+import { isDevelopmentAdminSession } from "../../utils/devAdminSession";
 import { featuredLandingCourses, landingCatalogUrl, landingCourseUrl, readLandingCatalog, searchLandingCatalog } from "./landingData";
 import { STUDY_PARTNERS } from "./studyPartnerData";
 import StudyPartners from "./StudyPartners";
@@ -20,7 +22,22 @@ const TOPICS = [
 ];
 const categoryIcon = name => /design/i.test(name) ? Palette : /business|finance/i.test(name) ? BriefcaseBusiness : /health|medical/i.test(name) ? HeartPulse : /science|research/i.test(name) ? FlaskConical : /education|humanit|class/i.test(name) ? BookOpen : /personal|social/i.test(name) ? Leaf : Code2;
 const dashboardFor = role => role === "Teacher" ? "/teacher/dashboard" : role === "Admin" ? "/admin/dashboard" : "/student/dashboard";
-const currentSession = () => { try { const role = sessionStorage.getItem("educonnect.demoRole"), email = sessionStorage.getItem("educonnect.demoEmail"); return email && ["Student", "Teacher", "Admin"].includes(role) ? { role, email } : null; } catch { return null; } };
+const developmentAdminSession = () => {
+  try {
+    const role = sessionStorage.getItem("educonnect.demoRole");
+    const email = sessionStorage.getItem("educonnect.demoEmail");
+    return isDevelopmentAdminSession({
+      isDevelopment: import.meta.env.DEV,
+      adminEmail: import.meta.env.VITE_ADMIN_EMAIL,
+      adminPassword: import.meta.env.VITE_ADMIN_PASSWORD,
+      role,
+      email,
+      marker: sessionStorage.getItem("educonnect.devAdminSession"),
+    }) ? { role: "Admin", email } : null;
+  } catch {
+    return null;
+  }
+};
 
 function Avatar({ name, source, className = "" }) {
   const [failed, setFailed] = useState(null);
@@ -76,7 +93,8 @@ export default function LandingPage({ page = "home", fields = [], faqs = [], onO
   const navigate = useNavigate();
   const location = useLocation();
   const isTeachersPage = page === "teachers";
-  const [catalog, setCatalog] = useState(readLandingCatalog), [session, setSession] = useState(currentSession);
+  const [catalog, setCatalog] = useState(readLandingCatalog), [session, setSession] = useState(null);
+  const [teacherDirectoryError, setTeacherDirectoryError] = useState("");
   const [mobile, setMobile] = useState(false), [coursesOpen, setCoursesOpen] = useState(false), [dialog, setDialog] = useState(null);
   const [search, setSearch] = useState(""), [searchOpen, setSearchOpen] = useState(false), [activeResult, setActiveResult] = useState(-1);
   const [reviewOffset, setReviewOffset] = useState(0), [faqOpen, setFaqOpen] = useState(""), [landingFaqOpen, setLandingFaqOpen] = useState(0);
@@ -84,7 +102,43 @@ export default function LandingPage({ page = "home", fields = [], faqs = [], onO
   useEffect(() => {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
   }, [location.hash, page]);
-  useEffect(() => { const refresh = () => { setCatalog(readLandingCatalog()); setSession(currentSession()); }; const events = ["storage", "focus", "educonnect:student-header-changed", "educonnect:student-data-changed", "educonnect:teacher-courses-changed", "educonnect:teacher-profile-changed", "educonnect:books-changed", "educonnect:book-reviews-changed", "educonnect:reviews-changed", "educonnect:moderation-visibility-changed", "educonnect:admin-data-changed"]; events.forEach(event => window.addEventListener(event, refresh)); return () => events.forEach(event => window.removeEventListener(event, refresh)); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    const refresh = async () => {
+      setCatalog(readLandingCatalog());
+      try {
+        const [authResponse, directoryResponse] = await Promise.all([
+          apiFetch("/auth/me"),
+          apiFetch("/teachers/directory"),
+        ]);
+        if (authResponse.ok) {
+          const auth = await authResponse.json();
+          const user = auth.user;
+          const role = user?.role === "teacher" ? "Teacher" : user?.role === "admin" ? "Admin" : user?.role === "student" ? "Student" : null;
+          if (!cancelled) setSession(auth.success && role && user.email ? { role, email: user.email } : developmentAdminSession());
+        } else if (!cancelled) {
+          setSession(developmentAdminSession());
+        }
+        const directory = await directoryResponse.json();
+        if (!directoryResponse.ok || !directory.success || !Array.isArray(directory.teachers)) {
+          throw new Error(directory.message || "Teacher directory could not be loaded.");
+        }
+        if (!cancelled) {
+          setCatalog(readLandingCatalog(directory.teachers));
+          setTeacherDirectoryError("");
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setSession(developmentAdminSession());
+          setTeacherDirectoryError(error instanceof Error ? error.message : "Teacher directory could not be loaded.");
+        }
+      }
+    };
+    const events = ["storage", "focus", "educonnect:student-header-changed", "educonnect:student-data-changed", "educonnect:teacher-courses-changed", "educonnect:teacher-profile-changed", "educonnect:books-changed", "educonnect:book-reviews-changed", "educonnect:reviews-changed", "educonnect:moderation-visibility-changed", "educonnect:admin-data-changed"];
+    events.forEach(event => window.addEventListener(event, refresh));
+    refresh();
+    return () => { cancelled = true; events.forEach(event => window.removeEventListener(event, refresh)); };
+  }, []);
   useEffect(() => { const outside = event => { if (!searchRoot.current?.contains(event.target)) setSearchOpen(false); if (!menuRoot.current?.contains(event.target)) setCoursesOpen(false); }; const escape = event => { if (event.key === "Escape") { setCoursesOpen(false); setSearchOpen(false); setMobile(false); } }; document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape); return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); }; }, []);
   const results = searchLandingCatalog(catalog, search), suggestions = results.slice(0, 6);
   const clearMenus = () => { setMobile(false); setCoursesOpen(false); setSearchOpen(false); };
@@ -135,7 +189,7 @@ export default function LandingPage({ page = "home", fields = [], faqs = [], onO
     <main id="edc-home-main">{isTeachersPage ? <div className="edc-home-wrap edc-teachers-page">
       <nav className="edc-teachers-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><ChevronRight size={13} /><span aria-current="page">Teachers</span></nav>
       <header className="edc-teachers-heading"><h1>Our Teachers</h1><p>Browse teacher profiles, published courses and student ratings.</p></header>
-      {catalog.teachers.length ? <div className="edc-home-teacher-grid">{catalog.teachers.map(item => <TeacherCard key={item.email} teacher={item} onOpen={record => openDialog({ kind: "teacher", id: record.email })} />)}</div> : <EmptyContent icon={UserRound} title="No teacher profiles available yet">Saved teacher profiles will appear here.</EmptyContent>}
+      {teacherDirectoryError && <p role="alert">{teacherDirectoryError}</p>}{catalog.teachers.length ? <div className="edc-home-teacher-grid">{catalog.teachers.map(item => <TeacherCard key={item.email} teacher={item} onOpen={record => openDialog({ kind: "teacher", id: record.email })} />)}</div> : <EmptyContent icon={UserRound} title="No teacher profiles available yet">Approved teacher profiles will appear here.</EmptyContent>}
     </div> : <><section className="edc-home-hero" id="home">
       <div className="edc-home-wrap edc-home-hero-inner">
         <div className="edc-home-hero-copy">
@@ -175,7 +229,7 @@ export default function LandingPage({ page = "home", fields = [], faqs = [], onO
 
     <section id="fields" className="edc-home-section"><header className="edc-home-section-heading"><h2>Popular Study Fields</h2><button type="button" onClick={() => openDialog({ kind: "categories" })}>View All Categories <ArrowRight size={17} /></button></header><div className="edc-home-category-grid">{visibleCategories.map(category => { const Icon = categoryIcon(category.name); return <Link key={category.name} to={landingCatalogUrl("", category.name)}><Icon size={30} strokeWidth={1.8} /><h3>{category.name}</h3><span>{category.count ? `${category.count} ${category.count === 1 ? "course" : "courses"}` : "Explore subjects"}</span></Link>; })}</div><StudyPartners className="edc-home-study-partners" /></section>
 
-    <section id="teachers" className="edc-home-section"><header className="edc-home-section-heading"><h2>Our Teachers</h2><Link to="/teachers" onClick={() => window.scrollTo({ top: 0 })}>View All Instructors <ArrowRight size={17} /></Link></header>{catalog.teachers.length ? <div className="edc-home-teacher-grid">{catalog.teachers.map(item => <TeacherCard key={item.email} teacher={item} onOpen={record => openDialog({ kind: "teacher", id: record.email })} />)}</div> : <EmptyContent icon={UserRound} title="No teacher profiles available yet">Saved teacher profiles will appear here.</EmptyContent>}</section>
+    <section id="teachers" className="edc-home-section"><header className="edc-home-section-heading"><h2>Our Teachers</h2><Link to="/teachers" onClick={() => window.scrollTo({ top: 0 })}>View All Instructors <ArrowRight size={17} /></Link></header>{teacherDirectoryError && <p role="alert">{teacherDirectoryError}</p>}{catalog.teachers.length ? <div className="edc-home-teacher-grid">{catalog.teachers.map(item => <TeacherCard key={item.email} teacher={item} onOpen={record => openDialog({ kind: "teacher", id: record.email })} />)}</div> : <EmptyContent icon={UserRound} title="No teacher profiles available yet">Approved teacher profiles will appear here.</EmptyContent>}</section>
 
     <section id="about" className="edc-home-section"><header className="edc-home-section-heading"><h2>Why EduConnect AI?</h2></header><div className="edc-home-why-layout"><div className="edc-home-why-visual"><img src={learningArtwork} alt="Books and a graduation cap representing learning at different education levels." loading="lazy" /></div><div className="edc-home-why-features">{features.map(({ title, description, icon: Icon }) => <article key={title}><span><Icon size={23} strokeWidth={1.8} /></span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>
 

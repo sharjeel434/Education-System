@@ -1,22 +1,42 @@
 
 import { z } from "zod";
 
-// Student profile validation
-const updateMyProfileSchema = z.object({
-  fullName: z.string().trim().min(2).max(100)
-}).strict();
-
 // Validate multiple selection fields
 const selectionList = z.array(
   z.string().trim().min(1).max(150)
 ).max(100);
 
+const optionalText = (max) => z.string().trim().max(max).optional();
+
+// Student profile validation
+const studentProfileSchema = z.object({
+  fullName: z.string().trim().min(2).max(100),
+  phone: optionalText(25),
+  city: optionalText(80),
+  about: optionalText(500),
+  avatar: optionalText(1_500_000).nullable().optional(),
+  educationLevel: optionalText(30),
+  classNumber: optionalText(20),
+  intermediateYear: optionalText(20),
+  stream: optionalText(50),
+  degreeLevel: optionalText(50),
+  programChoice: optionalText(100),
+  program: optionalText(100),
+  profileCompleted: z.boolean().optional()
+}).strict();
+
 // Teacher profile validation
 const teacherProfileSchema = z.object({
   fullName: z.string().trim().min(2).max(100).optional(),
+  avatar: optionalText(600_000).nullable().optional(),
   qualification: z.string().trim().max(200).optional(),
   experience: z.string().trim().max(200).optional(),
   aboutMe: z.string().trim().max(2000).optional(),
+  headline: optionalText(200),
+  expertise: optionalText(500),
+  teachingSubjects: selectionList.optional(),
+  availability: z.enum(["", "Available", "Busy", "Unavailable"]).optional(),
+  teachingProgram: optionalText(100),
 
   teachingLevel: z.enum([
     "",
@@ -59,7 +79,7 @@ export async function updateMyProfile(req, res) {
     // Select validation schema based on role
     const schema = req.user.role === "teacher"
       ? teacherProfileSchema
-      : updateMyProfileSchema;
+      : studentProfileSchema;
 
     const parsed = schema.safeParse(req.body);
 
@@ -71,7 +91,14 @@ export async function updateMyProfile(req, res) {
     }
 
     // Prepare validated fields
-    const updateData = { ...parsed.data };
+    const updateData = Object.fromEntries(
+      Object.entries(parsed.data).filter(([, value]) =>
+        value === null ||
+        typeof value !== "string" && !Array.isArray(value) ||
+        typeof value === "string" && value.length > 0 ||
+        Array.isArray(value) && value.length > 0
+      )
+    );
 
     // Mark Teacher profile as updated
     if (req.user.role === "teacher") {
@@ -92,11 +119,11 @@ export async function updateMyProfile(req, res) {
         runValidators: true
       }
     ).select(
-      "_id fullName email role avatar " +
-      "qualification experience aboutMe teachingLevel " +
-      "schoolClasses collegeYears collegeGroups " +
-      "universityDegreeLevels universityPrograms " +
-      "onlineCourseInterests profileUpdatedOnce"
+      "_id fullName email role avatar phone city about educationLevel " +
+      "classNumber intermediateYear stream degreeLevel programChoice program profileCompleted " +
+      "qualification experience aboutMe headline expertise teachingSubjects availability teachingProgram " +
+      "teachingLevel schoolClasses collegeYears collegeGroups " +
+      "universityDegreeLevels universityPrograms onlineCourseInterests profileUpdatedOnce"
     );
 
     if (!updated) {
@@ -121,6 +148,11 @@ export async function updateMyProfile(req, res) {
           qualification: updated.qualification,
           experience: updated.experience,
           aboutMe: updated.aboutMe,
+          headline: updated.headline,
+          expertise: updated.expertise,
+          teachingSubjects: updated.teachingSubjects,
+          availability: updated.availability,
+          teachingProgram: updated.teachingProgram,
           teachingLevel: updated.teachingLevel,
           schoolClasses: updated.schoolClasses,
           collegeYears: updated.collegeYears,
@@ -129,7 +161,19 @@ export async function updateMyProfile(req, res) {
           universityPrograms: updated.universityPrograms,
           onlineCourseInterests: updated.onlineCourseInterests,
           profileUpdatedOnce: updated.profileUpdatedOnce
-        } : {})
+        } : {
+          phone: updated.phone,
+          city: updated.city,
+          about: updated.about,
+          educationLevel: updated.educationLevel,
+          classNumber: updated.classNumber,
+          intermediateYear: updated.intermediateYear,
+          stream: updated.stream,
+          degreeLevel: updated.degreeLevel,
+          programChoice: updated.programChoice,
+          program: updated.program,
+          profileCompleted: updated.profileCompleted
+        })
       }
     });
 

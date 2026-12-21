@@ -8,14 +8,13 @@ import "./StudentDashboardTheme.css";
 function readAccount(email) {
   const key = `educonnect.student.${email.trim().toLowerCase()}`;
   try {
-    const profile = JSON.parse(localStorage.getItem(`${key}.profile`) || "{}") || {};
     const savedNotifications = JSON.parse(localStorage.getItem(`${key}.notifications`) || "[]");
     const notifications = Array.isArray(savedNotifications) ? savedNotifications : [];
-    return { profile, notifications, unread: notifications.filter(item => !item.read).length };
-  } catch { return { profile: {}, notifications: [], unread: 0 }; }
+    return { notifications, unread: notifications.filter(item => !item.read).length };
+  } catch { return { notifications: [], unread: 0 }; }
 }
 
-export default function StudentDashboardHeader({ email, onLogout, fullName, identityVerified = false }) {
+export default function StudentDashboardHeader({ email, onLogout, fullName, avatar = "", identityVerified = false }) {
   const navigate = useNavigate();
   const [account, setAccount] = useState(() => readAccount(email));
   const [menuOpen, setMenuOpen] = useState(false);
@@ -44,7 +43,7 @@ export default function StudentDashboardHeader({ email, onLogout, fullName, iden
       document.removeEventListener("keydown", escape);
     };
   }, [email]);
-  const name = account.profile.fullName?.trim() || fullName || "Student";
+  const name = fullName?.trim() || "Student";
   const initials = name.split(/\s+/).slice(0, 2).map(part => part[0]).join("");
   const recentNotifications = account.notifications.slice(0, 5);
   const openTab = (tab, profileSection) => {
@@ -79,7 +78,7 @@ export default function StudentDashboardHeader({ email, onLogout, fullName, iden
         </section>}
       </div>
       <div className="edc-topbar-account" ref={menu}>
-        <button type="button" className="edc-topbar-profile" aria-expanded={menuOpen} aria-label="Open student account menu" onClick={() => { setNotificationsOpen(false); setMenuOpen(!menuOpen); }}><span className="edc-topbar-avatar">{account.profile.avatar ? <img src={account.profile.avatar} alt=""/> : initials}</span><span className="edc-topbar-identity"><strong>{name}</strong><small>Student</small></span><ChevronDown size={16}/></button>
+        <button type="button" className="edc-topbar-profile" aria-expanded={menuOpen} aria-label="Open student account menu" onClick={() => { setNotificationsOpen(false); setMenuOpen(!menuOpen); }}><span className="edc-topbar-avatar">{avatar ? <img src={avatar} alt=""/> : initials}</span><span className="edc-topbar-identity"><strong>{name}</strong><small>Student</small></span><ChevronDown size={16}/></button>
         {menuOpen && <div className="edc-topbar-account-menu"><button type="button" onClick={() => openTab("profile")}><UserRound size={16}/> My Profile</button><button type="button" onClick={onLogout}><LogOut size={16}/> Log Out</button></div>}
       </div>
     </div>
