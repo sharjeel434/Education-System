@@ -18,8 +18,8 @@
   gap: 9px;
   margin: 0;
   color: #271044;
-  font-size: 27px;
-  font-weight: 850;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -.45px;
 }
 
@@ -47,7 +47,7 @@
   color: #2f1747;
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 10px #d593001c;
 }
@@ -120,13 +120,13 @@
 
 .edc-ms-stat small {
   color: #ffffffdf;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-ms-stat strong {
   color: #fff;
-  font-size: 23px;
-  font-weight: 850;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -160,8 +160,8 @@
   background: #fff;
   color: #3d2853;
   font: inherit;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -200,13 +200,13 @@
   background: transparent;
   color: #281044;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-ms-toolbar select {
   color: #38204f;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-ms-table-wrap {
@@ -228,8 +228,8 @@
   padding: 10px 8px;
   background: linear-gradient(110deg, #720bb9, #4a0086);
   color: #fff;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -246,7 +246,7 @@
   padding: 9px 8px;
   border-bottom: 1px solid #eee6f5;
   color: #493958;
-  font-size: 9px;
+  font-size: 12px;
   vertical-align: middle;
 }
 
@@ -271,8 +271,8 @@
   max-width: 125px;
   overflow: hidden;
   color: #2f1747;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -281,7 +281,7 @@
   max-width: 125px;
   overflow: hidden;
   color: #806b91;
-  font-size: 8px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -296,8 +296,8 @@
   border-radius: 50%;
   background: #f0e5fb;
   color: #5d288c;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-ms-course-name {
@@ -305,8 +305,8 @@
   max-width: 125px;
   overflow: hidden;
   color: #39204f;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -337,7 +337,7 @@
 
 .edc-ms-progress strong {
   color: #39204f;
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 4px;
   color: #6b5b79;
-  font-size: 8px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -354,8 +354,8 @@
   display: inline-flex;
   padding: 5px 7px;
   border-radius: 99px;
-  font-size: 8px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -392,8 +392,8 @@
   background: #fff;
   color: #54217e;
   font: inherit;
-  font-size: 8px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
@@ -412,7 +412,7 @@
   min-height: 37px;
   padding: 0 3px;
   color: #715d81;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-ms-pagination > div {
@@ -451,8 +451,8 @@
   gap: 7px;
   margin: 0 0 11px;
   color: #32104f;
-  font-size: 15px;
-  font-weight: 850;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .edc-ms-overview-content {
@@ -482,13 +482,13 @@
 
 .edc-ms-donut strong {
   color: #32104f;
-  font-size: 17px;
-  font-weight: 850;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .edc-ms-donut small {
   color: #72598a;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edc-ms-overview ul,
@@ -506,7 +506,7 @@
   align-items: center;
   gap: 5px;
   color: #4a315e;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .edc-ms-overview li i {
@@ -517,7 +517,7 @@
 
 .edc-ms-overview li strong {
   color: #32104f;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edc-ms-top-performers li {
@@ -537,15 +537,15 @@
 .edc-ms-top-performers li > span:nth-child(2) strong {
   overflow: hidden;
   color: #2f1747;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .edc-ms-top-performers li small {
   color: #79678a;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .edc-ms-top-performers .edc-ms-top-progress {
@@ -553,14 +553,14 @@
   border-radius: 99px;
   background: #dcfce7;
   color: #166534;
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
 .edc-ms-aside-empty {
   margin: 0;
   color: #796a88;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -584,8 +584,8 @@
   background: #f8f2ff;
   color: #4f2477;
   font: inherit;
-  font-size: 8px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
 }
@@ -640,7 +640,7 @@
   }
 
   .edc-ms-header h1 {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .edc-ms-export {
@@ -664,11 +664,11 @@
   }
 
   .edc-ms-stat small {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .edc-ms-stat strong {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .edc-ms-toolbar {

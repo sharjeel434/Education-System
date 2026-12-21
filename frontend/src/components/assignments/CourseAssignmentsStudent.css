@@ -50,16 +50,16 @@
 
 .edca-student-overview-copy > span {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.25px;
 }
 
 .edca-student-overview-copy h3 {
   margin: 4px 0;
   color: #262a42;
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .edca-student-overview-copy p {
@@ -139,12 +139,12 @@
 
 .edca-student-stats small {
   color: #737b90;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-stats strong {
   color: #262a42;
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.1;
 }
 
@@ -209,8 +209,8 @@
   gap: 3px;
   min-width: 150px;
   color: #858b9c;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .45px;
 }
@@ -224,7 +224,7 @@
   background: #fff;
   color: #3d4358;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: none;
   letter-spacing: 0;
 }
@@ -284,8 +284,8 @@
 .edca-student-table th {
   padding: 12px 11px;
   color: #54358d;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -293,7 +293,7 @@
   padding: 12px 11px;
   border-top: 1px solid #eeeef4;
   color: #4b5268;
-  font-size: 11px;
+  font-size: 12px;
   vertical-align: middle;
 }
 
@@ -317,7 +317,7 @@
 .edca-student-row-number {
   width: 36px;
   color: #474d62 !important;
-  font-weight: 750;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -328,7 +328,7 @@
 .edca-student-table td:nth-child(2) strong {
   display: block;
   color: #30364d;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edca-student-table td:nth-child(2) small {
@@ -337,7 +337,7 @@
   max-width: 260px;
   margin-top: 3px;
   color: #81889a;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.4;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
@@ -379,8 +379,8 @@
   padding: 6px 8px;
   border: 1px solid transparent;
   border-radius: 8px;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -423,8 +423,8 @@
   background: #fff;
   color: #6841b5;
   font: inherit;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   transition: background .16s ease, border-color .16s ease, transform .16s ease;
@@ -467,15 +467,15 @@
 
 .edca-student-instructions > span {
   color: #7955c4;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
 .edca-student-instructions > p {
   margin: 6px 0 10px;
   color: #535a70;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -485,7 +485,7 @@
   align-items: center;
   gap: 5px;
   color: #7e8598;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-latest {
@@ -497,7 +497,7 @@
 
 .edca-student-latest strong {
   color: #3b4157;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edca-student-latest p,
@@ -505,7 +505,7 @@
   display: block;
   margin: 5px 0 0;
   color: #737b90;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -515,8 +515,8 @@
   background: transparent;
   color: #6841b5;
   font: inherit;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -532,8 +532,8 @@
   display: grid;
   gap: 6px;
   color: #4c5368;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edca-student-submit-form label > span {
@@ -552,7 +552,7 @@
   background: #fff;
   color: #30364d;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edca-student-submit-form textarea {
@@ -568,7 +568,7 @@
 
 .edca-student-file-name {
   color: #70788d;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-submit-button {
@@ -584,8 +584,8 @@
   background: #7042d8;
   color: #fff;
   font: inherit;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -598,7 +598,7 @@
   padding: 11px 14px;
   border-top: 1px solid #eeeef4;
   color: #7f8699;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-empty {
@@ -617,7 +617,7 @@
 
 .edca-student-empty span {
   color: #858b9d;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-grid-view {
@@ -665,14 +665,14 @@
 
 .edca-student-card-top > span:first-child {
   color: #8b91a2;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edca-student-assignment-card > small {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edca-student-assignment-card h3 {
@@ -687,7 +687,7 @@
   overflow: hidden;
   margin: 0;
   color: #737b90;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -700,7 +700,7 @@
   padding: 9px 0;
   border-top: 1px solid #f0f1f5;
   color: #7e8598;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-card-meta span {
@@ -728,8 +728,8 @@
 
 .edca-student-history > div:first-child > span {
   color: #7955c4;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
@@ -755,13 +755,13 @@
 
 .edca-student-history article strong {
   color: #3b4157;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-history article small,
 .edca-student-history article > span {
   color: #82899b;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edca-student-history article > span.graded {
@@ -779,14 +779,14 @@
   background: #fff;
   color: #6841b5;
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .edca-student-root .edca-note {
   margin: 0;
   color: #9096a7;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-student-root button:focus-visible {
@@ -829,7 +829,7 @@
   }
 
   .edca-student-overview-copy h3 {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .edca-student-stats {

@@ -223,7 +223,7 @@ function AdminFinancialManagement() {
     <section className="edc-admin-finance-reference">
       <header className="edc-admin-finance-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">FINANCE &amp; OPERATIONS</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><WalletCards aria-hidden="true" />Financial Management</h2>
           <p>Review marketplace order records stored in MongoDB and current platform finance settings.</p>
         </div>
@@ -236,7 +236,7 @@ function AdminFinancialManagement() {
       </header>
 
       <p className="edc-admin-finance-note">
-        Orders are stored in MongoDB from verified marketplace checkouts. Paid orders settle revenue; pending, failed, cancelled and refunded orders never grant access.
+         
         {financeSummary?.rate !== undefined ? ` Platform commission ${(Number(financeSummary.rate) * 100).toFixed(0)}%.` : ""}
       </p>
       {feedback && (

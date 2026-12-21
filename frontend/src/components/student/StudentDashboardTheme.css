@@ -15,7 +15,7 @@
   color: #211638;
   font: inherit;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
@@ -32,34 +32,34 @@
 .edc-topbar-notification-panel > header { display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; border-bottom: 1px solid var(--edc-primary-light); background: var(--edc-primary-lightest); }
 .edc-topbar-notification-panel > header > div { display: grid; gap: 3px; }
 .edc-topbar-notification-panel > header strong { font-size: 13px; }
-.edc-topbar-notification-panel > header small { color: var(--edc-muted); font-size: 10px; }
+.edc-topbar-notification-panel > header small { color: var(--edc-muted); font-size: 12px; }
 .edc-topbar-notification-panel ul { display: grid; max-height: 340px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
 .edc-topbar-notification-panel li { display: flex; gap: 9px; padding: 11px 14px; border-bottom: 1px solid var(--edc-primary-light); }
 .edc-topbar-notification-panel li.is-unread { background: var(--edc-notification-unread-bg); }
 .edc-topbar-notification-dot { width: 7px; height: 7px; flex: 0 0 7px; margin-top: 5px; border-radius: 50%; background: transparent; }
 .edc-topbar-notification-panel li.is-unread .edc-topbar-notification-dot { background: var(--edc-notification-indicator); }
 .edc-topbar-notification-panel li > div { display: grid; min-width: 0; gap: 3px; }
-.edc-topbar-notification-panel li strong { color: var(--edc-ink); font-size: 10px; }
-.edc-topbar-notification-panel li p { margin: 0; color: var(--edc-muted-soft); font-size: 10px; line-height: 1.4; }
-.edc-topbar-notification-panel li time { color: var(--edc-muted-soft); font-size: 9px; }
-.edc-topbar-notification-empty { margin: 0; padding: 24px 15px; color: var(--edc-muted); font-size: 11px; text-align: center; }
-.edc-topbar-notification-all { display: flex; min-height: 40px; flex: none; align-items: center; justify-content: center; gap: 6px; border: 0; border-top: 1px solid var(--edc-primary-light); background: var(--edc-primary-lightest); color: var(--edc-primary); font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.edc-topbar-notification-panel li strong { color: var(--edc-ink); font-size: 12px; }
+.edc-topbar-notification-panel li p { margin: 0; color: var(--edc-muted-soft); font-size: 12px; line-height: 1.4; }
+.edc-topbar-notification-panel li time { color: var(--edc-muted-soft); font-size: 12px; }
+.edc-topbar-notification-empty { margin: 0; padding: 24px 15px; color: var(--edc-muted); font-size: 12px; text-align: center; }
+.edc-topbar-notification-all { display: flex; min-height: 40px; flex: none; align-items: center; justify-content: center; gap: 6px; border: 0; border-top: 1px solid var(--edc-primary-light); background: var(--edc-primary-lightest); color: var(--edc-primary); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .edc-topbar-notification-all:hover { background: var(--edc-primary-light); }
 .edc-topbar-account { position: relative; padding-left: 17px; border-left: 1px solid var(--edc-topbar-border); }
 .edc-topbar-profile { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; color: var(--edc-topbar-text); font: inherit; cursor: pointer; }
-.edc-topbar-avatar { display: grid; flex: 0 0 35px; width: 35px; height: 35px; place-items: center; overflow: hidden; border: 2px solid var(--edc-gold); border-radius: 50%; background: var(--edc-primary-light); color: var(--edc-primary-deep); font-size: 12px; font-weight: 750; }
+.edc-topbar-avatar { display: grid; flex: 0 0 35px; width: 35px; height: 35px; place-items: center; overflow: hidden; border: 2px solid var(--edc-gold); border-radius: 50%; background: var(--edc-primary-light); color: var(--edc-primary-deep); font-size: 12px; font-weight: 600; }
 .edc-topbar-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .edc-topbar-identity { display: grid; gap: 3px; min-width: 68px; max-width: 180px; text-align: left; }
-.edc-topbar-identity strong { overflow: hidden; color: var(--edc-topbar-text); font-size: 11px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
-.edc-topbar-identity small { color: var(--edc-text-muted-on-dark); font-size: 10px; }
+.edc-topbar-identity strong { overflow: hidden; color: var(--edc-topbar-text); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.edc-topbar-identity small { color: var(--edc-text-muted-on-dark); font-size: 12px; }
 .edc-topbar-profile > svg { margin-left: 10px; }
 .edc-topbar-account-menu { position: absolute; top: calc(100% + 15px); right: 0; display: grid; gap: 3px; width: 165px; padding: 6px; border: 1px solid var(--edc-dropdown-border); border-radius: 11px; background: var(--edc-dropdown-bg); box-shadow: var(--edc-dropdown-shadow); }
-.edc-topbar-account-menu button { display: flex; align-items: center; gap: 8px; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: var(--edc-muted-soft); font: inherit; font-size: 11px; text-align: left; cursor: pointer; }
+.edc-topbar-account-menu button { display: flex; align-items: center; gap: 8px; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: var(--edc-muted-soft); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
 .edc-topbar-account-menu button:hover { background: var(--edc-primary-lighter); color: var(--edc-primary); }
 .dashboard-page .edc-student-shell { --edc-primary-dark: var(--edc-primary-deep); --edc-dark: var(--edc-ink); --edc-border: var(--edc-line); --edc-bg: var(--edc-section-bg); --student-button-light: var(--edc-gold-light); --student-button-yellow: var(--edc-gold); --student-button-ink: var(--edc-gold-ink); --student-button-gradient: var(--edc-gold-gradient); --student-button-surface: var(--edc-gold-gradient); --student-button-border: var(--edc-line); --student-progress-color: var(--edc-student-progress-color); --student-progress-track: var(--edc-student-progress-track); --student-circle-color: var(--edc-student-circle-color); --student-circle-light: var(--edc-student-circle-light); --student-circle-track: var(--edc-student-circle-track); min-height: calc(100dvh - var(--edc-navbar-height)); background: radial-gradient(ellipse at 75% 0%, var(--edc-student-shell-glow), transparent 60%), var(--edc-section-bg); color: var(--edc-ink); }
 .dashboard-page .edc-student-shell > .edc-main { padding: 18px 23px 25px; }
 .dashboard-page .edc-student-shell .edc-main-header { display: block; min-height: 0; margin-bottom: 15px; padding: 0 5px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.dashboard-page .edc-student-shell .edc-main-header h2 { margin: 0; color: var(--edc-ink); font-size: 27px; font-weight: 800; line-height: 1.25; letter-spacing: -.55px; }
+.dashboard-page .edc-student-shell .edc-main-header h2 { margin: 0; color: var(--edc-ink); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.55px; }
 .dashboard-page .edc-student-shell .edc-main-header .edc-breadcrumb { display: none; }
 .dashboard-page .edc-main[data-active-tab="overview"] .edc-breadcrumb { display: none; }
 
@@ -106,12 +106,12 @@
   .edc-topbar-avatar { flex-basis: 30px; width: 30px; height: 30px; }
   .edc-topbar-notification-panel { position: fixed; top: calc(var(--edc-navbar-height-mobile) + 8px); right: 12px; left: 12px; width: auto; max-height: calc(100dvh - var(--edc-navbar-height-mobile) - 20px); }
   .dashboard-page .edc-student-shell > .edc-main { padding: 14px 12px 22px; }
-  .dashboard-page .edc-student-shell .edc-main-header h2 { font-size: 24px; }
+  .dashboard-page .edc-student-shell .edc-main-header h2 { font-size: 20px; }
 }
 
 @media (max-width: 480px) {
   .dashboard-page .edc-student-brand > span { display: none; }
-  .edc-student-topbar-actions .edc-student-verification { padding-inline: 9px; font-size: 11px; }
+  .edc-student-topbar-actions .edc-student-verification { padding-inline: 9px; font-size: 12px; }
 }
 
 /* Explicit filled/outlined action buttons only; text links and navigation retain their component styles. */

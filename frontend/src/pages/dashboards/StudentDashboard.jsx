@@ -818,10 +818,10 @@ export default function StudentDashboard({ email = "student", account, onVerific
         ? "Issued by EduConnect AI after verified course completion. Verify this certificate ID with EduConnect AI support."
         : "Frontend demonstration only - Not an accredited or verified certificate";
       popup.document.write(`<!doctype html><html><head><meta charset="utf-8"/><title>${escapeHtml(heading)}</title>
-      <style>body{font-family:Arial,sans-serif;margin:0;background:#f4f0ff;color:#282044}
+      <style>body{font-family: var(--edc-font-family);margin:0;background:#f4f0ff;color:#282044}
       .sheet{box-sizing:border-box;width:95%;max-width:1000px;margin:30px auto;background:white;border:15px solid #7653cb;padding:60px 35px;text-align:center;min-height:590px}
-      .brand{font-size:23px;color:#7653cb;font-weight:800}.heading{font-size:38px;margin:45px 0 10px}
-      .name{font-size:34px;color:#7653cb;font-weight:bold;margin:18px}.course{font-size:26px;font-weight:700;margin:18px}
+      .brand{font-size:23px;color:#7653cb;font-weight: 600}.heading{font-size:38px;margin:45px 0 10px}
+      .name{font-size:34px;color:#7653cb;font-weight: 600;margin:18px}.course{font-size:26px;font-weight: 600;margin:18px}
       .disclaimer{font-size:15px;color:#6c6680;margin-top:60px}.print{display:block;margin:10px auto;padding:12px 25px;border:0;border-radius:9px;background:#7653cb;color:white;cursor:pointer}
       @media print{body{background:white}.sheet{margin:0;width:100%;max-width:none;min-height:95vh}.print{display:none}@page{size:landscape;margin:8mm}}</style></head>
       <body><button class="print" onclick="window.print()">Print / Save as PDF</button><main class="sheet">
@@ -846,7 +846,7 @@ export default function StudentDashboard({ email = "student", account, onVerific
         render(cert);
       })
       .catch((error) => {
-        popup.document.write(`<p style="font-family:sans-serif;padding:40px">${escapeHtml(error.message || "The certificate could not be issued.")}</p>`);
+        popup.document.write(`<p style="font-family:var(--edc-font-family);padding:40px">${escapeHtml(error.message || "The certificate could not be issued.")}</p>`);
         popup.document.close();
         setPortfolioMessage(error.message || "The certificate could not be issued.");
       });
@@ -2563,7 +2563,7 @@ export default function StudentDashboard({ email = "student", account, onVerific
     const verified = String(order.status || "").toLowerCase() === "paid";
     const receiptTitle = verified ? "Purchase Receipt" : "Demo Purchase Receipt";
     win.document.write(`<!doctype html><html><head><meta charset="utf-8"/><title>EduConnect ${verified ? "Receipt" : "Demo Invoice"} ${escapeHtml(order.id)}</title>
-      <style>body{font-family:Arial,sans-serif;max-width:780px;margin:42px auto;color:#17223b;padding:0 20px}h1{margin-bottom:4px}p{line-height:1.6}table{border-collapse:collapse;width:100%;margin:25px 0}th,td{border-bottom:1px solid #ddd;padding:12px;text-align:left}th{background:#f5f7fa}.total{text-align:right;font-size:20px;font-weight:bold}.note{padding:15px;background:#fff6df;border-radius:8px}@media print{button{display:none}}</style>
+      <style>body{font-family: var(--edc-font-family);max-width:780px;margin:42px auto;color:#17223b;padding:0 20px}h1{margin-bottom:4px}p{line-height:1.6}table{border-collapse:collapse;width:100%;margin:25px 0}th,td{border-bottom:1px solid #ddd;padding:12px;text-align:left}th{background:#f5f7fa}.total{text-align:right;font-size:20px;font-weight: 600}.note{padding:15px;background:#fff6df;border-radius:8px}@media print{button{display:none}}</style>
       </head><body><h1>EduConnect AI</h1><p>${escapeHtml(receiptTitle)}</p>
       <p><b>Order:</b> ${escapeHtml(order.id)}<br/><b>Date:</b> ${escapeHtml(new Date(order.purchasedAt).toLocaleString())}<br/><b>Status:</b> ${escapeHtml(order.status)}<br/><b>Payment:</b> ${escapeHtml(order.paymentMethod)}</p>
       <table><thead><tr><th>Item</th><th>Instructor</th><th style="text-align:right">Price (PKR)</th></tr></thead><tbody>${rows}</tbody></table>

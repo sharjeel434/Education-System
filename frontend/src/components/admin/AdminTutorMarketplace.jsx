@@ -553,7 +553,7 @@ function AdminTutorMarketplace({ email }) {
     <section className="edc-admin-tutor-marketplace">
       <header className="edc-admin-tutor-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">MARKETPLACE OPERATIONS</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><Store aria-hidden="true" />Tutor Marketplace</h2>
           <p>Review registered tutor profiles, published listings, and saved marketplace-related records.</p>
         </div>

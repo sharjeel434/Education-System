@@ -21,8 +21,8 @@
 .edc-review-form-heading h3 {
   margin: 5px 0 0;
   color: #20243b;
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -.25px;
 }
 
@@ -35,8 +35,8 @@
 
 .edc-review-overline {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.25px;
 }
 
@@ -50,7 +50,7 @@
 
 .edc-review-rating-summary > strong {
   color: #20243b;
-  font-size: 34px;
+  font-size: 28px;
   line-height: 1;
   letter-spacing: -1px;
 }
@@ -68,7 +68,7 @@
 
 .edc-review-rating-summary small {
   color: #82899b;
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -86,7 +86,7 @@
   color: #fff;
   font: inherit;
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
   transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
@@ -118,7 +118,7 @@
 }
 
 .edc-review-form-heading h3 {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .edc-review-form-grid {
@@ -132,7 +132,7 @@
   gap: 7px;
   color: #454b61;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .edc-review-form-grid select,
@@ -177,7 +177,7 @@
   color: #b43c50;
   font: inherit;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -228,7 +228,7 @@
   background: #f5f0ff;
   color: #6640b8;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .edc-review-person {
@@ -249,7 +249,7 @@
 .edc-review-person span {
   overflow: hidden;
   color: #83899b;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -258,7 +258,7 @@
   flex: 0 0 auto;
   margin-left: auto;
   color: #969bad;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-review-card-rating {
@@ -279,7 +279,7 @@
 
 .edc-review-card-rating small {
   color: #7d8498;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-review-comment {
@@ -324,7 +324,7 @@
 .edc-review-empty h3 {
   margin: 5px 0 0;
   color: #30364d;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .edc-review-empty p {
@@ -342,7 +342,7 @@
 .edc-review-demo-note {
   margin: 0;
   color: #969bad;
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -359,8 +359,8 @@
   gap: 10px;
   margin: 0;
   color: #2b1049;
-  font-size: 27px;
-  font-weight: 850;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -.5px;
 }
 
@@ -439,8 +439,8 @@
 
 .edc-teacher-review-stat strong {
   color: white;
-  font-size: 24px;
-  font-weight: 850;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -449,7 +449,7 @@
   margin-left: 5px;
   font-size: 13px;
   font-style: normal;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .edc-teacher-review-insights {
@@ -472,8 +472,8 @@
 .edc-teacher-review-section-heading h2 {
   margin: 0;
   color: #32104f;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .edc-teacher-review-distribution-content {
@@ -495,14 +495,14 @@
 
 .edc-teacher-review-average > strong {
   color: #32104f;
-  font-size: 35px;
-  font-weight: 850;
+  font-size: 28px;
+  font-weight: 600;
   line-height: 1;
 }
 
 .edc-teacher-review-average > strong small {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .edc-teacher-review-average > div {
@@ -513,8 +513,8 @@
 
 .edc-teacher-review-average > span {
   color: #503c68;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-teacher-review-rating-bars {
@@ -534,7 +534,7 @@
   align-items: center;
   gap: 3px;
   color: #59446e;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-teacher-review-rating-row > strong svg {
@@ -557,7 +557,7 @@
 
 .edc-teacher-review-rating-row > small {
   color: #4a315e;
-  font-size: 10px;
+  font-size: 12px;
   text-align: right;
   white-space: nowrap;
 }
@@ -581,8 +581,8 @@
   border: 1px solid #e8def2;
   border-radius: 8px;
   color: #553275;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -601,7 +601,7 @@
 
 .edc-teacher-review-chart text {
   fill: #71617f;
-  font-size: 10px;
+  font-size: 12px;
   text-anchor: end;
 }
 
@@ -660,7 +660,7 @@
   background: #fff;
   color: #3d2853;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-teacher-review-filters {
@@ -680,8 +680,8 @@
   background: #fff;
   color: #3d2853;
   font: inherit;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -714,7 +714,7 @@
   background: transparent;
   color: #2b1247;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-teacher-review-list {
@@ -754,7 +754,7 @@
   background: #f0e5fb;
   color: #5d288c;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .edc-teacher-review-avatar img {
@@ -775,14 +775,14 @@
   overflow: hidden;
   color: #2f1747;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .edc-teacher-review-person time {
   color: #806b91;
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -810,7 +810,7 @@
 .edc-teacher-review-comment p {
   margin: 5px 0 0;
   color: #443750;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -843,7 +843,7 @@
 
 .edc-teacher-review-course span:last-child {
   color: #72598a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-teacher-review-report {
@@ -854,7 +854,7 @@
 .edc-teacher-review-report .edc-report-trigger {
   padding: 7px 8px;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -891,7 +891,7 @@
 
 .edc-teacher-review-pagination {
   color: #715d81;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-teacher-review-pagination > div button {
@@ -960,7 +960,7 @@
 
 @media (max-width: 560px) {
   .edc-teacher-review-heading h1 {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .edc-teacher-review-stats {
@@ -988,7 +988,7 @@
   }
 
   .edc-teacher-review-stat small {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .edc-teacher-review-stat strong {
@@ -1058,6 +1058,6 @@
   }
 
   .edc-review-card-top time {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
