@@ -85,6 +85,14 @@ function findSavedAccount(email) {
 function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const headlineText = "Your learning journey continues.";
+  const firstHeadlineLineEnd = "Your learning ".length;
+  const secondHeadlineEmStart = firstHeadlineLineEnd + "journey ".length;
+  const [typedHeadline, setTypedHeadline] = useState(() => (
+    typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? headlineText
+      : ""
+  ));
 
   const savedEmail =
     window.localStorage.getItem(
@@ -111,6 +119,32 @@ function LoginPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    let timeoutId;
+    let characterIndex = 0;
+    const typeNextCharacter = () => {
+      characterIndex += 1;
+      setTypedHeadline(headlineText.slice(0, characterIndex));
+      if (characterIndex < headlineText.length) {
+        const character = headlineText[characterIndex - 1];
+        timeoutId = window.setTimeout(typeNextCharacter, character === "." ? 420 : character === " " ? 180 : 75);
+      } else {
+        timeoutId = window.setTimeout(() => {
+          characterIndex = 0;
+          setTypedHeadline("");
+          timeoutId = window.setTimeout(typeNextCharacter, 700);
+        }, 2200);
+      }
+    };
+
+    timeoutId = window.setTimeout(typeNextCharacter, 500);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const handleSubmit = async (event) => {
@@ -322,14 +356,20 @@ firstProfileVisit = result.firstProfileVisit === true;
       <div className="auth-layout">
         <section className="auth-intro">
           <span className="auth-kicker">
-            <BookOpen size={15} />
+            <BookOpen size={20} />
             LEARNING STARTS HERE
           </span>
 
           <h1>
-            Your learning
-            <br />
-            journey <em>continues.</em>
+            <span aria-hidden="true">
+              {typedHeadline.slice(0, firstHeadlineLineEnd)}
+              {typedHeadline.length <= firstHeadlineLineEnd && <i className="auth-typing-cursor" />}
+              <br />
+              {typedHeadline.slice(firstHeadlineLineEnd, secondHeadlineEmStart)}
+              {typedHeadline.length > firstHeadlineLineEnd && typedHeadline.length <= secondHeadlineEmStart && <i className="auth-typing-cursor" />}
+              {typedHeadline.length > secondHeadlineEmStart && <><em>{typedHeadline.slice(secondHeadlineEmStart)}</em><i className="auth-typing-cursor" /></>}
+            </span>
+            <span className="auth-sr-only">{headlineText}</span>
           </h1>
 
           <p>
@@ -358,7 +398,7 @@ firstProfileVisit = result.firstProfileVisit === true;
             aria-hidden="true"
           >
             <div className="auth-illustration-book">
-              <BookOpen size={34} />
+              <BookOpen size={39} />
             </div>
 
             <div className="auth-illustration-note">
@@ -518,9 +558,7 @@ firstProfileVisit = result.firstProfileVisit === true;
               </Link>
             </p>
 
-            <p className="auth-demo-note">
-              Sign in using an account registered with EduConnect AI backend.
-            </p>
+            
           </div>
         </section>
       </div>

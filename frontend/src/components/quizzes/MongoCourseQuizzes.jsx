@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { isMongoId, teacherQuizzes, studentQuizzes, saveTeacherQuiz, publishTeacherQuiz, removeTeacherQuiz, submitStudentAttempt, startStudentAttempt } from "../../utils/mongoQuizApi";
+import { ListChecks } from "lucide-react";
 import "./MongoCourseQuizzes.css";
+
+
 const randomId = () => crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const blankQuestion = () => ({ id: randomId(), prompt: "", options: ["", "", "", ""], correct: 0 });
 const blankQuiz = () => ({ title: "", passingScore: 60, timeLimit: 0, questions: [blankQuestion()] });
@@ -168,14 +171,9 @@ function StudentMongoQuizzes({ courses }) {
     ? Math.round((answeredCount / totalQuestions) * 100)
     : 0;
 
-  return (
+    return (
     <div className="edc-mq edc-mq-student">
-     <header className="edc-mqs-header">
-  <div>
-    <h2>Course Quizzes</h2>
-    <p>Test your knowledge and track your learning progress.</p>
-  </div>
-</header>
+                 <div className="edc-page-header-card"><div className="edc-page-header-content"><h2>Course Quizzes</h2><p>Attempt quizzes, check your scores, and track your progress.</p></div><div className="edc-page-header-icon-wrap"><span className="edc-page-header-count"><strong>{records.length}</strong> Available Quizzes</span><div className="edc-page-header-icon"><ListChecks size={40} strokeWidth={1.5} /></div></div></div>
 
       {message && (
         <p role="alert" className="edc-mq-message">
@@ -185,21 +183,7 @@ function StudentMongoQuizzes({ courses }) {
 
       {!selected ? (
         <>
-          <div className="edc-mqs-overview">
-            <div>
-              <span className="edc-mqs-eyebrow">YOUR QUIZ LIBRARY</span>
-              <h3>Ready to test your skills?</h3>
-              <p>
-                Attempt published quizzes from your enrolled
-                and approved courses.
-              </p>
-            </div>
-
-            <div className="edc-mqs-overview-count">
-              <strong>{records.length}</strong>
-              <span>Available Quizzes</span>
-            </div>
-          </div>
+         
 
           <div className="edc-mqs-section-title">
             <div>
