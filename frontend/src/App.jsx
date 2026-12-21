@@ -1221,7 +1221,7 @@ if (
                           style={{
                             display: "block",
                             marginTop: "12px",
-                            fontSize: "15px",
+                            fontSize: "14px",
                             color: "#6d28d9",
                           }}
                         >

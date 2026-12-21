@@ -403,9 +403,9 @@ function AdminTeacherApplications() {
     <section className="edc-admin-teacher-applications">
       <header className="edc-admin-teacher-applications-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">APPLICATIONS</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><UsersRound aria-hidden="true" />Teacher Applications</h2>
-          <p>Review teacher applications stored in MongoDB.</p>
+          <p></p>
         </div>
         <div className="edc-admin-teacher-applications-actions">
           <button type="button" className="edc-admin-action-button" onClick={() => selectStatusFilter("pending")} disabled={!pendingCount}>

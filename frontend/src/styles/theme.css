@@ -7,6 +7,27 @@
   --edc-sidebar-item-height: 40px;
   --edc-sidebar-radius: 10px;
 
+  /* Typography - shared type system (single source of truth) */
+  --edc-font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --edc-font-size-page-title: 28px;
+  --edc-font-size-heading: 20px;
+  --edc-font-size-subheading: 16px;
+  --edc-font-size-stat: 28px;
+  --edc-font-size-body: 14px;
+  --edc-font-size-label: 14px;
+  --edc-font-size-caption: 12px;
+  --edc-line-height-page-title: 1.25;
+  --edc-line-height-heading: 1.3;
+  --edc-line-height-subheading: 1.4;
+  --edc-line-height-body: 1.6;
+  --edc-line-height-ui: 1.4;
+  --edc-font-weight-regular: 400;
+  --edc-font-weight-medium: 500;
+  --edc-font-weight-semibold: 600;
+  --edc-text-primary: #43306B;
+  --edc-text-secondary: #5B5675;
+  --edc-text-muted: #8A85A3;
+
   /* Brand */
   --edc-primary: #8822ec;
   --edc-primary-hover: #791adb;
@@ -24,17 +45,17 @@
   --edc-black: #000000;
 
   /* Typography */
-  --edc-ink: #2b1048;
-  --edc-ink-soft: #211638;
-  --edc-muted: #8b789d;
+  --edc-ink: var(--edc-text-primary);
+  --edc-ink-soft: var(--edc-text-secondary);
+  --edc-muted: var(--edc-text-muted);
   --edc-muted-soft: #9584a3;
-  --edc-heading-text: var(--edc-ink);
-  --edc-body-text: var(--edc-ink-soft);
-  --edc-muted-text: var(--edc-muted);
-  --edc-label-text: #5b3d75;
+  --edc-heading-text: var(--edc-text-primary);
+  --edc-body-text: var(--edc-text-secondary);
+  --edc-muted-text: var(--edc-text-muted);
+  --edc-label-text: var(--edc-text-secondary);
   --edc-link-text: var(--edc-primary-deep);
   --edc-link-hover-text: var(--edc-primary-dark);
-  --edc-placeholder-text: var(--edc-muted);
+  --edc-placeholder-text: var(--edc-text-muted);
   --edc-text-on-dark: var(--edc-white);
   --edc-text-muted-on-dark: #eddef9;
 
@@ -281,6 +302,95 @@
   --edc-primary-line-dark-mode: var(--edc-dark-line);
   --edc-primary-muted-dark-mode: var(--edc-dark-muted);
   --edc-primary-ink-dark-mode: var(--edc-dark-ink);
+}
+
+/* Global typography base (single source of truth for type scale) */
+html {
+  font-family: var(--edc-font-family);
+  font-size: 100%;
+}
+
+body {
+  font-family: var(--edc-font-family);
+  font-size: var(--edc-font-size-body);
+  font-weight: var(--edc-font-weight-regular);
+  line-height: var(--edc-line-height-body);
+  color: var(--edc-text-primary);
+}
+
+h1 {
+  font-size: var(--edc-font-size-page-title);
+  font-weight: var(--edc-font-weight-semibold);
+  line-height: var(--edc-line-height-page-title);
+  color: var(--edc-text-primary);
+}
+
+h2 {
+  font-size: var(--edc-font-size-heading);
+  font-weight: var(--edc-font-weight-semibold);
+  line-height: var(--edc-line-height-heading);
+  color: var(--edc-text-primary);
+}
+
+h3 {
+  font-size: var(--edc-font-size-subheading);
+  font-weight: var(--edc-font-weight-semibold);
+  line-height: var(--edc-line-height-subheading);
+  color: var(--edc-text-primary);
+}
+
+p,
+li,
+dd,
+dt {
+  font-size: var(--edc-font-size-body);
+  line-height: var(--edc-line-height-body);
+}
+
+small,
+caption {
+  font-size: var(--edc-font-size-caption);
+  font-weight: var(--edc-font-weight-regular);
+  line-height: 1.4;
+}
+
+label,
+th {
+  font-size: var(--edc-font-size-label);
+  font-weight: var(--edc-font-weight-medium);
+  line-height: var(--edc-line-height-ui);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: var(--edc-font-size-label);
+  font-weight: var(--edc-font-weight-medium);
+  line-height: var(--edc-line-height-ui);
+}
+
+button {
+  font-weight: var(--edc-font-weight-medium);
+}
+
+table {
+  font-size: var(--edc-font-size-body);
+}
+
+td {
+  font-size: var(--edc-font-size-body);
+  font-weight: var(--edc-font-weight-regular);
+}
+
+strong,
+b {
+  font-weight: var(--edc-font-weight-semibold);
+}
+
+a {
+  color: inherit;
 }
 
 /* Admin is the only section with an existing runtime light/dark switch. */

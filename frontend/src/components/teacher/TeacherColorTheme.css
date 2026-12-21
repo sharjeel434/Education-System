@@ -46,7 +46,7 @@
   margin: 0;
   color: var(--teacher-page-heading-color, #2d1045) !important;
   font-size: clamp(25px, 2.4vw, 36px);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -1.2px;
   line-height: 1.2;
 }
@@ -108,7 +108,7 @@
     .edc-pd-heading h1,
     .edc-user-support-heading h1
   ) {
-    font-size: 27px;
+    font-size: 20px;
   }
 
   .teacher-fullscreen-page .edc-teacher-shell :is(
@@ -127,7 +127,7 @@
     .edc-pd-heading h1 + p,
     .edc-user-support-hero-content > h1 + p
   ) {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 

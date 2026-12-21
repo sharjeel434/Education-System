@@ -18,8 +18,8 @@
   gap: 10px;
   margin: 0;
   color: #271044;
-  font-size: 27px;
-  font-weight: 850;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -.45px;
 }
 
@@ -48,7 +48,7 @@
   color: #2f1747;
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 10px #d593001c;
 }
@@ -126,8 +126,8 @@
 
 .edc-tl-stat-copy strong {
   color: #fff;
-  font-size: 25px;
-  font-weight: 850;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -158,8 +158,8 @@
   gap: 5px;
   min-width: 0;
   color: #39204f;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-tl-course-select select,
@@ -174,7 +174,7 @@
   background: #fff;
   color: #38204f;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-tl-course-select select,
@@ -198,7 +198,7 @@
   background: transparent;
   color: #281044;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-tl-status-select {
@@ -239,8 +239,8 @@
   padding: 11px 9px;
   background: linear-gradient(110deg, #720bb9, #4a0086);
   color: #fff;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -257,7 +257,7 @@
   padding: 9px;
   border-bottom: 1px solid #eee6f5;
   color: #493958;
-  font-size: 10px;
+  font-size: 12px;
   vertical-align: middle;
 }
 
@@ -269,7 +269,7 @@
   width: 28px;
   padding-left: 14px !important;
   color: #4a2673 !important;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .edc-tl-title-cell {
@@ -290,8 +290,8 @@
   max-width: 250px;
   overflow: hidden;
   color: #2f1747;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -301,7 +301,7 @@
   max-width: 250px;
   overflow: hidden;
   color: #79678a;
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -324,7 +324,7 @@
 
 .edc-tl-video-state.attached {
   color: #57288a;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .edc-tl-status {
@@ -334,8 +334,8 @@
   border-radius: 99px;
   background: #f0e9f8;
   color: #573476;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -410,13 +410,13 @@
   margin: 0 0 10px;
   color: #32104f;
   font-size: 16px;
-  font-weight: 850;
+  font-weight: 600;
 }
 
 .edc-tl-panel-course {
   display: block;
   color: #3d2455;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -451,7 +451,7 @@
 .edc-tl-no-progress {
   display: block;
   color: #796a88;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-tl-course-facts {
@@ -473,8 +473,8 @@
   align-items: center;
   gap: 7px;
   color: #4a315e;
-  font-size: 10px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-tl-course-facts dt svg {
@@ -484,8 +484,8 @@
 .edc-tl-course-facts dd {
   margin: 0;
   color: #2f1747;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-tl-quick-actions > div {
@@ -507,8 +507,8 @@
   background: #f8f2ff;
   color: #4f2477;
   font: inherit;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -534,7 +534,7 @@
 .edc-tl-empty h2 {
   margin: 0;
   color: #32104f;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .edc-tl-empty p {
@@ -577,7 +577,7 @@
   }
 
   .edc-tl-header h1 {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .edc-tl-add {
@@ -601,11 +601,11 @@
   }
 
   .edc-tl-stat-copy small {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .edc-tl-stat-copy strong {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .edc-tl-toolbar {

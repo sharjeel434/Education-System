@@ -33,16 +33,16 @@
 .edc-notes-overview-copy > span,
 .edc-notes-editor-heading > div > span {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.25px;
 }
 
 .edc-notes-overview-copy h3 {
   margin: 5px 0 4px;
   color: #252a40;
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .edc-notes-overview-copy p {
@@ -74,7 +74,7 @@
 
 .edc-notes-overview-stats span {
   color: #858b9e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-notes-workspace button {
@@ -94,7 +94,7 @@
   background: #7042d8;
   color: white;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
   transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
@@ -142,8 +142,8 @@
   border-radius: 8px;
   background: transparent;
   color: #6c7388;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
@@ -160,7 +160,7 @@
   padding: 2px 5px;
   border-radius: 20px;
   background: rgba(112, 66, 216, .1);
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -203,7 +203,7 @@
 .edc-notes-date-tabs button {
   min-height: 29px;
   padding: 5px 9px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-notes-editor {
@@ -228,7 +228,7 @@
 .edc-notes-editor-heading h3 {
   margin: 4px 0 0;
   color: #292d44;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .edc-notes-editor-heading > button,
@@ -244,8 +244,8 @@
   border-radius: 8px;
   background: #fff;
   color: #646b80;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
   transition: background .18s ease, border-color .18s ease, color .18s ease;
 }
@@ -274,8 +274,8 @@
   display: grid;
   gap: 7px;
   color: #4c5368;
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-notes-editor-fields select,
@@ -305,7 +305,7 @@
 
 .edc-notes-editor-footer > span {
   color: #697b58;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-notes-workspace .edc-notes-cancel {
@@ -315,7 +315,7 @@
   border-radius: 9px;
   background: white;
   color: #656c80;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -342,19 +342,19 @@
   margin: 0;
   color: #282d44;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .edc-notes-section-heading p {
   margin: 4px 0 0;
   color: #81889a;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-notes-section-heading > span {
   color: #858b9d;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-notes-workspace-grid {
@@ -414,7 +414,7 @@
 .edc-notes-bookmark-card strong {
   overflow: hidden;
   color: #34394f;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -423,7 +423,7 @@
 .edc-notes-bookmark-card small {
   overflow: hidden;
   color: #858b9d;
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -453,7 +453,7 @@
 
 .edc-notes-workspace-card-footer time {
   color: #969bad;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-notes-workspace-card-footer > div {
@@ -464,7 +464,7 @@
 .edc-notes-workspace-card-footer button {
   min-height: 30px;
   padding: 5px 7px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-notes-bookmark-grid {
@@ -540,14 +540,14 @@
 .edc-notes-folder-card strong {
   width: 100%;
   overflow: hidden;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .edc-notes-folder-card small {
   color: #858b9d;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edc-notes-folder-card.active {
@@ -574,7 +574,7 @@
 
 .edc-notes-workspace-empty span {
   color: #858b9d;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-notes-workspace-empty button {
@@ -584,15 +584,15 @@
   border-radius: 8px;
   background: #f7f3ff;
   color: #6740bd;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .edc-notes-workspace-note {
   margin: -5px 0 0;
   color: #9298a8;
-  font-size: 10px;
+  font-size: 12px;
   text-align: right;
 }
 

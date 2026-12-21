@@ -27,8 +27,8 @@
 
 .edca-t-header > div > span {
   color: #6a16aa;
-  font-size: 10px;
-  font-weight: 850;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.1px;
 }
 
@@ -50,7 +50,7 @@
 .edca-t-panel-heading p {
   margin: 0;
   color: #62526f;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edca-t-create {
@@ -67,7 +67,7 @@
   color: #291044;
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -86,7 +86,7 @@
   border-radius: 9px;
   background: #fff9e8;
   color: #6b4c00;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -153,7 +153,7 @@
 .edca-t-stats small {
   overflow: hidden;
   color: #ffffffec;
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -187,8 +187,8 @@
   background: #fff;
   color: #4b3b5b;
   font: inherit;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -229,7 +229,7 @@
   background: transparent;
   color: #352149;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-t-main-grid {
@@ -287,7 +287,7 @@
 .edca-t-panel-heading > span {
   flex: none;
   color: #756582;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-t-table-wrap {
@@ -311,12 +311,12 @@
 .edca-t-table td {
   padding: 9px 7px;
   border-bottom: 1px solid #f0ebf5;
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
 .edca-t-table th {
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .edca-t-table td {
@@ -350,8 +350,8 @@
   justify-content: center;
   padding: 4px 7px;
   border-radius: 12px;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edca-t-status.published {
@@ -432,12 +432,12 @@
 
 .edca-t-status-donut strong {
   color: #32164a;
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .edca-t-status-donut small {
   color: #756582;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .edca-t-status-content ul {
@@ -454,7 +454,7 @@
   align-items: center;
   gap: 6px;
   color: #59466a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-t-status-content li i {
@@ -473,7 +473,7 @@
 
 .edca-t-status-content li strong {
   color: #32164a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-t-grade-bars {
@@ -492,7 +492,7 @@
 .edca-t-grade-bars span,
 .edca-t-grade-bars strong {
   color: #5a4769;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edca-t-grade-bars strong {
@@ -516,7 +516,7 @@
 .edca-t-empty {
   margin: 14px 0 4px;
   color: #81748e;
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -553,8 +553,8 @@
 
 .edca-t-month-label {
   fill: #5c4b6c;
-  font-size: 10px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edca-t-chart-empty {
@@ -562,7 +562,7 @@
   inset: 45% 0 auto;
   margin: 0;
   color: #81748e;
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -583,7 +583,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edca-t-course-grades {
@@ -612,20 +612,20 @@
 .edca-t-course-grades li strong {
   overflow: hidden;
   color: #39264c;
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .edca-t-course-grades li small {
   color: #756582;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .edca-t-course-grades li > b,
 .edca-t-course-grades li > span {
   color: #32164a;
-  font-size: 10px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -648,7 +648,7 @@
   display: block;
   margin-top: 9px;
   color: #6f5c7d;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -658,8 +658,8 @@
   background: transparent;
   color: #6513a2;
   font: inherit;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -692,8 +692,8 @@
   border-radius: 50%;
   background: #eee3fb;
   color: #582187;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edca-t-recent li > div {
@@ -705,7 +705,7 @@
 .edca-t-recent li strong {
   overflow: hidden;
   color: #372449;
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -713,14 +713,14 @@
 .edca-t-recent li small {
   overflow: hidden;
   color: #756582;
-  font-size: 8px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .edca-t-recent li > b {
   color: #665475;
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -740,8 +740,8 @@
   background: #f8f2fd;
   color: #532875;
   font: inherit;
-  font-size: 8px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -784,20 +784,20 @@
 
 .edca-t-submission-copy > strong {
   color: #352148;
-  font-size: 11px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
 .edca-t-submission-copy > small {
   color: #756582;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edca-t-submission-copy > p {
   max-width: 800px;
   margin: 2px 0;
   color: #544362;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -807,8 +807,8 @@
   width: fit-content;
   padding: 4px 7px;
   border-radius: 10px;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edca-t-grade-status.graded {
@@ -832,7 +832,7 @@
   background: #fff;
   color: #532875;
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -860,13 +860,13 @@
 .edca-t-editor > header h2 {
   margin: 0 0 4px;
   color: #32154d;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .edca-t-editor > header p {
   margin: 0;
   color: #62526f;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edca-t-editor > header button {
@@ -884,7 +884,7 @@
 
 .edca-t-editor .edca-label {
   color: #463454;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edca-t-editor .edca-label input,
@@ -898,7 +898,7 @@
 
 .edca-t-editor .edca-check {
   color: #463454;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edca-t-editor .edca-primary,
@@ -965,7 +965,7 @@
   }
 
   .edca-t-stats small {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .edca-t-stats strong {

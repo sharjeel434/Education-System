@@ -12,7 +12,7 @@
 .marketplace-eyebrow {
   color: var(--edc-dashboard-accent, #6d28d9);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 1.5px;
 }
 
@@ -73,11 +73,11 @@
 .marketplace-course-category {
   font-size: 12px;
   color: var(--edc-dashboard-accent, #6d28d9);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .marketplace-course-body h3 {
-  font-size: 19px;
+  font-size: 20px;
   margin: 10px 0;
   color: #17112c;
 }
@@ -104,7 +104,7 @@
   background: transparent;
   color: var(--edc-dashboard-accent, #6d28d9);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -137,7 +137,7 @@
 }
 
 .marketplace-course-bottom strong {
-  font-size: 19px;
+  font-size: 20px;
   color: #17112c;
 }
 
@@ -192,7 +192,7 @@
   gap: 5px;
   color: #a16207;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .marketplace-teacher-rating {
@@ -261,7 +261,7 @@
   display: -webkit-box;
   overflow: hidden;
   color: #211a35;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.35;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -309,7 +309,7 @@
 .edc-explore-course-teacher > span > small {
   overflow: hidden;
   color: #766b8c;
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
 }
 

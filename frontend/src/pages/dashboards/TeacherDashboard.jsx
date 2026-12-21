@@ -522,7 +522,7 @@ function TeacherProfileOverview({
               <section className="edc-pd-card" aria-label="Teacher identity verification" style={{ padding: 24, border: "1px solid #ddd6fe", borderRadius: 16, background: "#fcfaff" }}>
                 <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                   <h2 style={{ display: "flex", alignItems: "center", gap: 8, margin: 0 }}><ShieldCheck size={21} color="#7c3aed" />Identity Verification</h2>
-                  <span style={{ borderRadius: 999, padding: "6px 12px", fontSize: 12, fontWeight: 700, background: cnicStatus === "verified" ? "#dcfce7" : "#fef3c7", color: cnicStatus === "verified" ? "#166534" : "#92400e" }}>
+                  <span style={{ borderRadius: 999, padding: "6px 12px", fontSize: 12, fontWeight: 600, background: cnicStatus === "verified" ? "#dcfce7" : "#fef3c7", color: cnicStatus === "verified" ? "#166534" : "#92400e" }}>
                     {statusLoading ? "Checking status" : statusError ? "Status unavailable" : cnicStatus === "verified" ? "Verified" : "Verification Pending"}
                   </span>
                 </header>

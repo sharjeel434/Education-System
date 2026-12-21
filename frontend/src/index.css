@@ -3,18 +3,18 @@
    EDUCONNECT AI - COMPLETE WEBSITE DESIGN
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 :root {
-  font-family: 'Inter', sans-serif;
-  color: #19213b;
+  font-family: var(--edc-font-family, 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
+  color: var(--edc-text-primary, #43306B);
   background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --purple: #7048e8;
   --purple-dark: #5732c5;
   --purple-light: #f3efff;
-  --text: #19213b;
-  --muted: #778097;
+  --text: var(--edc-text-primary, #43306B);
+  --muted: var(--edc-text-muted, #8A85A3);
   --border: #ececf3;
   --white: #ffffff;
   --shadow: 0 12px 35px rgba(35, 25, 75, 0.08);
@@ -37,7 +37,11 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background: #fff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--edc-font-family);
+  font-size: var(--edc-font-size-body);
+  font-weight: var(--edc-font-weight-regular);
+  line-height: var(--edc-line-height-body);
+  color: var(--edc-text-primary);
 }
 
 button,
@@ -111,9 +115,9 @@ section[id] {
   border: none;
   background: transparent;
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
+  font-family: var(--edc-font-family);
+  font-size: 20px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -197,7 +201,7 @@ section[id] {
   padding: 11px 19px;
   border-radius: 9px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   transition: 0.2s ease;
 }
 
@@ -268,7 +272,7 @@ section[id] {
   margin: 0 0 10px 5px;
   color: var(--text);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .nav-dropdown-item {
@@ -302,7 +306,7 @@ section[id] {
 
 .nav-dropdown-item small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .nav-dropdown-item > svg {
@@ -348,7 +352,7 @@ section[id] {
 
 .dropdown-category-text small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .dropdown-category > svg {
@@ -421,17 +425,17 @@ section[id] {
   border: 1px solid #e5dcff;
   border-radius: 30px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .hero-content h1 {
   max-width: 600px;
   margin-bottom: 20px;
   color: #19213b;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: clamp(38px, 4.3vw, 58px);
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -2px;
 }
 
@@ -445,7 +449,7 @@ section[id] {
   max-width: 510px;
   margin-bottom: 29px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.8;
 }
 
@@ -490,7 +494,7 @@ section[id] {
   border: none;
   border-radius: 8px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   transition: 0.2s ease;
 }
 
@@ -567,13 +571,13 @@ section[id] {
 
 .floating-card strong {
   color: var(--text);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .floating-card small {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .learning-card {
@@ -663,15 +667,15 @@ section[id] {
 
 .stat-item strong {
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
-  font-size: 21px;
-  font-weight: 800;
+  font-family: var(--edc-font-family);
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .stat-item span {
   margin-top: 3px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* =========================================
@@ -695,17 +699,17 @@ section[id] {
   display: inline-block;
   margin-bottom: 12px;
   color: var(--purple);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.6px;
 }
 
 .section-heading h2,
 .why-content h2 {
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: clamp(27px, 3vw, 36px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -726,7 +730,7 @@ section[id] {
   background: transparent;
   border: none;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -788,7 +792,7 @@ section[id] {
 .category-card > small {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .category-arrow {
@@ -849,7 +853,7 @@ section[id] {
 
 .study-field-card > strong {
   color: #211a35;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .study-field-card > small {
@@ -935,7 +939,7 @@ section[id] {
   background: #19213b;
   color: #fff;
   content: attr(data-tooltip);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
@@ -1028,7 +1032,7 @@ section[id] {
   background: white;
   border: 1px solid #e9e6f2;
   border-radius: 30px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   transition: 0.2s ease;
 }
@@ -1086,8 +1090,8 @@ section[id] {
   color: var(--purple);
   background: white;
   border-radius: 20px;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .course-play {
@@ -1125,8 +1129,8 @@ section[id] {
 
 .course-category {
   color: var(--purple);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .course-rating {
@@ -1134,23 +1138,23 @@ section[id] {
   align-items: center;
   gap: 4px;
   color: #e8a52e;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .course-info h3 {
   min-height: 45px;
   margin-top: 13px;
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
-  font-size: 15px;
+  font-family: var(--edc-font-family);
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .course-instructor {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .course-details {
@@ -1167,7 +1171,7 @@ section[id] {
   align-items: center;
   gap: 5px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .course-details svg {
@@ -1196,7 +1200,7 @@ section[id] {
 
 .course-price del {
   color: #a2a6b3;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .course-bottom button {
@@ -1208,8 +1212,8 @@ section[id] {
   background: var(--purple);
   border: none;
   border-radius: 7px;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .course-bottom button:hover {
@@ -1255,7 +1259,7 @@ section[id] {
   border: none;
   border-radius: 9px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   transition: 0.2s ease;
 }
 
@@ -1304,13 +1308,13 @@ section[id] {
 
 .why-badge strong {
   color: var(--purple);
-  font-size: 26px;
+  font-size: 20px;
 }
 
 .why-badge span {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .why-content > p {
@@ -1349,7 +1353,7 @@ section[id] {
 
 .benefit-list small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* =========================================
@@ -1408,15 +1412,15 @@ section[id] {
 .instructor-role {
   margin-top: 6px;
   color: var(--purple);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .instructor-expertise {
   min-height: 32px;
   margin-top: 10px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1435,7 +1439,7 @@ section[id] {
   align-items: center;
   gap: 5px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .instructor-stats svg {
@@ -1450,8 +1454,8 @@ section[id] {
   color: var(--purple);
   background: transparent;
   border: none;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .learning-areas-section .section-heading {
@@ -1492,13 +1496,13 @@ section[id] {
 
 .learning-area-card h3 {
   margin: 0 5px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .learning-area-card .instructor-expertise {
   min-height: 34px;
   margin: 7px 5px 12px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .learning-area-tags {
@@ -1516,7 +1520,7 @@ section[id] {
   border: 1px solid #e4e1ec;
   border-radius: 4px;
   color: #77718a;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .learning-area-tags svg {
@@ -1525,7 +1529,7 @@ section[id] {
 
 .learning-area-card .learning-area-link {
   margin: 18px 5px 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .popular-skills {
@@ -1534,7 +1538,7 @@ section[id] {
   border: 1px solid var(--border);
   border-radius: 15px;
   background: #f9f8ff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--edc-font-family);
 }
 
 .popular-skills-heading {
@@ -1552,9 +1556,9 @@ section[id] {
 .popular-skills-heading h3 {
   margin: 0;
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: clamp(22px, 2.2vw, 28px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -1609,23 +1613,23 @@ section[id] {
 
 .popular-skill-feature-label {
   color: #817a94;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
 .popular-skill-feature > strong {
   margin-top: 6px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
+  font-family: var(--edc-font-family);
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.35;
 }
 
 .popular-skill-feature-description {
   margin-top: 6px;
   color: #77718a;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1636,8 +1640,8 @@ section[id] {
   margin-top: auto;
   padding-top: 16px;
   color: var(--purple);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .popular-skills-column h4 {
@@ -1645,7 +1649,7 @@ section[id] {
   padding-bottom: 5px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: 14px;
   font-weight: 600;
 }
@@ -1664,7 +1668,7 @@ section[id] {
   background: transparent;
   color: var(--purple);
   text-align: left;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -1713,7 +1717,7 @@ section[id] {
   background: #19213b;
   color: #fff;
   content: attr(data-tooltip);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
@@ -1786,7 +1790,7 @@ section[id] {
 
 .teach-content h2 {
   max-width: 590px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: clamp(28px, 3.5vw, 39px);
   line-height: 1.3;
 }
@@ -1815,7 +1819,7 @@ section[id] {
   align-items: center;
   gap: 7px;
   color: white;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .teach-points svg {
@@ -1833,7 +1837,7 @@ section[id] {
   border: none;
   border-radius: 9px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   transition: 0.2s ease;
 }
 
@@ -1925,7 +1929,7 @@ section[id] {
   background: #f0e9ff;
   color: #6d28d9;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .testimonial-person .testimonial-avatar-fallback[hidden] {
@@ -1945,7 +1949,7 @@ section[id] {
 
 .testimonial-person small {
   color: #817a94;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .testimonial-link {
@@ -2001,7 +2005,7 @@ section[id] {
   border: none;
   text-align: left;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .faq-item > button svg {
@@ -2047,7 +2051,7 @@ section[id] {
 .signup-cta h2 {
   position: relative;
   z-index: 1;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: clamp(28px, 4vw, 39px);
 }
 
@@ -2072,7 +2076,7 @@ section[id] {
   border: none;
   border-radius: 9px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   transition: 0.2s ease;
 }
 
@@ -2120,7 +2124,7 @@ section[id] {
   min-width: 0;
   margin: 0;
   color: #f4f2fb;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.6;
 }
@@ -2157,7 +2161,7 @@ section[id] {
 .footer-explore > h3 {
   margin: 0 0 28px;
   color: #fff;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 600;
 }
 
@@ -2187,7 +2191,7 @@ section[id] {
   color: #c1bfd0;
   text-align: left;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -2217,7 +2221,7 @@ section[id] {
   max-width: 280px;
   margin-top: 18px;
   color: #aaa9bd;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 2.6;
 }
 
@@ -2236,7 +2240,7 @@ section[id] {
   background: #292842;
   border-radius: 8px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   transition: 0.2s ease;
 }
 
@@ -2265,7 +2269,7 @@ section[id] {
   color: #aaa9bd;
   background: transparent;
   border: none;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
 }
 
@@ -2285,7 +2289,7 @@ section[id] {
   gap: 15px;
   border-top: 1px solid #333249;
   color: #aaa9bd;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .footer-bottom span:last-child {
@@ -2394,8 +2398,8 @@ section[id] {
 .form-modal h2 {
   margin-top: 10px;
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
-  font-size: 24px;
+  font-family: var(--edc-font-family);
+  font-size: 20px;
 }
 
 .form-modal > p {
@@ -2417,8 +2421,8 @@ section[id] {
 .form-modal form label {
   margin-top: 7px;
   color: var(--text);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .form-modal form input,
@@ -2462,8 +2466,8 @@ section[id] {
 .course-modal h2 {
   margin-top: 7px;
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
-  font-size: 22px;
+  font-family: var(--edc-font-family);
+  font-size: 20px;
   line-height: 1.4;
 }
 
@@ -2485,7 +2489,7 @@ section[id] {
   align-items: center;
   gap: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .modal-course-details svg {
@@ -2495,8 +2499,8 @@ section[id] {
 .modal-price {
   margin-top: 20px;
   color: var(--purple);
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .modal-price del {
@@ -2551,7 +2555,7 @@ section[id] {
   }
 
   .nav-option {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .hero-section {
@@ -2606,7 +2610,7 @@ section[id] {
   }
 
   .brand {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .brand-icon {
@@ -2701,7 +2705,7 @@ section[id] {
   }
 
   .hero-content h1 {
-    font-size: 39px;
+    font-size: 28px;
     letter-spacing: -1.3px;
   }
 
@@ -2737,11 +2741,11 @@ section[id] {
   }
 
   .stat-item strong {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .stat-item span {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .section {
@@ -2756,7 +2760,7 @@ section[id] {
 
   .section-heading h2,
   .why-content h2 {
-    font-size: 27px;
+    font-size: 20px;
   }
 
   .category-grid {
@@ -2783,7 +2787,7 @@ section[id] {
 
   .filter-btn {
     padding: 9px 12px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .why-section {
@@ -2823,7 +2827,7 @@ section[id] {
   }
 
   .teach-content h2 {
-    font-size: 29px;
+    font-size: 28px;
   }
 
   .teach-points {
@@ -2885,7 +2889,7 @@ section[id] {
 
 @media (max-width: 420px) {
   .hero-content h1 {
-    font-size: 33px;
+    font-size: 28px;
   }
 
   .hero-search {
@@ -2914,7 +2918,7 @@ section[id] {
   }
 
   .floating-card small {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .category-grid {
@@ -3001,8 +3005,8 @@ main {
 .global-course-history-note {
   margin-left: auto;
   color: var(--purple-dark);
-  font-size: 10px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .global-course-history-panel {
@@ -3014,18 +3018,8 @@ main {
 .global-dashboard-section-title {
   margin: 0;
   color: var(--text);
-  font-size: 26px;
-  font-weight: 850;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -.5px;
 }
-/* =========================================
-   GLOBAL FONT CHANGE — Distinctive Combo 3
-   Headings: Urbanist (bold, distinctive)
-   Body:     Inter (clean, neutral, readable)
-   ========================================= */
-* {
-  font-family: 'Fraunces', sans-serif !important;
-}
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Bebas Neue', sans-serif !important;
-}
+

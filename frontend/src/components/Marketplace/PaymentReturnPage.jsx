@@ -81,11 +81,11 @@ export default function PaymentReturnPage() {
   return (
     <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "linear-gradient(160deg,#f5f3ff 0%,#ede9fe 100%)", padding: 24, fontFamily: "inherit" }}>
       <section style={{ width: "min(560px, 100%)", background: "#fff", borderRadius: 20, border: "1px solid #e4ddf7", boxShadow: "0 18px 50px rgba(76, 29, 149, .14)", padding: "34px 32px", textAlign: "center" }}>
-        <p style={{ display: "inline-flex", alignItems: "center", gap: 6, margin: 0, fontSize: 11, fontWeight: 800, letterSpacing: ".08em", color: "#6d28d9", textTransform: "uppercase" }}><ShieldCheck size={14} /> Secure Payment</p>
+        <p style={{ display: "inline-flex", alignItems: "center", gap: 6, margin: 0, fontSize: 12, fontWeight: 600, letterSpacing: ".08em", color: "#6d28d9", textTransform: "uppercase" }}><ShieldCheck size={14} /> Secure Payment</p>
         {!validOrder ? (
           <>
             <XCircle size={56} color="#dc2626" style={{ margin: "18px auto 8px" }} />
-            <h1 style={{ margin: "0 0 6px", fontSize: 24, color: "#2d1b4e" }}>Invalid return link</h1>
+            <h1 style={{ margin: "0 0 6px", fontSize: 20, color: "#2d1b4e" }}>Invalid return link</h1>
             <p style={{ color: "#6b6280", margin: "0 0 20px" }}>This payment return link is missing a valid order reference.</p>
           </>
         ) : (
@@ -93,11 +93,11 @@ export default function PaymentReturnPage() {
             {showSpinner
               ? <LoaderCircle size={54} color="#7c3aed" style={{ margin: "18px auto 8px", animation: "spin 1.1s linear infinite" }} />
               : <Icon size={56} color={view.tone === "ok" ? "#059669" : view.tone === "warn" ? "#d97706" : "#dc2626"} style={{ margin: "18px auto 8px" }} />}
-            <h1 style={{ margin: "0 0 4px", fontSize: 24, color: "#2d1b4e" }}>{view.title}</h1>
+            <h1 style={{ margin: "0 0 4px", fontSize: 20, color: "#2d1b4e" }}>{view.title}</h1>
             <p style={{ color: "#6b6280", margin: "0 0 4px" }}>{view.text}</p>
-            <p style={{ fontSize: 13, color: "#8b83a1", margin: "10px 0 0", fontFamily: "monospace" }}>{headline}</p>
+            <p style={{ fontSize: 13, color: "#8b83a1", margin: "10px 0 0", fontFamily: 'var(--edc-font-family)' }}>{headline}</p>
             {state.data?.total !== undefined && (
-              <p style={{ fontSize: 15, color: "#3b1f6e", fontWeight: 800, margin: "10px 0 0" }}>{state.data.currency} {Number(state.data.total || 0).toLocaleString()} · {state.data.environment === "live" ? "Live" : "Sandbox"}</p>
+              <p style={{ fontSize: 14, color: "#3b1f6e", fontWeight: 600, margin: "10px 0 0" }}>{state.data.currency} {Number(state.data.total || 0).toLocaleString()} · {state.data.environment === "live" ? "Live" : "Sandbox"}</p>
             )}
             {state.error && <p style={{ color: "#b91c1c", fontSize: 12, margin: "12px 0 0" }}>{state.error}</p>}
             {showSpinner && state.polls >= MAX_POLLS && (
@@ -106,10 +106,10 @@ export default function PaymentReturnPage() {
           </>
         )}
         <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 22, flexWrap: "wrap" }}>
-          <button type="button" onClick={() => navigate("/student/dashboard")} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#7c3aed", color: "#fff", border: 0, borderRadius: 12, padding: "11px 20px", fontWeight: 800, fontSize: 14, cursor: "pointer" }}>
+          <button type="button" onClick={() => navigate("/student/dashboard")} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#7c3aed", color: "#fff", border: 0, borderRadius: 12, padding: "11px 20px", fontWeight: 600, fontSize: 14, cursor: "pointer" }}>
             <GraduationCap size={17} /> My Learning
           </button>
-          <button type="button" onClick={() => navigate("/student/dashboard", { state: { tab: "orders" } })} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#ede9fe", color: "#5b21b6", border: "1px solid #ddd0f7", borderRadius: 12, padding: "11px 20px", fontWeight: 800, fontSize: 14, cursor: "pointer" }}>
+          <button type="button" onClick={() => navigate("/student/dashboard", { state: { tab: "orders" } })} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#ede9fe", color: "#5b21b6", border: "1px solid #ddd0f7", borderRadius: 12, padding: "11px 20px", fontWeight: 600, fontSize: 14, cursor: "pointer" }}>
             <ReceiptText size={17} /> My Purchases
           </button>
         </div>

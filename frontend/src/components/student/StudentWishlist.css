@@ -17,8 +17,8 @@
 
 .edc-wishlist-eyebrow {
   color: #e4d8ff;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.5px;
 }
 
@@ -48,7 +48,7 @@
   color: #5630a8;
   background: #fff;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -113,13 +113,13 @@
 
 .edc-wishlist-stat small {
   color: #777b8e;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-wishlist-stat strong {
   color: #25283e;
-  font-size: 23px;
+  font-size: 20px;
   line-height: 1.1;
 }
 
@@ -143,13 +143,13 @@
 .edc-wishlist-heading h2 {
   margin: 0 0 4px;
   color: #25283e;
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .edc-wishlist-heading p {
   margin: 0;
   color: #85899a;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-wishlist-tabs {
@@ -170,8 +170,8 @@
   border-radius: 8px;
   color: #707487;
   background: transparent;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -189,7 +189,7 @@
   padding: 0 4px;
   border-radius: 10px;
   background: #efecf6;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-wishlist-toolbar {
@@ -239,8 +239,8 @@
 
 .edc-wishlist-filter span {
   color: #767a8b;
-  font-size: 10px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-wishlist-filter select {
@@ -251,7 +251,7 @@
   border-radius: 10px;
   color: #41445a;
   background: #fff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-wishlist-view-toggle {
@@ -337,8 +337,8 @@
   border-radius: 20px;
   color: #5836a5;
   background: rgba(255,255,255,.92);
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-wishlist-remove {
@@ -365,8 +365,8 @@
   max-width: 100%;
   overflow: hidden;
   color: #7050b6;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -388,7 +388,7 @@
   margin: 0;
   overflow: hidden;
   color: #838798;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -400,7 +400,7 @@
   min-height: 32px;
   margin: 6px 0;
   color: #777b8e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-wishlist-card-meta span {
@@ -434,8 +434,8 @@
   border-radius: 8px;
   color: #fff;
   background: #7046c8;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -462,14 +462,14 @@
 .edc-wishlist-empty h3 {
   margin: 12px 0 5px;
   color: #2a2d43;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .edc-wishlist-empty p {
   max-width: 420px;
   margin: 0 0 14px;
   color: #7d8193;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -477,7 +477,7 @@
   min-height: 36px;
   color: #fff;
   background: #7046c8;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-wishlist-pagination {
@@ -487,7 +487,7 @@
   gap: 10px;
   margin-top: 19px;
   color: #777b8e;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-wishlist-pagination button {
@@ -546,7 +546,7 @@
   .edc-wishlist-stats { gap: 9px; }
   .edc-wishlist-stat { gap: 9px; padding: 12px 10px; }
   .edc-wishlist-stat > span { width: 35px; height: 35px; }
-  .edc-wishlist-stat small { font-size: 9px; }
+  .edc-wishlist-stat small { font-size: 12px; }
   .edc-wishlist-stat strong { font-size: 20px; }
   .edc-wishlist-grid { grid-template-columns: 1fr; }
   .edc-wishlist-grid.list-view .edc-wishlist-card { grid-template-columns: 110px minmax(0, 1fr); }
@@ -592,8 +592,8 @@
 .edc-wishlist-simple-header h2 {
   margin: 0 0 5px;
   color: #211735;
-  font-size: 21px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -616,7 +616,7 @@
   background: #6926ba;
   color: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
 }
