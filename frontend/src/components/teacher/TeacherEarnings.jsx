@@ -226,7 +226,7 @@ export default function TeacherEarnings({ email, courses = [] }) {
     },
     students: {
       title: "Enrolled Students",
-      description: "MongoDB enrollments by course. Students enrolled in multiple courses appear once per course.",
+      description: "",
       emptyMessage: "No student enrollments are recorded yet.",
       items: studentEnrollments,
     },
@@ -260,7 +260,7 @@ export default function TeacherEarnings({ email, courses = [] }) {
   </p>
 )}
 
-<h2 style={{ marginBottom: "12px", fontSize: "18px" }}>
+<h2 style={{ marginBottom: "12px", fontSize: "20px" }}>
   Additional Earnings Statistics
 </h2>
 

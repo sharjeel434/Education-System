@@ -366,7 +366,7 @@ function AdminSecurity({ email, onLogout, view = "overview" }) {
             <ShieldCheck size={19} />
           </span>
           <p>Session Status</p>
-          <strong style={{ fontSize: "19px" }}>
+          <strong style={{ fontSize: "20px" }}>
             {hasActiveSession ? "Active Demo Session" : "Inactive"}
           </strong>
         </Link>
@@ -386,7 +386,7 @@ function AdminSecurity({ email, onLogout, view = "overview" }) {
             <KeyRound size={19} />
           </span>
           <p>Authentication Runtime</p>
-          <strong style={{ fontSize: "18px" }}>
+          <strong style={{ fontSize: "20px" }}>
             Client Storage (Demo)
           </strong>
         </Link>
@@ -999,7 +999,7 @@ function SecurityOverview({
     <section className="edc-admin-security-reference">
       <header className="edc-admin-security-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">SECURITY &amp; ACCESS MANAGEMENT</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><ShieldCheck aria-hidden="true" />Admin Security &amp; Access Control</h2>
           <p>Review saved Admin accounts, browser sign-in records, and the access controls supported by this app.</p>
         </div>
@@ -1014,7 +1014,7 @@ function SecurityOverview({
       </header>
 
       <p className="edc-admin-security-reference-note">
-        Account and sign-in totals come from this browser's saved records. This frontend does not provide 2FA, IP allowlisting, server-side enforcement, or multi-device session monitoring.
+
       </p>
       {feedback && <p className={`edc-admin-feedback edc-admin-feedback-${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>{feedback.message}</p>}
 

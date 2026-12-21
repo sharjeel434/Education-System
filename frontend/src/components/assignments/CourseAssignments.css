@@ -1,4 +1,4 @@
-.edca-root{display:grid;gap:18px;color:#27213a}.edca-hero{background:linear-gradient(110deg,#263465,#7550c6);color:#fff;border-radius:16px;padding:24px}.edca-hero h2{margin:8px 0}.edca-hero p{margin:0;opacity:.9}.edca-hero small{letter-spacing:.12em}.edca-panel{background:white;border:1px solid #e4dfed;border-radius:14px;padding:20px}.edca-panel h3{margin:0 0 14px}.edca-label{display:grid;gap:6px;font-weight:600;font-size:14px;margin:12px 0}.edca-label input,.edca-label textarea,.edca-label select{width:100%;max-width:100%;box-sizing:border-box;border:1px solid #d7d1e4;border-radius:9px;padding:10px;font:inherit;background:#fff;color:#27213a}.edca-check{display:flex;align-items:center;gap:8px;margin:14px 0}.edca-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.edca-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.edca-actions button,.edca-item button{border:1px solid #ddd4ef;background:#f5f1ff;color:#5632a3;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer}.edca-primary{background:#6740b7!important;border:0!important;color:#fff!important;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:700}.edca-primary:disabled,.edca-actions button:disabled{opacity:.45;cursor:not-allowed}.edca-item{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #eae6f0;padding:16px 0;overflow-wrap:anywhere}.edca-item>div:first-child{flex:1;min-width:200px}.edca-item p{color:#615c6c;margin:7px 0;white-space:pre-wrap}.edca-item small{color:#777}.edca-form{flex-basis:100%;border-top:1px solid #eee;padding-top:12px}.edca-message{color:#6540aa;font-weight:600}.edca-note{font-size:12px;color:#777;line-height:1.5}@media(max-width:640px){.edca-grid{grid-template-columns:1fr}.edca-hero{padding:18px}}
+.edca-root{display:grid;gap:18px;color:#27213a}.edca-hero{background:linear-gradient(110deg,#263465,#7550c6);color:#fff;border-radius:16px;padding:24px}.edca-hero h2{margin:8px 0}.edca-hero p{margin:0;opacity:.9}.edca-hero small{letter-spacing:.12em}.edca-panel{background:white;border:1px solid #e4dfed;border-radius:14px;padding:20px}.edca-panel h3{margin:0 0 14px}.edca-label{display:grid;gap:6px;font-weight:600;font-size:14px;margin:12px 0}.edca-label input,.edca-label textarea,.edca-label select{width:100%;max-width:100%;box-sizing:border-box;border:1px solid #d7d1e4;border-radius:9px;padding:10px;font:inherit;background:#fff;color:#27213a}.edca-check{display:flex;align-items:center;gap:8px;margin:14px 0}.edca-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.edca-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.edca-actions button,.edca-item button{border:1px solid #ddd4ef;background:#f5f1ff;color:#5632a3;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer}.edca-primary{background:#6740b7!important;border:0!important;color:#fff!important;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight: 600}.edca-primary:disabled,.edca-actions button:disabled{opacity:.45;cursor:not-allowed}.edca-item{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #eae6f0;padding:16px 0;overflow-wrap:anywhere}.edca-item>div:first-child{flex:1;min-width:200px}.edca-item p{color:#615c6c;margin:7px 0;white-space:pre-wrap}.edca-item small{color:#777}.edca-form{flex-basis:100%;border-top:1px solid #eee;padding-top:12px}.edca-message{color:#6540aa;font-weight:600}.edca-note{font-size:12px;color:#777;line-height:1.5}@media(max-width:640px){.edca-grid{grid-template-columns:1fr}.edca-hero{padding:18px}}
 
 /* ======================================
    EDUCONNECT AI — STUDENT ASSIGNMENTS
@@ -20,8 +20,8 @@
 }
 
 .edc-sa-eyebrow {
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1px;
   color: #7130b9;
 }
@@ -31,8 +31,8 @@
 }
 
 .edc-sa-modern-header h2 {
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   margin: 6px 0;
 }
 
@@ -51,7 +51,7 @@
 }
 
 .edc-sa-modern-section-head h3 {
-  font-size: 19px;
+  font-size: 20px;
   margin: 0 0 5px;
 }
 
@@ -65,7 +65,7 @@
   background: #eee4fa;
   color: #6926ba;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 9px 13px;
   border-radius: 9px;
 }
@@ -105,11 +105,11 @@
 .edc-sa-modern-course {
   color: #7130b9;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .edc-sa-modern-card h3 {
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.45;
   margin: 0;
   overflow-wrap: anywhere;
@@ -132,7 +132,7 @@
   background: #f4ecfd;
   color: #7026bf;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   text-transform: capitalize;
 }
 
@@ -169,14 +169,14 @@
 
 .edc-sa-modern-meta small,
 .edc-sa-modern-detail-meta small {
-  font-size: 11px;
+  font-size: 12px;
   color: #82788f;
 }
 
 .edc-sa-modern-meta strong,
 .edc-sa-modern-detail-meta strong {
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -200,7 +200,7 @@
   background: #6926ba;
   color: white;
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
   width: auto;
 }
@@ -228,7 +228,7 @@
   padding: 6px 0;
   margin: 0 0 18px;
   color: #6926ba;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
   font-size: 13px;
 }
@@ -246,7 +246,7 @@
 }
 
 .edc-sa-modern-detail-header h2 {
-  font-size: 23px;
+  font-size: 20px;
   margin: 9px 0;
   overflow-wrap: anywhere;
 }
@@ -290,13 +290,13 @@
   background: #f0e6fb;
   color: #6926ba;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   border-radius: 11px;
   flex-shrink: 0;
 }
 
 .edc-sa-modern-panel-title h3 {
-  font-size: 17px;
+  font-size: 16px;
   margin: 0 0 5px;
 }
 
@@ -336,7 +336,7 @@
   border-radius: 9px;
   color: #6926ba;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   width: auto;
 }
@@ -370,11 +370,11 @@
   display: grid;
   place-items: center;
   border-radius: 15px;
-  font-size: 30px;
+  font-size: 28px;
 }
 
 .edc-sa-modern-upload strong {
-  font-size: 15px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
@@ -389,7 +389,7 @@
   padding: 10px 19px;
   border-radius: 8px;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .edc-sa-modern-upload input[type="file"] {
@@ -417,7 +417,7 @@
   background: transparent;
   border: none;
   color: #a02c45;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   width: auto;
 }
@@ -552,14 +552,14 @@
 
 .edc-sa-modern .edc-sa-eyebrow {
   color: #8054ad;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.1px;
 }
 
 .edc-sa-modern .edc-sa-modern-header h2 {
-  font-size: 25px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -0.6px;
   line-height: 1.3;
   margin: 7px 0;
@@ -577,8 +577,8 @@
 }
 
 .edc-sa-modern .edc-sa-modern-section-head h3 {
-  font-size: 18px;
-  font-weight: 750;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .edc-sa-modern .edc-sa-modern-section-head > span {
@@ -620,13 +620,13 @@
 .edc-sa-modern .edc-sa-modern-course {
   color: #702bb6;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: .1px;
 }
 
 .edc-sa-modern .edc-sa-modern-card h3 {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -.3px;
   line-height: 1.4;
 }
@@ -641,8 +641,8 @@
 /* CLEAN STATUS LABELS */
 
 .edc-sa-modern .edc-sa-modern-status {
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   padding: 7px 11px;
   border-radius: 7px;
   white-space: nowrap;
@@ -673,7 +673,7 @@
 
 .edc-sa-modern .edc-sa-modern-meta small,
 .edc-sa-modern .edc-sa-modern-detail-meta small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: #898092;
 }
@@ -681,7 +681,7 @@
 .edc-sa-modern .edc-sa-modern-meta strong,
 .edc-sa-modern .edc-sa-modern-detail-meta strong {
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -695,7 +695,7 @@
   padding: 11px 19px;
   min-height: 42px;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: .1px;
   transition: background .2s ease;
 }
@@ -720,7 +720,7 @@
   margin-bottom: 16px;
   color: var(--sa-primary);
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 600;
   background: transparent;
 }
 
@@ -733,8 +733,8 @@
 }
 
 .edc-sa-modern .edc-sa-modern-detail-header h2 {
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -.5px;
 }
 
@@ -764,8 +764,8 @@
 }
 
 .edc-sa-modern .edc-sa-modern-panel-title h3 {
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .edc-sa-modern .edc-sa-modern-panel-icon {
@@ -797,7 +797,7 @@
   border: 1px solid #e6d9f4;
   border-radius: 8px;
   padding: 11px 16px;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .edc-sa-modern .edc-sa-modern-download:hover {
@@ -826,15 +826,15 @@
 .edc-sa-modern .edc-sa-modern-upload-icon {
   width: 56px;
   height: 56px;
-  font-size: 27px;
+  font-size: 20px;
   border-radius: 13px;
   background: #efe6f9;
   color: var(--sa-primary);
 }
 
 .edc-sa-modern .edc-sa-modern-upload strong {
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--sa-heading);
 }
 
@@ -844,7 +844,7 @@
   border: 1px solid #d8c6ec;
   border-radius: 8px;
   padding: 10px 20px;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .edc-sa-modern .edc-sa-modern-upload:hover
@@ -926,8 +926,8 @@
 }
 
 .edc-sa-modern .edc-sa-modern-header h2 {
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.4px;
   color: #201932;

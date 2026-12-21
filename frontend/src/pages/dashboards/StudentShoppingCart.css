@@ -5,8 +5,8 @@
 
 .edc-cart-eyebrow {
   color: #7956c4;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.35px;
 }
 
@@ -81,8 +81,8 @@
 .edc-cart-stat small {
   overflow: hidden;
   color: #777188;
-  font-size: 10px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -131,7 +131,7 @@
   gap: 9px;
   color: #2b1d50;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .edc-shopping-cart-page input[type="checkbox"] {
@@ -158,8 +158,8 @@
   border-radius: 8px;
   color: #6934c3;
   background: #f5f0ff;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -211,8 +211,8 @@
 
 .edc-cart-item-type {
   color: #7651bf;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: .45px;
   text-transform: uppercase;
 }
@@ -232,7 +232,7 @@
   margin: 0;
   overflow: hidden;
   color: #7a748b;
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -270,8 +270,8 @@
 
 .edc-cart-items-footer > span {
   color: #5e5870;
-  font-size: 10px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-cart-items-footer > button {
@@ -306,12 +306,12 @@
   gap: 10px;
   padding: 8px 0;
   color: #716b80;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-cart-summary-row strong {
   color: #38304e;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-cart-summary-total {
@@ -320,7 +320,7 @@
   border-top: 1px solid #e9e3f4;
   color: #2b1c50;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .edc-cart-summary-total strong {
@@ -334,7 +334,7 @@
   border-radius: 9px;
   color: #6c568b;
   background: #f6f1ff;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -351,8 +351,8 @@
   color: #fff;
   background: linear-gradient(105deg, #8b3cf0, #5b19bc);
   box-shadow: 0 5px 12px rgba(103, 45, 193, .19);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -385,7 +385,7 @@
 .edc-cart-empty h2 {
   margin: 11px 0 4px;
   color: #2b1c50;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .edc-cart-empty p,
@@ -393,7 +393,7 @@
   max-width: 420px;
   margin: 0 0 12px;
   color: #777188;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -407,8 +407,8 @@
   border-radius: 9px;
   color: #fff;
   background: #6b35c3;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -418,7 +418,7 @@
   border-radius: 12px;
   background: #fffaf0;
   color: #624d26;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-cart-unavailable > p {
@@ -455,7 +455,7 @@
 .edc-cart-browse > div:first-child p {
   margin: 0;
   color: #777188;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-cart-browse > button {
@@ -502,7 +502,7 @@
 .edc-cart-course-list article strong {
   overflow: hidden;
   color: #35294f;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -510,7 +510,7 @@
 .edc-cart-course-list article small {
   overflow: hidden;
   color: #827a91;
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -524,8 +524,8 @@
   border-radius: 8px;
   color: #6334b5;
   background: #f2ecff;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -558,15 +558,15 @@
 @media (max-width: 480px) {
   .edc-cart-stat { gap: 8px; padding: 10px; }
   .edc-cart-stat > span { width: 34px; height: 34px; }
-  .edc-cart-stat small { font-size: 9px; }
+  .edc-cart-stat small { font-size: 12px; }
   .edc-cart-items-panel,.edc-cart-summary,.edc-cart-browse { padding: 12px; }
   .edc-cart-items-heading > div { width: 100%; }
   .edc-cart-items-heading > div button { flex: 1; justify-content: center; }
   .edc-cart-item { grid-template-columns: 18px 56px minmax(0,1fr) 25px; gap: 7px; }
   .edc-cart-item-art { width: 56px; height: 54px; }
   .edc-cart-item-price { grid-column: 3; }
-  .edc-cart-item-details h2 { font-size: 11px; }
-  .edc-cart-item p { font-size: 9px; }
+  .edc-cart-item-details h2 { font-size: 12px; }
+  .edc-cart-item p { font-size: 12px; }
   .edc-cart-course-list article { grid-template-columns: 30px minmax(0,1fr) auto; gap: 7px; }
   .edc-cart-course-list article > span { width: 30px; height: 30px; }
   .edc-cart-course-list article > strong { grid-column: 2; }

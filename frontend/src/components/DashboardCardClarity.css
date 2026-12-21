@@ -70,7 +70,7 @@
 /* Keep every Admin summary card aligned with the platform's Inter typography. */
 #root .edc-admin-layout .edc-admin-metric-card > div > p {
   color: #635271;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: clamp(.7rem, .72vw, .78rem);
   font-weight: 600;
   line-height: 1.25;
@@ -80,9 +80,9 @@
 #root .edc-admin-layout .edc-admin-metric-card > div > strong {
   overflow: visible;
   color: #2c0750;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--edc-font-family);
   font-size: clamp(1rem, 1.08vw, 1.2rem) !important;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -.02em;
   overflow-wrap: anywhere;

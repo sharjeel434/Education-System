@@ -442,7 +442,7 @@ function AdminActivityLog() {
     <section className="edc-admin-activity edc-admin-audit-reference">
       <header className="edc-admin-audit-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">ADMIN ACTIVITY &amp; ACCESS HISTORY</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><Activity aria-hidden="true" />Audit Logs</h2>
           <p>Review actions saved in this browser. These records are not a tamper-proof or platform-wide audit trail.</p>
         </div>

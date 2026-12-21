@@ -531,7 +531,7 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
         <>
           <header className="edc-admin-support-reference-heading">
             <div>
-              <span className="edc-admin-page-eyebrow">CUSTOMER CARE &amp; RESOLUTION</span>
+              <span className="edc-admin-page-eyebrow"></span>
               <h2><LifeBuoy aria-hidden="true" />Support &amp; Appeals</h2>
               <p>Review saved support requests, appeals, and response activity from this browser.</p>
             </div>
@@ -545,7 +545,7 @@ function AdminSupportModeration({ email, moderationOnly = false, initialView = "
             </div>
           </header>
           <p className="edc-admin-support-reference-note">
-            Request counts use saved browser records. Satisfaction scores and SLA compliance are not collected because no rating or SLA target source is configured.
+          
           </p>
         </>
       ) : (

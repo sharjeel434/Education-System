@@ -255,7 +255,7 @@ function AdminUserManagement() {
   return (
     <section className="edc-admin-user-management">
       <div className="edc-admin-user-heading-actions">
-        <div><span className="edc-admin-page-eyebrow">ACCOUNT DIRECTORY</span><h2><UsersRound size={23} aria-hidden="true" />Users &amp; Permissions</h2><p>Manage registered accounts, saved roles, and available access controls.</p></div>
+        <div><span className="edc-admin-page-eyebrow"></span><h2><UsersRound size={23} aria-hidden="true" />Users &amp; Permissions</h2><p>Manage registered accounts, saved roles, and available access controls.</p></div>
         <div>
           <Link className="edc-admin-action-button" to="/admin/data-import"><FileUp size={15} />Import Users</Link>
           <button className="edc-admin-action-button" type="button" onClick={() => exportUsers(displayUsers)} disabled={!displayUsers.length}><Download size={15} />Export Users</button>

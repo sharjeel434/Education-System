@@ -655,7 +655,7 @@ function AdminKnowledgeGovernance() {
     <section className="edc-admin-knowledge">
       <header className="edc-admin-knowledge-page-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">KNOWLEDGE GOVERNANCE</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><BrainCircuit aria-hidden="true" />AI Knowledge Governance</h2>
           <p>Review saved knowledge proposals and their linked course content.</p>
         </div>

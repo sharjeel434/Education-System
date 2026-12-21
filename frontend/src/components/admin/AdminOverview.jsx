@@ -215,7 +215,7 @@ function AdminOverview({ email }) {
     <div className="edc-admin-overview">
       <section className="edc-admin-dashboard-heading">
         <div>
-          <span>PLATFORM ADMINISTRATION</span>
+          <span></span>
           <h2><Monitor size={22} aria-hidden="true" />Admin Dashboard</h2>
           <p>Welcome back, {adminName}. Counts reflect records saved in this browser.</p>
         </div>

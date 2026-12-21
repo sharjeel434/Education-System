@@ -57,5 +57,5 @@ export function VerifiedIdentityBadge({ role = "student" }) {
     window.addEventListener("edc-verification-updated", refresh);
     return () => { controller.abort(); window.removeEventListener("edc-verification-updated", refresh); };
   }, [role]);
-  return verified ? <span style={{ display: "inline-flex", alignItems: "center", fontSize: 12, fontWeight: 700, borderRadius: 999, padding: "4px 9px", marginLeft: 8, background: "#dcfce7", color: "#166534" }}>✓ Verified</span> : null;
+  return verified ? <span style={{ display: "inline-flex", alignItems: "center", fontSize: 12, fontWeight: 600, borderRadius: 999, padding: "4px 9px", marginLeft: 8, background: "#dcfce7", color: "#166534" }}>✓ Verified</span> : null;
 }

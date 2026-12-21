@@ -143,7 +143,7 @@ function AdminAIOperations() {
     <section className="edc-admin-ai-reference">
       <header className="edc-admin-ai-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">AI &amp; PLATFORM OPERATIONS</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><BrainCircuit aria-hidden="true" />AI Operations</h2>
           <p>Review saved AI knowledge proposals and the model operations this app currently tracks.</p>
         </div>

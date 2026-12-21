@@ -744,7 +744,7 @@ function AdminAnalytics() {
     <section className="edc-admin-analytics edc-admin-reports-reference">
       <header className="edc-admin-reports-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">PLATFORM INSIGHTS</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><BarChart3 aria-hidden="true" />Reports &amp; Analytics</h2>
           <p>Explore saved user, course, enrollment, and activity data from this browser.</p>
         </div>
@@ -753,8 +753,7 @@ function AdminAnalytics() {
           <button type="button" onClick={refreshReports}><RefreshCw size={15} />Refresh</button>
         </div>
       </header>
-      <p className="edc-admin-reports-note">These are browser-local records, not platform-wide metrics. No sample data, growth percentages, or settled revenue figures are added.</p>
-
+   
       <div className="edc-admin-reports-stats" aria-label="Platform summary from saved data">
         {stats.map(({ label, value, icon: Icon, color, tab }) => (
           <button

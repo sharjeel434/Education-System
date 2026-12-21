@@ -24,16 +24,16 @@
 .edc-quiz-dashboard-intro > div:first-child > span,
 .edc-quiz-section-heading > div > span {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.25px;
 }
 
 .edc-quiz-dashboard-intro h3 {
   margin: 5px 0 4px;
   color: #252a40;
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .edc-quiz-dashboard-intro p {
@@ -54,7 +54,7 @@
   display: grid;
   gap: 3px;
   color: #858b9e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-quiz-dashboard-metrics strong {
@@ -67,7 +67,7 @@
   margin: 0;
   color: #4b5269;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .edc-quiz-student .edc-quiz-label select {
@@ -107,7 +107,7 @@
 .edc-quiz-section-heading p {
   margin: 0;
   color: #858b9d;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-quiz-section-heading > strong {
@@ -154,14 +154,14 @@
 .edc-quiz-student .edc-quiz-listitem p {
   margin: 5px 0 0;
   color: #7c8498;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-quiz-student .edc-quiz-listitem small {
   display: inline-block;
   margin-top: 5px;
   color: #949aac;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-quiz-student .edc-quiz-listitem .edc-quiz-primary {
@@ -184,7 +184,7 @@
 .edc-quiz-student .edc-quiz-foot {
   margin: 0;
   color: #9096a7;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-quiz-student .edc-quiz-result {
@@ -203,7 +203,7 @@
   align-items: center;
   gap: 12px;
   color: #8a90a1;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-quiz-attempt-breadcrumb button {
@@ -212,7 +212,7 @@
   background: transparent;
   color: #6941bd;
   font: inherit;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -234,8 +234,8 @@
 
 .edc-quiz-attempt-title > span {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.3px;
 }
 
@@ -285,20 +285,20 @@
 
 .edc-quiz-question-card-top span {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.1px;
 }
 
 .edc-quiz-question-card-top small {
   color: #8b91a3;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-quiz-question-card h3 {
   margin: 15px 0 18px;
   color: #292d44;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
 }
 
@@ -330,8 +330,8 @@
   border-radius: 7px;
   background: #f3f4f8;
   color: #666e82;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-quiz-option input {
@@ -375,7 +375,7 @@
 
 .edc-quiz-question-controls > span {
   color: #888fa1;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-quiz-question-controls button,
@@ -388,8 +388,8 @@
   background: #fff;
   color: #626a80;
   font: inherit;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -435,14 +435,14 @@
   border-radius: 50%;
   background: #fcfbff;
   color: #6540b1;
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .edc-quiz-timer-card > strong {
   color: #555d72;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edc-quiz-question-nav > div:first-child {
@@ -460,7 +460,7 @@
 
 .edc-quiz-question-nav > div:first-child span {
   color: #7d8497;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-quiz-question-nav-list {
@@ -493,12 +493,12 @@
   border-radius: 6px;
   background: #eceef4;
   color: #6a7286;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .edc-quiz-question-nav-list button small {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .edc-quiz-question-nav-list button i {
@@ -521,7 +521,7 @@
 
 .edc-quiz-question-nav-list button.answered i {
   color: #31845d;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .edc-quiz-submit-sidebar,
@@ -569,8 +569,8 @@
 
 .edc-quiz-result-screen > span {
   color: #7955c4;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.2px;
 }
 
@@ -603,7 +603,7 @@
   color: #fff;
   font: inherit;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
 }
 

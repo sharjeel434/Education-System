@@ -339,7 +339,7 @@ function AdminModerationGovernance({ email }) {
   return <section className="edc-moderation edc-moderation-reference">
     <header className="edc-moderation-page-heading">
       <div>
-        <span className="edc-admin-page-eyebrow">TRUST &amp; SAFETY</span>
+        <span className="edc-admin-page-eyebrow"></span>
         <h2><ShieldCheck aria-hidden="true" />Moderation &amp; Governance</h2>
         <p>Review reports and apply saved moderation policies using real platform records.</p>
       </div>

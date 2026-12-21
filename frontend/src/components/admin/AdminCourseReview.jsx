@@ -708,7 +708,7 @@ function AdminCourseReview() {
     <section className="edc-admin-course-review">
       <header className="edc-admin-course-heading">
         <div>
-          <span className="edc-admin-page-eyebrow">COURSE GOVERNANCE</span>
+          <span className="edc-admin-page-eyebrow"></span>
           <h2><BookOpen aria-hidden="true" />Course Review &amp; Approval</h2>
           <p>Review saved teacher courses before approving them for students.</p>
         </div>

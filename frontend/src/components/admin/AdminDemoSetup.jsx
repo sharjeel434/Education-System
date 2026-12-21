@@ -35,7 +35,7 @@ export default function DemoAdminSetup() {
         maxWidth: 420,
         margin: "80px auto",
         padding: 24,
-        fontFamily: "Arial, sans-serif",
+        fontFamily: 'var(--edc-font-family)',
       }}
     >
       <h1>Demo Admin Setup</h1>

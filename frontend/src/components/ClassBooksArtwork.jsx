@@ -68,10 +68,10 @@ export default function ClassBooksArtwork({ classNumber, className = "" }) {
         <rect x="960" y="308" width="430" height="126" rx="14" fill={front} />
         <path d="M982 308v126" stroke="#fff" strokeOpacity=".4" strokeWidth="9" />
         <path d="M1020 343h310" stroke="#fff" strokeOpacity=".28" strokeWidth="2" />
-        <text x="1020" y="379" fill="#fff" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="700" letterSpacing="3">
+        <text x="1020" y="379" fill="#fff" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="600" letterSpacing="3">
           STUDY BOOK
         </text>
-        <text x="1020" y="411" fill="#fff" fontFamily="Arial, sans-serif" fontSize="24" fontWeight="700">
+        <text x="1020" y="411" fill="#fff" fontFamily="Inter, sans-serif" fontSize="24" fontWeight="600">
           CLASS {classNumber}
         </text>
         <path d="M1000 310h340l-130 120h-210Z" fill="url(#book-shine)" />
