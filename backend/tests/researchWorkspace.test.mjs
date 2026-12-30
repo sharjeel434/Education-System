@@ -15,6 +15,7 @@ test("Phase 7 Research Workspace through real HTTP and MongoDB", { timeout: 1200
   const database = `educonnect_research_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@research.test";
   process.env.JWT_SECRET = "research-integration-test-secret-32chars";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
   await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: database, serverSelectionTimeoutMS: 5000 });

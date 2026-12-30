@@ -68,8 +68,10 @@ test("Backend auth and Student/Teacher verification work without an encryption k
     "JWT_EXPIRES_IN",
     "CLIENT_ORIGIN",
     "CNIC_ENCRYPTION_KEY",
+    "ADMIN_EMAIL",
   ].map((key) => [key, process.env[key]]));
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin.verification@example.test";
   process.env.JWT_SECRET = "verification-integration-test-secret-32-characters";
   process.env.JWT_EXPIRES_IN = "12h";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
@@ -156,12 +158,21 @@ test("Backend auth and Student/Teacher verification work without an encryption k
     accounts[role] = await Model.findOne({ email });
     assert.ok(accounts[role]);
   }
-  accounts.admin = await Admin.create({
-    fullName: "Verification Admin",
-    email: "admin.verification@example.test",
-    password,
-    role: "admin",
-  });
+  accounts.admin = await Admin.findOne({ email: process.env.ADMIN_EMAIL })
+    .select("+password +sessionVersion");
+  if (!accounts.admin) {
+    accounts.admin = new Admin({
+      fullName: "Verification Admin",
+      email: process.env.ADMIN_EMAIL,
+      role: "admin",
+    });
+  }
+  accounts.admin.fullName = "Verification Admin";
+  accounts.admin.password = password;
+  accounts.admin.role = "admin";
+  accounts.admin.isActive = true;
+  accounts.admin.isVerified = true;
+  await accounts.admin.save();
 
   for (const role of Object.keys(accounts)) {
     const login = await request("/auth/login", {
@@ -228,8 +239,10 @@ test("Backend auth and Student/Teacher verification work without an encryption k
         const stored = await readFile(fileURLToPath(new URL(`../${relativePath}`, import.meta.url)));
         assert.deepEqual(stored, png);
         const absoluteFile = fileURLToPath(new URL(`../${relativePath}`, import.meta.url));
-        assert.equal((await stat(absoluteFile)).mode & 0o777, 0o600);
-        assert.equal((await stat(fileURLToPath(new URL(`../uploads/cnic/`, import.meta.url)))).mode & 0o777, 0o700);
+        if (process.platform !== "win32") {
+          assert.equal((await stat(absoluteFile)).mode & 0o777, 0o600);
+          assert.equal((await stat(fileURLToPath(new URL(`../uploads/cnic/`, import.meta.url)))).mode & 0o777, 0o700);
+        }
         assert.deepEqual(await readPrivateCnic(relativePath), png);
         assert.equal(record.documents[side].mimeType, "image/png");
         assert.equal((await request(`/${relativePath}`)).code, 404, "uploaded documents must not have a public HTTP path");

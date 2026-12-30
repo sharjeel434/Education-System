@@ -604,15 +604,8 @@ function AdminAnalytics() {
   function renderOverview() {
     return (
       <div className="edc-admin-report-overview">
-        <main className="edc-admin-report-main">
+        <div className="edc-admin-report-column">
           <EnrollmentTrendPanel records={enrollmentRecords} unavailable={hasEnrollmentError} />
-          <TopCoursesPanel courses={courseAnalytics} unavailable={hasEnrollmentError} reviewUnavailable={hasRatingError} />
-          <section className="edc-admin-report-card edc-admin-report-recent">
-            <header><h3><FileText size={16} aria-hidden="true" />Recent Reports</h3><span>Not stored</span></header>
-            <div className="edc-admin-report-empty"><Clock3 size={21} aria-hidden="true" /><strong>Report generation history is not available.</strong><p>This app does not save generated or scheduled report records.</p></div>
-          </section>
-        </main>
-        <aside className="edc-admin-report-sidebar">
           <DonutPanel
             title="User Distribution"
             description="Unique registered accounts by saved role."
@@ -621,8 +614,6 @@ function AdminAnalytics() {
             colors={platformColors}
             unavailable={Boolean(userError)}
           />
-          <MongoDBOverviewPanel overview={apiOverview} error={apiError} />
-          <AdminLearningPanel analytics={apiLearning} />
           <section className="edc-admin-report-card">
             <header><h3><DollarSign size={16} aria-hidden="true" />Revenue Overview</h3></header>
             <div className="edc-admin-report-revenue"><strong>Unavailable</strong><span>Settled revenue is not available in this app.</span></div>
@@ -640,6 +631,10 @@ function AdminAnalytics() {
             total={totalEnrollments}
             unavailable={hasEnrollmentError}
           />
+          <section className="edc-admin-report-card edc-admin-report-recent">
+            <header><h3><FileText size={16} aria-hidden="true" />Recent Reports</h3><span>Not stored</span></header>
+            <div className="edc-admin-report-empty"><Clock3 size={21} aria-hidden="true" /><strong>Report generation history is not available.</strong><p>This app does not save generated or scheduled report records.</p></div>
+          </section>
           <section className="edc-admin-report-card">
             <header><h3><Activity size={16} aria-hidden="true" />Key Insights</h3></header>
             <ul className="edc-admin-report-insights">
@@ -650,6 +645,11 @@ function AdminAnalytics() {
               <li><span><DollarSign size={14} /></span>Revenue, payout, refund, and settlement tracking is not enabled.</li>
             </ul>
           </section>
+        </div>
+        <div className="edc-admin-report-column">
+          <TopCoursesPanel courses={courseAnalytics} unavailable={hasEnrollmentError} reviewUnavailable={hasRatingError} />
+          <MongoDBOverviewPanel overview={apiOverview} error={apiError} />
+          <AdminLearningPanel analytics={apiLearning} />
           <section className="edc-admin-report-card">
             <header><h3><Activity size={16} aria-hidden="true" />Quick Actions</h3></header>
             <div className="edc-admin-report-quick-actions">
@@ -659,7 +659,7 @@ function AdminAnalytics() {
               <button type="button" onClick={() => quickAction("financial")}><DollarSign size={14} />Financial Reports</button>
             </div>
           </section>
-        </aside>
+        </div>
       </div>
     );
   }

@@ -25,7 +25,6 @@ import AdminLayout from "../components/admin/AdminLayout";
 import "./AuthPages.css";
 import { apiFetch } from "../utils/api";
 import { clearContentSession, refreshContent } from "../utils/contentApi";
-import { clearDevelopmentAdminSession, isDevelopmentAdminSession } from "../utils/devAdminSession";
 
 const DASHBOARDS = {
   Student: "/student/dashboard",
@@ -36,32 +35,18 @@ const DASHBOARDS = {
 function DashboardPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const legacyRole = window.sessionStorage.getItem("educonnect.demoRole");
-  const legacyEmail = window.sessionStorage.getItem("educonnect.demoEmail");
-  const isDevAdminSession = isDevelopmentAdminSession({
-    isDevelopment: import.meta.env.DEV,
-    adminEmail: import.meta.env.VITE_ADMIN_EMAIL,
-    adminPassword: import.meta.env.VITE_ADMIN_PASSWORD,
-    role: legacyRole,
-    email: legacyEmail,
-    marker: window.sessionStorage.getItem("educonnect.devAdminSession"),
-  });
-  const [account, setAccount] = useState(() => isDevAdminSession
-    ? { email: legacyEmail, role: "admin", fullName: "Admin" }
-    : null);
-  const [authState, setAuthState] = useState(isDevAdminSession ? "valid" : "loading");
+  const [account, setAccount] = useState(null);
+  const [authState, setAuthState] = useState("loading");
   const [retryCount, setRetryCount] = useState(0);
   const refreshAccount = useCallback(() => setRetryCount((value) => value + 1), []);
-  const role = isDevAdminSession
-    ? "Admin"
-    : account?.role === "teacher"
-      ? "Teacher"
-      : account?.role === "admin"
-        ? "Admin"
-        : account?.role === "student"
-          ? "Student"
-          : null;
-  const email = isDevAdminSession ? legacyEmail : account?.email || null;
+  const role = account?.role === "teacher"
+    ? "Teacher"
+    : account?.role === "admin"
+      ? "Admin"
+      : account?.role === "student"
+        ? "Student"
+        : null;
+  const email = account?.email || null;
 
   useEffect(() => {
     window.addEventListener("focus", refreshAccount);
@@ -98,9 +83,6 @@ function DashboardPage() {
   }, [email, isBlockedAdminRoute, location.pathname, role]);
 
   useEffect(() => {
-    if (isDevAdminSession) {
-      return;
-    }
     const controller = new AbortController();
     (async () => {
       try {
@@ -127,17 +109,15 @@ function DashboardPage() {
       }
     })();
     return () => controller.abort();
-  }, [isDevAdminSession, legacyEmail, retryCount]);
+  }, [retryCount]);
 
   async function signOut() {
-    if (!isDevAdminSession) {
-      try {
-        const response = await apiFetch("/auth/logout", { method: "POST" });
-        if (!response.ok && response.status !== 401) throw new Error("Could not log out. Please try again.");
-      } catch (error) {
-        window.alert(error instanceof Error ? error.message : "Could not log out. Please try again.");
-        return;
-      }
+    try {
+      const response = await apiFetch("/auth/logout", { method: "POST" });
+      if (!response.ok && response.status !== 401) throw new Error("Could not log out. Please try again.");
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Could not log out. Please try again.");
+      return;
     }
     try {
       clearContentSession();
@@ -148,7 +128,7 @@ function DashboardPage() {
     window.sessionStorage.removeItem("educonnect.demoEmail");
     window.sessionStorage.removeItem("educonnect.demoRole");
     window.sessionStorage.removeItem("educonnect.authToken");
-    clearDevelopmentAdminSession();
+    window.sessionStorage.removeItem("educonnect.devAdminSession");
     navigate("/login", { replace: true });
   }
 

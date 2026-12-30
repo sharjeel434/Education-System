@@ -15,12 +15,6 @@ import {
 } from "lucide-react";
 import { appendAdminActivityRecord } from "../components/admin/adminData";
 import { apiFetch } from "../utils/api";
-import {
-  clearDevelopmentAdminSession,
-  DEV_ADMIN_SESSION_KEY,
-  getConfiguredDevelopmentAdminEmail,
-  matchesDevelopmentAdminCredentials,
-} from "../utils/devAdminSession";
 import "./AuthPages.css";
 
 async function loginAccount(email, password) {
@@ -32,10 +26,7 @@ async function loginAccount(email, password) {
       body: JSON.stringify({ email, password }),
     });
   } catch {
-    throw Object.assign(
-      new Error("Cannot connect to backend. Please check that it is running."),
-      { backendUnavailable: true },
-    );
+    throw new Error("Cannot connect to backend. Please check that it is running.");
   }
 
   const data = await response.json().catch(() => ({}));
@@ -168,13 +159,6 @@ function LoginPage() {
       return;
     }
 
-    const adminConfig = {
-      isDevelopment: import.meta.env.DEV,
-      adminEmail: import.meta.env.VITE_ADMIN_EMAIL,
-      adminPassword: import.meta.env.VITE_ADMIN_PASSWORD,
-    };
-    const configuredAdminEmail = getConfiguredDevelopmentAdminEmail(adminConfig);
-    const isConfiguredAdminEmail = normalizedEmail === configuredAdminEmail && Boolean(configuredAdminEmail);
     let authenticatedUser;
     let firstProfileVisit = false;
     let isDevelopmentAdminLogin = false;
@@ -244,9 +228,7 @@ firstProfileVisit = result.firstProfileVisit === true;
       recordAdminLoginAttempt(
         authenticatedUser.email,
         true,
-        isDevelopmentAdminLogin
-          ? "Admin signed in using configured development credentials. Credentials were not recorded."
-          : "Admin signed in through the backend API. Credentials were not recorded."
+        "Admin signed in through the backend API. Credentials were not recorded."
       );
     }
 
@@ -264,11 +246,7 @@ firstProfileVisit = result.firstProfileVisit === true;
     // Compatibility with the existing dashboard UI while it is migrated.
     window.sessionStorage.setItem("educonnect.demoEmail", authenticatedUser.email);
     window.sessionStorage.removeItem("educonnect.authToken");
-    if (isDevelopmentAdminLogin) {
-      window.sessionStorage.setItem(DEV_ADMIN_SESSION_KEY, "true");
-    } else {
-      clearDevelopmentAdminSession();
-    }
+    window.sessionStorage.removeItem("educonnect.devAdminSession");
 
     window.sessionStorage.setItem(
       "educonnect.demoRole",

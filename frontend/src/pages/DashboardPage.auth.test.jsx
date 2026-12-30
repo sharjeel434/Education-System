@@ -10,10 +10,6 @@ vi.mock("../utils/contentApi", () => ({
   clearContentSession: vi.fn(),
   refreshContent: vi.fn(() => Promise.resolve()),
 }));
-vi.mock("../utils/devAdminSession", () => ({
-  clearDevelopmentAdminSession: vi.fn(),
-  isDevelopmentAdminSession: vi.fn(() => false),
-}));
 vi.mock("../components/admin/adminData", () => ({
   appendAdminActivityRecord: vi.fn(),
 }));

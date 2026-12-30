@@ -19,6 +19,7 @@ test("Phase 7 role-scoped learning analytics through real HTTP and MongoDB", { t
   const database = `educonnect_analytics_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@analytics.test";
   process.env.JWT_SECRET = "analytics-integration-test-secret-32chars";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
   await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: database, serverSelectionTimeoutMS: 5000 });

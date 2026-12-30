@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Code2, FlaskConical, Globe, GraduationCap, HeartPulse, Layers, Leaf, LifeBuoy, Mail, Menu, Monitor, Palette, Play, Quote, Route, Search, ShoppingCart, Sparkles, Star, Target, UserRound, X, Zap } from "lucide-react";
 import { loadBookFile } from "../../utils/books";
 import { apiFetch } from "../../utils/api";
-import { isDevelopmentAdminSession } from "../../utils/devAdminSession";
 import { featuredLandingCourses, landingCatalogUrl, landingCourseUrl, readLandingCatalog, searchLandingCatalog } from "./landingData";
 import { STUDY_PARTNERS } from "./studyPartnerData";
 import StudyPartners from "./StudyPartners";
@@ -22,22 +21,6 @@ const TOPICS = [
 ];
 const categoryIcon = name => /design/i.test(name) ? Palette : /business|finance/i.test(name) ? BriefcaseBusiness : /health|medical/i.test(name) ? HeartPulse : /science|research/i.test(name) ? FlaskConical : /education|humanit|class/i.test(name) ? BookOpen : /personal|social/i.test(name) ? Leaf : Code2;
 const dashboardFor = role => role === "Teacher" ? "/teacher/dashboard" : role === "Admin" ? "/admin/dashboard" : "/student/dashboard";
-const developmentAdminSession = () => {
-  try {
-    const role = sessionStorage.getItem("educonnect.demoRole");
-    const email = sessionStorage.getItem("educonnect.demoEmail");
-    return isDevelopmentAdminSession({
-      isDevelopment: import.meta.env.DEV,
-      adminEmail: import.meta.env.VITE_ADMIN_EMAIL,
-      adminPassword: import.meta.env.VITE_ADMIN_PASSWORD,
-      role,
-      email,
-      marker: sessionStorage.getItem("educonnect.devAdminSession"),
-    }) ? { role: "Admin", email } : null;
-  } catch {
-    return null;
-  }
-};
 
 function Avatar({ name, source, className = "" }) {
   const [failed, setFailed] = useState(null);
@@ -115,9 +98,9 @@ export default function LandingPage({ page = "home", fields = [], faqs = [], onO
           const auth = await authResponse.json();
           const user = auth.user;
           const role = user?.role === "teacher" ? "Teacher" : user?.role === "admin" ? "Admin" : user?.role === "student" ? "Student" : null;
-          if (!cancelled) setSession(auth.success && role && user.email ? { role, email: user.email } : developmentAdminSession());
+          if (!cancelled) setSession(auth.success && role && user.email ? { role, email: user.email } : null);
         } else if (!cancelled) {
-          setSession(developmentAdminSession());
+          setSession(null);
         }
         const directory = await directoryResponse.json();
         if (!directoryResponse.ok || !directory.success || !Array.isArray(directory.teachers)) {
@@ -129,7 +112,6 @@ export default function LandingPage({ page = "home", fields = [], faqs = [], onO
         }
       } catch (error) {
         if (!cancelled) {
-          setSession(developmentAdminSession());
           setTeacherDirectoryError(error instanceof Error ? error.message : "Teacher directory could not be loaded.");
         }
       }

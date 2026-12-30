@@ -15,8 +15,10 @@ test("Student and Teacher CNIC verification through isolated encrypted fixtures"
     JWT_SECRET: process.env.JWT_SECRET,
     CLIENT_ORIGIN: process.env.CLIENT_ORIGIN,
     CNIC_ENCRYPTION_KEY: process.env.CNIC_ENCRYPTION_KEY,
+    ADMIN_EMAIL: process.env.ADMIN_EMAIL,
   };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "fixture.admin@example.test";
   process.env.JWT_SECRET = "identity-verification-test-secret-32-characters";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
   process.env.CNIC_ENCRYPTION_KEY = "11".repeat(32);

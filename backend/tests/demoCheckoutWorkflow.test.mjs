@@ -24,6 +24,7 @@ test("Demo checkout workflow: success, idempotency, security and audit", { timeo
   const database = `educonnect_demo_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@demo.test";
   process.env.PAYMENT_DEMO_CHECKOUT = "true";
   process.env.PAYMENT_PROVIDER = "test-provider";
   process.env.PAYMENT_WEBHOOK_SECRET = "demo-test-webhook-secret-32-characters!!";

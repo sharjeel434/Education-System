@@ -13,6 +13,7 @@ test("Support ticket workflow: Student & Teacher submissions, replies and owners
   const database = `educonnect_support_wf_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@support-workflow.test";
   process.env.JWT_SECRET = "support-workflow-integration-test-secret-32";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
   await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: database, serverSelectionTimeoutMS: 5000 });
