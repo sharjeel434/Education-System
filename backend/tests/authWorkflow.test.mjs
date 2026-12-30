@@ -122,6 +122,8 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
 
     const me = await request("/me", { cookie: studentCookie });
     assert.equal(me.data.user.fullName, "Mongo Student");
+    assert.equal(me.data.user.email, studentInput.email.toLowerCase());
+    assert.equal(Object.hasOwn(me.data.user, "qualification"), false);
     assert.equal(me.data.user.program, "Computer Science");
     assert.equal(await Student.findOne({ email: studentInput.email }).then((user) => user.phone), "555-0101");
   });
@@ -153,6 +155,7 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
 
     const me = await request("/me", { cookie: teacherCookie });
     assert.equal(me.data.user.email, teacherInput.email.toLowerCase());
+    assert.equal(Object.hasOwn(me.data.user, "phone"), false);
     assert.equal(me.data.user.availability, "Available");
     assert.equal(await Teacher.findOne({ email: teacherInput.email }).then((user) => user.qualification), "MSc Mathematics");
 
@@ -165,6 +168,11 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
       method: "PATCH",
       cookie: teacherCookie,
       body: { city: "Must not update teacher" },
+    })).code, 400);
+    assert.equal((await request("/me/profile", {
+      method: "PATCH",
+      cookie: teacherCookie,
+      body: { headline: "" },
     })).code, 400);
   });
 

@@ -6,6 +6,7 @@ import PaymentProviderPicker from "../../components/Marketplace/PaymentProviderP
 import { getCartState, getStudentOrders, addToCart, removeFromCart, clearCart, demoCheckout, ORDERS_EVENT } from "../../utils/studentCart";
 import { CART_CHANGED_EVENT } from "../../utils/marketplaceApi";
 import { apiFetch } from "../../utils/api";
+import { importProfileFields, profileFieldsMissingFromServer } from "../../utils/profileMigration";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -262,7 +263,7 @@ function ProgressBar({ value, label = "Progress" }) {
 
 function studentProfileFromAccount(user = {}) {
   return {
-    fullName: user.fullName || "",
+    fullName: user.fullName || user.name || "",
     phone: user.phone || "",
     city: user.city || "",
     about: user.about || "",
@@ -270,11 +271,24 @@ function studentProfileFromAccount(user = {}) {
     educationLevel: user.educationLevel || "",
     classNumber: user.classNumber || "",
     intermediateYear: user.intermediateYear || "",
-    stream: user.stream || "PreEngineering",
+    stream: user.stream || "",
     degreeLevel: user.degreeLevel || "",
     programChoice: user.programChoice || "",
     program: user.program || "",
   };
+}
+
+function studentEducationComplete(profile) {
+  if (!String(profile.educationLevel || "").trim()) return false;
+  if (profile.educationLevel === "school") return Boolean(String(profile.classNumber || "").trim());
+  if (profile.educationLevel === "intermediate") {
+    return Boolean(String(profile.intermediateYear || "").trim() && String(profile.stream || "").trim());
+  }
+  if (profile.educationLevel === "university") {
+    return Boolean(String(profile.degreeLevel || "").trim() && String(profile.program || "").trim());
+  }
+  if (profile.educationLevel === "online") return Boolean(String(profile.programChoice || "").trim());
+  return false;
 }
 
 export default function StudentDashboard({ email = "student", account, onAccountUpdate, onVerificationSubmitted }) {
@@ -387,13 +401,12 @@ export default function StudentDashboard({ email = "student", account, onAccount
     } catch { /* wait for metadata */ }
   }
 
-  const [profileCompleted, setProfileCompleted] = useState(
-    () => account?.profileCompleted === true
-  );
-  const [studentProfile, setStudentProfile] = useState(() => studentProfileFromAccount(account));
+  const profileCompleted = account?.profileCompleted === true;
+  const studentProfile = studentProfileFromAccount(account);
   const [profileDraft, setProfileDraft] = useState(() => studentProfileFromAccount(account));
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileNotice, setProfileNotice] = useState("");
+  const profileMigrationAttempted = useRef(false);
   const [resourceNotice, setResourceNotice] = useState("");
   const [serverRecommendations, setServerRecommendations] = useState(null);
   const [interestProfile, setInterestProfile] = useState({ interests: [], learningGoals: [] });
@@ -402,12 +415,35 @@ export default function StudentDashboard({ email = "student", account, onAccount
   const profileAvatar = studentProfile.avatar || account?.avatar || "";
 
   useEffect(() => {
-    if (editingProfile) return;
-    const savedProfile = studentProfileFromAccount(account);
-    setStudentProfile(savedProfile);
-    setProfileDraft(savedProfile);
-    setProfileCompleted(account?.profileCompleted === true);
-  }, [account, editingProfile]);
+    if (profileMigrationAttempted.current || !account?.email) return;
+    profileMigrationAttempted.current = true;
+    let cancelled = false;
+    const migrateLegacyProfile = async () => {
+      try {
+        const saved = window.localStorage.getItem(`${baseKey}.profile`);
+        if (!saved) return;
+        const legacy = JSON.parse(saved);
+        if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) return;
+        const candidate = studentProfileFromAccount(legacy);
+        const legacyFields = profileFieldsMissingFromServer(account, candidate);
+        const merged = { ...account, ...legacyFields };
+        if (studentEducationComplete(merged) && account.profileCompleted !== true) {
+          legacyFields.profileCompleted = true;
+        }
+        const updatedUser = await importProfileFields(account, legacyFields);
+        if (updatedUser && !cancelled) {
+          onAccountUpdate?.(updatedUser);
+          setProfileNotice("Your saved profile details were added to your MongoDB profile.");
+        }
+      } catch {
+        if (!cancelled) {
+          setProfileNotice("Your previous browser profile could not be imported. You can still update it here.");
+        }
+      }
+    };
+    migrateLegacyProfile();
+    return () => { cancelled = true; };
+  }, [account, baseKey, onAccountUpdate]);
 
   // Phase 7: load personalized recommendations, interest profile, and analytics from MongoDB.
   useEffect(() => {
@@ -495,10 +531,6 @@ export default function StudentDashboard({ email = "student", account, onAccount
       if (!response.ok || !result.success || !result.user) {
         throw new Error(result.message || "Profile could not be saved.");
       }
-      const savedProfile = studentProfileFromAccount(result.user);
-      setStudentProfile(savedProfile);
-      setProfileDraft(savedProfile);
-      setProfileCompleted(result.user.profileCompleted === true);
       onAccountUpdate?.(result.user);
       window.dispatchEvent(new Event("educonnect:student-header-changed"));
     } catch (error) {

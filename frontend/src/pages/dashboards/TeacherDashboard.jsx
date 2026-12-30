@@ -75,6 +75,7 @@ import { ORDERS_EVENT } from "../../utils/studentCart";
 import { ASSIGNMENT_EVENT } from "../../components/assignments/assignmentStorage";
 import { DISCUSSIONS_EVENT } from "../../utils/courseDiscussions";
 import { apiFetch } from "../../utils/api";
+import { importProfileFields } from "../../utils/profileMigration";
 import "../../components/teacher/TeacherColorTheme.css";
 import "../../components/DashboardCardClarity.css";
 
@@ -863,15 +864,39 @@ const [lessonForm, setLessonForm] = useState({
 
   const [profileSaved, setProfileSaved] = useState(false);
   const [showProfileEditor, setShowProfileEditor] = useState(false);
-  useEffect(() => {
-    if (showProfileEditor) return;
-    const savedProfile = teacherProfileFromApi(account || {});
-    setProfile(savedProfile);
-    setPersistedProfile(savedProfile);
-  }, [account, showProfileEditor]);
   const profileImageUploadRequest = useRef(0);
   const [profileImageProcessing, setProfileImageProcessing] = useState(false);
   const [profileImageError, setProfileImageError] = useState("");
+  const [profileMigrationNotice, setProfileMigrationNotice] = useState("");
+  const profileMigrationAttempted = useRef(false);
+  useEffect(() => {
+    if (profileMigrationAttempted.current || !account?.email) return;
+    profileMigrationAttempted.current = true;
+    let cancelled = false;
+    const migrateLegacyProfile = async () => {
+      try {
+        const key = `educonnect.teacher.${String(email).trim().toLowerCase()}.profile`;
+        const saved = window.localStorage.getItem(key);
+        if (!saved) return;
+        const legacy = JSON.parse(saved);
+        if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) return;
+        const updatedUser = await importProfileFields(account, teacherProfileToApi(legacy));
+        if (updatedUser && !cancelled) {
+          const updatedProfile = teacherProfileFromApi(updatedUser);
+          if (!showProfileEditor) setProfile(updatedProfile);
+          setPersistedProfile(updatedProfile);
+          onAccountUpdate?.(updatedUser);
+          setProfileMigrationNotice("Your saved profile details were added to your MongoDB profile.");
+        }
+      } catch {
+        if (!cancelled) {
+          setProfileMigrationNotice("Your previous browser profile could not be imported. You can still update it here.");
+        }
+      }
+    };
+    migrateLegacyProfile();
+    return () => { cancelled = true; };
+  }, [account, email, onAccountUpdate, showProfileEditor]);
 
 const [previewCourse, setPreviewCourse] = useState(null);
 
@@ -2531,6 +2556,7 @@ async function handleTeacherProfileImage(event) {
           {/* PROFILE */}
           {tab === "profile" && (
             <div className="edc-profile-page">
+              {profileMigrationNotice && <p role="status">{profileMigrationNotice}</p>}
               {!profile.profileUpdatedOnce && (
                 <div className="edc-profile-update-banner" role="status">
                   <div className="edc-profile-update-banner-icon" aria-hidden="true"><Info size={20} /></div>

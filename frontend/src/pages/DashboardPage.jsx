@@ -46,8 +46,10 @@ function DashboardPage() {
     email: legacyEmail,
     marker: window.sessionStorage.getItem("educonnect.devAdminSession"),
   });
-  const [account, setAccount] = useState(null);
-  const [authState, setAuthState] = useState("loading");
+  const [account, setAccount] = useState(() => isDevAdminSession
+    ? { email: legacyEmail, role: "admin", fullName: "Admin" }
+    : null);
+  const [authState, setAuthState] = useState(isDevAdminSession ? "valid" : "loading");
   const [retryCount, setRetryCount] = useState(0);
   const refreshAccount = useCallback(() => setRetryCount((value) => value + 1), []);
   const role = isDevAdminSession
@@ -97,8 +99,6 @@ function DashboardPage() {
 
   useEffect(() => {
     if (isDevAdminSession) {
-      setAccount({ email: legacyEmail, role: "admin", fullName: "Admin" });
-      setAuthState("valid");
       return;
     }
     const controller = new AbortController();
