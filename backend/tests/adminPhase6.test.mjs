@@ -20,6 +20,7 @@ test("Admin Phase 6: management, security and reporting over real HTTP and Mongo
   const database = `educonnect_admin_phase6_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@phase6.test";
   process.env.JWT_SECRET = "admin-phase6-test-integration-secret-32";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
   await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: database, serverSelectionTimeoutMS: 5000 });

@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 import { randomUUID } from "node:crypto";
 import Student from "../src/models/Student.js";
 import Teacher from "../src/models/Teacher.js";
-import Admin from "../src/models/Admin.js";
+import Admin, { ensureConfiguredAdminAccount } from "../src/models/Admin.js";
 
 test("Authentication signup and session security", { timeout: 60000 }, async (t) => {
   const database = `educonnect_auth_test_${randomUUID().replaceAll("-", "")}`;
@@ -14,11 +14,15 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
     JWT_SECRET: process.env.JWT_SECRET,
     JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN,
     CLIENT_ORIGIN: process.env.CLIENT_ORIGIN,
+    ADMIN_EMAIL: process.env.ADMIN_EMAIL,
+    ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
   };
   process.env.NODE_ENV = "test";
   process.env.JWT_SECRET = "authentication-integration-test-secret-32-characters";
   process.env.JWT_EXPIRES_IN = "12h";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
+  process.env.ADMIN_EMAIL = "admin.auth@example.test";
+  process.env.ADMIN_PASSWORD = "Secure-password-123";
 
   await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: database, serverSelectionTimeoutMS: 5000 });
   await Promise.all([Student, Teacher, Admin].map((Model) => Model.init()));
@@ -57,6 +61,8 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
   }
 
   const password = "Secure-password-123";
+  const adminInput = { fullName: "Auth Admin", email: process.env.ADMIN_EMAIL, password };
+  const otherAdminInput = { fullName: "Other Admin", email: "other.admin.auth@example.test", password };
   const studentInput = { fullName: "Auth Student", email: "Student.Auth@example.test", password, role: "student" };
   const teacherInput = { fullName: "Auth Teacher", email: "teacher.auth@example.test", password, role: "teacher" };
   let studentCookie;
@@ -70,8 +76,81 @@ test("Authentication signup and session security", { timeout: 60000 }, async (t)
       body: { ...teacherInput, email: "student.auth@example.test" },
     });
     assert.equal(duplicate.code, 409);
+    const adminSignup = await request("/register", {
+      method: "POST",
+      body: { ...adminInput, role: "admin" },
+    });
+    assert.equal(adminSignup.code, 400);
+    const reservedEmailSignup = await request("/register", {
+      method: "POST",
+      body: { ...adminInput, role: "student" },
+    });
+    assert.equal(reservedEmailSignup.code, 409);
     assert.equal(await Student.countDocuments({ email: "student.auth@example.test" }), 1);
     assert.equal(await Teacher.countDocuments({ email: "student.auth@example.test" }), 0);
+    assert.equal(await Admin.countDocuments({ email: adminInput.email }), 0);
+  });
+
+  await t.test("Only the configured Admin can sign in or use an existing session", async () => {
+    const legacyUser = await Student.create({
+      fullName: "Legacy Admin",
+      email: adminInput.email,
+      password: "Legacy-password-123",
+      role: "student",
+    });
+    await Admin.create({
+      ...adminInput,
+      password: "Previous-admin-password-123",
+      role: "student",
+      isActive: false,
+      isVerified: false,
+    });
+    await ensureConfiguredAdminAccount();
+    const configuredAdmin = await Admin.findOne({ email: adminInput.email })
+      .select("+password +sessionVersion");
+    assert.ok(configuredAdmin);
+    assert.equal(configuredAdmin.role, "admin");
+    assert.equal(configuredAdmin.isActive, true);
+    assert.equal(configuredAdmin.isVerified, true);
+    assert.equal(await configuredAdmin.comparePassword(password), true);
+    assert.equal((await Student.findById(legacyUser._id)).isActive, false);
+
+    const passwordHash = configuredAdmin.password;
+    const sessionVersion = configuredAdmin.sessionVersion;
+    await ensureConfiguredAdminAccount();
+    const provisionedAgain = await Admin.findOne({ email: adminInput.email })
+      .select("+password +sessionVersion");
+    assert.equal(provisionedAgain.password, passwordHash);
+    assert.equal(provisionedAgain.sessionVersion, sessionVersion);
+
+    await Admin.create({ ...otherAdminInput, role: "admin" });
+
+    const adminLogin = await request("/login", {
+      method: "POST",
+      body: { email: adminInput.email, password },
+    });
+    assert.equal(adminLogin.code, 200);
+    assert.equal(adminLogin.data.user.role, "admin");
+
+    const wrongPassword = await request("/login", {
+      method: "POST",
+      body: { email: adminInput.email, password: "Wrong-password-123" },
+    });
+    assert.equal(wrongPassword.code, 401);
+
+    const blockedLogin = await request("/login", {
+      method: "POST",
+      body: { email: otherAdminInput.email, password },
+    });
+    assert.equal(blockedLogin.code, 401);
+
+    const otherAdmin = await Admin.findOne({ email: otherAdminInput.email }).select("+sessionVersion");
+    const token = jwt.sign(
+      { userId: String(otherAdmin._id), role: "admin", sv: otherAdmin.sessionVersion },
+      process.env.JWT_SECRET,
+      { algorithm: "HS256", expiresIn: "12h" },
+    );
+    assert.equal((await request("/me", { cookie: `edc_session=${token}` })).code, 401);
   });
 
   await t.test("Login issues an HttpOnly fixed-lifetime session", async () => {

@@ -28,6 +28,7 @@ test("Previously uncovered API endpoints through real HTTP and isolated MongoDB"
   const previousEnv = { ...process.env };
   Object.assign(process.env, {
     NODE_ENV: "test",
+    ADMIN_EMAIL: "admin@remaining-api.test",
     JWT_SECRET: "remaining-api-integration-secret-32-characters",
     CLIENT_ORIGIN: "http://localhost:5173",
     CNIC_ENCRYPTION_KEY: "22".repeat(32),

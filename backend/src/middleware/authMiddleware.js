@@ -3,6 +3,7 @@ import Student from "../models/Student.js";
 import Teacher from "../models/Teacher.js";
 import Admin from "../models/Admin.js";
 import { sessionCookieName } from "../utils/sessionCookie.js";
+import { isConfiguredAdmin } from "../config/security.js";
 const accountModels = [Student, Teacher, Admin];
 
 export const protect = async (req, res, next) => {
@@ -15,6 +16,9 @@ export const protect = async (req, res, next) => {
     if (!accountModel) throw Error("Invalid session role");
     const user = await accountModel.findById(decoded.userId).select("+sessionVersion");
     if (!user || !user.isActive || user.role !== decoded.role || (user.sessionVersion ?? 0) !== decoded.sv) {
+      return res.status(401).json({ success: false, message: "Session expired or revoked." });
+    }
+    if (user.role === "admin" && !isConfiguredAdmin(user.email)) {
       return res.status(401).json({ success: false, message: "Session expired or revoked." });
     }
     req.user = user;

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Code2, FlaskConical, Globe, GraduationCap, HeartPulse, Layers, Leaf, LifeBuoy, Mail, Menu, Monitor, Palette, Play, Quote, Route, Search, ShoppingCart, Sparkles, Star, Target, UserRound, X, Zap } from "lucide-react";
 import { loadBookFile } from "../../utils/books";
+import { apiFetch } from "../../utils/api";
+import { isDevelopmentAdminSession } from "../../utils/devAdminSession";
 import { featuredLandingCourses, landingCatalogUrl, landingCourseUrl, readLandingCatalog, searchLandingCatalog } from "./landingData";
 import { STUDY_PARTNERS } from "./studyPartnerData";
 import StudyPartners from "./StudyPartners";
@@ -20,7 +22,22 @@ const TOPICS = [
 ];
 const categoryIcon = name => /design/i.test(name) ? Palette : /business|finance/i.test(name) ? BriefcaseBusiness : /health|medical/i.test(name) ? HeartPulse : /science|research/i.test(name) ? FlaskConical : /education|humanit|class/i.test(name) ? BookOpen : /personal|social/i.test(name) ? Leaf : Code2;
 const dashboardFor = role => role === "Teacher" ? "/teacher/dashboard" : role === "Admin" ? "/admin/dashboard" : "/student/dashboard";
-const currentSession = () => { try { const role = sessionStorage.getItem("educonnect.demoRole"), email = sessionStorage.getItem("educonnect.demoEmail"); return email && ["Student", "Teacher", "Admin"].includes(role) ? { role, email } : null; } catch { return null; } };
+const developmentAdminSession = () => {
+  try {
+    const role = sessionStorage.getItem("educonnect.demoRole");
+    const email = sessionStorage.getItem("educonnect.demoEmail");
+    return isDevelopmentAdminSession({
+      isDevelopment: import.meta.env.DEV,
+      adminEmail: import.meta.env.VITE_ADMIN_EMAIL,
+      adminPassword: import.meta.env.VITE_ADMIN_PASSWORD,
+      role,
+      email,
+      marker: sessionStorage.getItem("educonnect.devAdminSession"),
+    }) ? { role: "Admin", email } : null;
+  } catch {
+    return null;
+  }
+};
 
 function Avatar({ name, source, className = "" }) {
   const [failed, setFailed] = useState(null);
@@ -84,7 +101,43 @@ export default function LandingPage({ page = "home", fields = [], faqs = [], onO
   useEffect(() => {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
   }, [location.hash, page]);
-  useEffect(() => { const refresh = () => { setCatalog(readLandingCatalog()); setSession(currentSession()); }; const events = ["storage", "focus", "educonnect:student-header-changed", "educonnect:student-data-changed", "educonnect:teacher-courses-changed", "educonnect:teacher-profile-changed", "educonnect:books-changed", "educonnect:book-reviews-changed", "educonnect:reviews-changed", "educonnect:moderation-visibility-changed", "educonnect:admin-data-changed"]; events.forEach(event => window.addEventListener(event, refresh)); return () => events.forEach(event => window.removeEventListener(event, refresh)); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    const refresh = async () => {
+      setCatalog(readLandingCatalog());
+      try {
+        const [authResponse, directoryResponse] = await Promise.all([
+          apiFetch("/auth/me"),
+          apiFetch("/teachers/directory"),
+        ]);
+        if (authResponse.ok) {
+          const auth = await authResponse.json();
+          const user = auth.user;
+          const role = user?.role === "teacher" ? "Teacher" : user?.role === "admin" ? "Admin" : user?.role === "student" ? "Student" : null;
+          if (!cancelled) setSession(auth.success && role && user.email ? { role, email: user.email } : developmentAdminSession());
+        } else if (!cancelled) {
+          setSession(developmentAdminSession());
+        }
+        const directory = await directoryResponse.json();
+        if (!directoryResponse.ok || !directory.success || !Array.isArray(directory.teachers)) {
+          throw new Error(directory.message || "Teacher directory could not be loaded.");
+        }
+        if (!cancelled) {
+          setCatalog(readLandingCatalog(directory.teachers));
+          setTeacherDirectoryError("");
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setSession(developmentAdminSession());
+          setTeacherDirectoryError(error instanceof Error ? error.message : "Teacher directory could not be loaded.");
+        }
+      }
+    };
+    const events = ["storage", "focus", "educonnect:student-header-changed", "educonnect:student-data-changed", "educonnect:teacher-courses-changed", "educonnect:teacher-profile-changed", "educonnect:books-changed", "educonnect:book-reviews-changed", "educonnect:reviews-changed", "educonnect:moderation-visibility-changed", "educonnect:admin-data-changed"];
+    events.forEach(event => window.addEventListener(event, refresh));
+    refresh();
+    return () => { cancelled = true; events.forEach(event => window.removeEventListener(event, refresh)); };
+  }, []);
   useEffect(() => { const outside = event => { if (!searchRoot.current?.contains(event.target)) setSearchOpen(false); if (!menuRoot.current?.contains(event.target)) setCoursesOpen(false); }; const escape = event => { if (event.key === "Escape") { setCoursesOpen(false); setSearchOpen(false); setMobile(false); } }; document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape); return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); }; }, []);
   const results = searchLandingCatalog(catalog, search), suggestions = results.slice(0, 6);
   const clearMenus = () => { setMobile(false); setCoursesOpen(false); setSearchOpen(false); };

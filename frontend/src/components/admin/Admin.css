@@ -5488,6 +5488,7 @@
 .edc-admin-user-table td{padding:8px;color:#5B5675;font-size: 12px}
 .edc-admin-user-table td:first-child strong{font-size: 12px}
 .edc-admin-user-table .edc-admin-status-badge{font-size: 12px}
+.edc-admin-user-table .edc-admin-user-actions{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .edc-admin-user-table .edc-admin-action-button{padding:6px 8px;font-size: 12px}
 .edc-admin-user-pagination{margin-top:7px}
 .edc-admin-user-pagination .edc-admin-applications-count{font-size: 12px}
@@ -6666,9 +6667,9 @@
 .edc-admin-reports-tabs button{display:inline-flex;min-height:35px;flex:1 0 auto;align-items:center;justify-content:center;gap:6px;padding:7px 9px;border:0;border-bottom:2px solid transparent;color:#5B5675;background:transparent;font:inherit;font-size: 12px;font-weight: 500;white-space:nowrap;cursor:pointer}
 .edc-admin-reports-tabs button:hover{color:#5a158e;background:#f8f2fd}
 .edc-admin-reports-tabs button.active{border-bottom-color:#7412bf;color:#5a158e;background:linear-gradient(180deg,#f8f2fd,#fff)}
-.edc-admin-report-overview{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,.9fr);align-items:start;gap:10px}
-.edc-admin-report-main,.edc-admin-report-sidebar,.edc-admin-report-panels{display:grid;min-width:0;gap:10px}
-.edc-admin-report-sidebar{align-content:start}
+.edc-admin-report-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+.edc-admin-report-column{display:grid;align-content:start;gap:10px;min-width:0}
+.edc-admin-report-panels{display:grid;min-width:0;gap:10px}
 .edc-admin-report-panels{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .edc-admin-report-panels>.edc-admin-report-card:only-child,.edc-admin-report-panels>.edc-admin-report-card:last-child:nth-child(odd){grid-column:1/-1}
 .edc-admin-report-card{display:grid;align-content:start;gap:8px;min-width:0;padding:10px;border:1px solid #e6daf2;border-radius:10px;background:#fff;box-shadow:0 2px 8px #39115c0a}
@@ -6758,12 +6759,9 @@
 .edc-admin-theme-dark .edc-admin-report-quick-actions>a,.edc-admin-theme-dark .edc-admin-report-quick-actions>button,.edc-admin-theme-dark .edc-admin-report-custom>a,.edc-admin-theme-dark .edc-admin-reports-heading-actions>a,.edc-admin-theme-dark .edc-admin-reports-heading-actions>button{border-color:var(--edc-admin-line);color:var(--edc-admin-ink);background:#2b2437}
 @media(max-width:1200px){
   .edc-admin-reports-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .edc-admin-report-overview{grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr)}
 }
 @media(max-width:900px){
   .edc-admin-report-overview{grid-template-columns:1fr}
-  .edc-admin-report-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .edc-admin-report-sidebar>.edc-admin-report-card:last-child{grid-column:1/-1}
 }
 @media(max-width:760px){
   .edc-admin-reports-heading{flex-direction:column}
@@ -6777,8 +6775,7 @@
   .edc-admin-reports-stat{min-height:66px;padding:7px}
   .edc-admin-reports-stat>span{width:31px;height:31px;flex-basis:31px}
   .edc-admin-reports-stat strong{font-size:12px}
-  .edc-admin-report-panels,.edc-admin-report-sidebar{grid-template-columns:1fr}
-  .edc-admin-report-sidebar>.edc-admin-report-card:last-child{grid-column:auto}
+  .edc-admin-report-panels{grid-template-columns:1fr}
   .edc-admin-report-donut-layout{grid-template-columns:84px minmax(0,1fr)}
 }
 

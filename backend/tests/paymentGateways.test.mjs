@@ -20,6 +20,7 @@ test("Payment gateway sandbox flows, security and idempotency", { timeout: 18000
   const database = `educonnect_gateways_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@gateways.test";
   process.env.PAYMENT_MODE = "sandbox";
   process.env.PAYMENTS_LIVE_ENABLED = "false";
   process.env.PAYMENT_DEMO_CHECKOUT = "false";

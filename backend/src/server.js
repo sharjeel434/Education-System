@@ -1,11 +1,15 @@
 
-import "dotenv/config";
+import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
 
 import connectDB from "./config/db.js";
 import { migrateVerificationRecords } from "./services/verificationRecords.js";
 import { validateEnvironment } from "./config/security.js";
 import RateLimitCounter from "./models/RateLimitCounter.js";
+import { ensureConfiguredAdminAccount } from "./models/Admin.js";
 import { initNotificationRealtime, closeNotificationRealtime } from "./services/notificationRealtime.js";
+
+dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 
 // A missing mode on the deployment entry point must select secure defaults.
 process.env.NODE_ENV ||= "production";
@@ -17,6 +21,7 @@ const HOST = process.env.HOST || "0.0.0.0";
 
 const startServer = async () => {
   await connectDB();
+  await ensureConfiguredAdminAccount();
   await RateLimitCounter.init();
   await migrateVerificationRecords();
   await initNotificationRealtime();

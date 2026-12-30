@@ -17,6 +17,7 @@ import {
 // Import verification and password policy utilities
 import { getAccountVerification } from "../services/verificationRecords.js";
 import { passwordInput } from "../utils/passwordPolicy.js";
+import { configuredAdminEmail, isConfiguredAdmin } from "../config/security.js";
 
 // Account models used for registration and login
 const accountModels = [Student, Teacher, Admin];
@@ -52,6 +53,10 @@ const loginSchema = z.object({
 
 // Find an account using its email address
 const findAccount = async (email) => {
+  if (email === configuredAdminEmail()) {
+    return Admin.findOne({ email }).select("+password +sessionVersion");
+  }
+
   for (const Model of accountModels) {
     const user = await Model.findOne({ email })
       .select("+password +sessionVersion");
@@ -153,6 +158,13 @@ export const register = async (req, res) => {
     const { fullName, password, role } = result.data;
     const email = result.data.email.trim().toLowerCase();
 
+    if (email === configuredAdminEmail()) {
+      return res.status(409).json({
+        success: false,
+        message: "This email is reserved for the Admin account."
+      });
+    }
+
     // STEP 3: Check whether the email is already registered
     const existingUser = await findAccount(email);
 
@@ -242,7 +254,7 @@ export const login = async (req, res) => {
       result.data.password
     );
 
-    if (!correctPassword) {
+    if (!correctPassword || (user.role === "admin" && !isConfiguredAdmin(user.email))) {
       return invalidLogin(res);
     }
 

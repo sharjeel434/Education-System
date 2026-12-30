@@ -8,10 +8,11 @@ import Student from "../src/models/Student.js";
 test("Admin operational queues persist Mongo records and enforce role guards", { timeout: 60000 }, async (t) => {
   const database = `edc_admin_queues_${randomUUID().replaceAll("-", "")}`;
   const previous = Object.fromEntries(
-    ["NODE_ENV", "JWT_SECRET", "JWT_EXPIRES_IN", "CLIENT_ORIGIN"]
+    ["NODE_ENV", "JWT_SECRET", "JWT_EXPIRES_IN", "CLIENT_ORIGIN", "ADMIN_EMAIL"]
       .map((key) => [key, process.env[key]]),
   );
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "queue.admin@example.test";
   process.env.JWT_SECRET = "admin-queue-test-secret-at-least-32-characters";
   process.env.JWT_EXPIRES_IN = "12h";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";

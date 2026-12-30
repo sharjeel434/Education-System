@@ -17,8 +17,12 @@ import Lesson from "../src/models/Lesson.js";
 test("Teacher to Admin to Student workflow and security through real HTTP and MongoDB", { timeout: 90000 }, async (t) => {
   // This suite creates and removes only its uniquely named, disposable database.
   const database = `educonnect_content_test_${randomUUID().replaceAll("-", "")}`;
-  const previousEnvironment = process.env.NODE_ENV;
+  const previousEnvironment = {
+    NODE_ENV: process.env.NODE_ENV,
+    ADMIN_EMAIL: process.env.ADMIN_EMAIL,
+  };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@example.test";
   process.env.CONTENT_DEMO_CHECKOUT = "true";
   process.env.JWT_SECRET = "content-integration-test-only-secret-32-characters";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
@@ -33,7 +37,10 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
     assert.ok(database.startsWith("educonnect_content_test_"));
     await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
-    process.env.NODE_ENV = previousEnvironment;
+    for (const [key, value] of Object.entries(previousEnvironment)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
   });
   await Promise.all([Teacher, Student, Admin, Course, CourseCurriculum, TeacherBook, ContentFile, ContentAccess, Lesson].map((Model) => Model.init()));
   const { default: app } = await import("../src/app.js");
@@ -300,7 +307,6 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
     const originalWindow = globalThis.window;
     globalThis.window = new EventTarget();
     globalThis.window.sessionStorage = { getItem: () => null };
-    globalThis.__contentTestEnv = { DEV: false };
     let actor = "owner";
     globalThis.__contentTestApi = { apiBase: base, apiFetch: (path, options = {}) => fetch(base + path, {
       ...options, headers: { ...Object.fromEntries(new Headers(options.headers)), Cookie: cookies[actor],
@@ -309,8 +315,6 @@ test("Teacher to Admin to Student workflow and security through real HTTP and Mo
     try {
       const source = (await readFile(new URL("../../frontend/src/utils/contentApi.js", import.meta.url), "utf8"))
         .replace('import { apiBase, apiFetch } from "./api";', 'const { apiBase, apiFetch } = globalThis.__contentTestApi;')
-        .replace('import { isDevelopmentAdminSession } from "./devAdminSession";', 'const isDevelopmentAdminSession = () => false;')
-        .replaceAll("import.meta.env", "globalThis.__contentTestEnv");
       const client = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
       await client.refreshContent();
       let item = await client.saveContent("courses", { id: "frontend-contract", title: "Frontend course", description: "Frontend description", price: 0,

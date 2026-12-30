@@ -19,6 +19,7 @@ test("Marketplace cart, orders, payments, earnings and security", { timeout: 120
   const database = `educonnect_marketplace_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@example.test";
   process.env.PAYMENT_DEMO_CHECKOUT = "true";
   process.env.PAYMENT_PROVIDER = "test-provider";
   process.env.PAYMENT_WEBHOOK_SECRET = "marketplace-test-webhook-secret-32-characters";

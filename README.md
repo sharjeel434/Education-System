@@ -1,5 +1,11 @@
 # React + Vite
 
+## Admin account setup
+
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`. After MongoDB connects, the backend creates or updates that single Admin account and hashes its password using the existing User model hook. Restart the backend after changing either value.
+
+Admin registration is not available through the public signup form or API. Student and teacher signup and login remain available. Keep the Admin password only in the backend `.env`; do not put it in frontend `VITE_*` variables.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

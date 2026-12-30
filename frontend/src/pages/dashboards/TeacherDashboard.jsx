@@ -306,6 +306,11 @@ const emptyCourse = {
   thumbnail: "",
 };
 
+function createCourseId() {
+  return globalThis.crypto?.randomUUID?.()
+    || `course-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
 
 const navigation = [
   ["overview", "Overview", GraduationCap],
@@ -1044,7 +1049,7 @@ useEffect(() => {
   }
 
   function startCreate() {
-    courseDraftId.current = window.crypto.randomUUID();
+    courseDraftId.current = createCourseId();
     setEditingId(null);
     setCourseForm({ ...emptyCourse });
     setShowForm(true);
@@ -1156,7 +1161,7 @@ function removeThumbnail() {
             : course
       );
     } else {
-      const id = courseDraftId.current || (courseDraftId.current = window.crypto.randomUUID());
+      const id = courseDraftId.current || (courseDraftId.current = createCourseId());
 
       updatedCourses = [
         ...courses,

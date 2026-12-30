@@ -18,6 +18,7 @@ test("Phase 7 personalized recommendations through real HTTP and MongoDB", { tim
   const database = `educonnect_recs_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@recommendations.test";
   process.env.JWT_SECRET = "recommendations-integration-test-secret-32";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
   await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: database, serverSelectionTimeoutMS: 5000 });

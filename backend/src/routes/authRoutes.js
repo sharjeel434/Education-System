@@ -37,7 +37,7 @@ const router = express.Router();
 router.post("/register", register);
 
 // Student, Teacher, and Admin Login
-router.post("/login", login);
+router.post("/login", loginIpLimiter, loginAccountLimiter, login);
 
 // Password recovery rate limiter
 const recoveryLimiter = rateLimit({

@@ -15,6 +15,7 @@ test("Phase 7 notification system through real HTTP and MongoDB", { timeout: 120
   const database = `educonnect_notifications_test_${randomUUID().replaceAll("-", "")}`;
   const previousEnv = { ...process.env };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@notifications.test";
   process.env.JWT_SECRET = "notifications-integration-test-secret-32chars";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
   await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: database, serverSelectionTimeoutMS: 5000 });

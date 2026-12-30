@@ -28,8 +28,10 @@ test("MongoDB indexes and bounded Admin pagination", { timeout: 120000 }, async 
     NODE_ENV: process.env.NODE_ENV,
     JWT_SECRET: process.env.JWT_SECRET,
     CLIENT_ORIGIN: process.env.CLIENT_ORIGIN,
+    ADMIN_EMAIL: process.env.ADMIN_EMAIL,
   };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "index.admin@example.test";
   process.env.JWT_SECRET = "database-index-test-secret-32-characters";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
 

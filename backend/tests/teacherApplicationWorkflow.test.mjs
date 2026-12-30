@@ -13,9 +13,11 @@ test("Admin teacher applications use authenticated MongoDB state", { timeout: 60
     "JWT_SECRET",
     "JWT_EXPIRES_IN",
     "CLIENT_ORIGIN",
+    "ADMIN_EMAIL",
   ].map((key) => [key, process.env[key]]));
 
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "application.admin@example.test";
   process.env.JWT_SECRET = "teacher-application-test-secret-32-characters";
   process.env.JWT_EXPIRES_IN = "12h";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";

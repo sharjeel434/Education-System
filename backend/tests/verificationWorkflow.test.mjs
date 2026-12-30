@@ -68,8 +68,10 @@ test("Backend auth and Student/Teacher verification work without an encryption k
     "JWT_EXPIRES_IN",
     "CLIENT_ORIGIN",
     "CNIC_ENCRYPTION_KEY",
+    "ADMIN_EMAIL",
   ].map((key) => [key, process.env[key]]));
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin.verification@example.test";
   process.env.JWT_SECRET = "verification-integration-test-secret-32-characters";
   process.env.JWT_EXPIRES_IN = "12h";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";

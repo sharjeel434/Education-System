@@ -1,6 +1,19 @@
 import mongoose from "mongoose";
 import { isIP } from "node:net";
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function configuredAdminEmail(env = process.env) {
+  const email = String(env.ADMIN_EMAIL || "").trim().toLowerCase();
+  return emailPattern.test(email) ? email : "";
+}
+
+export function isConfiguredAdmin(email, env = process.env) {
+  const configuredEmail = configuredAdminEmail(env);
+  return Boolean(configuredEmail)
+    && String(email || "").trim().toLowerCase() === configuredEmail;
+}
+
 export function trustedProxies(value = process.env.TRUST_PROXY) {
   if (!value || value === "false") return false;
   const entries = value.split(",").map((item) => item.trim());

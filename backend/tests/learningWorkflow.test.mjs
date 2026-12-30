@@ -16,8 +16,12 @@ import CourseCertificate from "../src/models/CourseCertificate.js";
 
 test("Student learning workflow and security through real HTTP and MongoDB", { timeout: 90000 }, async (t) => {
   const database = `educonnect_learning_test_${randomUUID().replaceAll("-", "")}`;
-  const previousEnvironment = process.env.NODE_ENV;
+  const previousEnvironment = {
+    NODE_ENV: process.env.NODE_ENV,
+    ADMIN_EMAIL: process.env.ADMIN_EMAIL,
+  };
   process.env.NODE_ENV = "test";
+  process.env.ADMIN_EMAIL = "admin@example.test";
   process.env.CONTENT_DEMO_CHECKOUT = "true";
   process.env.JWT_SECRET = "learning-integration-test-only-secret-32-characters";
   process.env.CLIENT_ORIGIN = "http://localhost:5173";
@@ -32,7 +36,10 @@ test("Student learning workflow and security through real HTTP and MongoDB", { t
     assert.ok(database.startsWith("educonnect_learning_test_"));
     await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
-    process.env.NODE_ENV = previousEnvironment;
+    for (const [key, value] of Object.entries(previousEnvironment)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
   });
   await Promise.all([Teacher, Student, Admin, Course, ContentAccess, ContentFile, LessonProgress, CourseReview, CourseCertificate].map((Model) => Model.init()));
   const { default: app } = await import("../src/app.js");
